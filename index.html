@@ -1,4 +1,4 @@
-a<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -425,7 +425,6 @@ a<!DOCTYPE html>
       const { products, sales, isPro } = window.appState;
       const low = products.filter(p => Number(p.stock) <= Number(p.minStock ?? 3));
 
-      // Cloche + panneau alertes
       const bellCount = document.getElementById("bellCount");
       if (low.length > 0) {
         bellCount.textContent = low.length;
@@ -438,7 +437,6 @@ a<!DOCTYPE html>
         document.getElementById("notifList").textContent = t("noNotif");
       }
 
-      // Bannière alarme stock bas
       const banner = document.getElementById("lowStockBanner");
       if (low.length > 0) {
         document.getElementById("lowStockText").textContent = t("lowAlert") + low.map(p => `${p.name} (${p.stock})`).join(" • ");
@@ -609,6 +607,7 @@ a<!DOCTYPE html>
 
     applyLanguage();
   </script>
+
   <script type="module">
     const V = "11.0.2";
     const CDN = ["https:/", "www.gstatic.com", "firebasejs", V].join("/");
@@ -635,9 +634,12 @@ a<!DOCTYPE html>
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let unsubProds = null, unsubSales = null, unsubUsers = null;
+    let unsubProds = null, unsubSales = null, unsubUsers = null, unsubUserDoc = null;
 
-    getRedirectResult(auth).catch(() => {});
+    getRedirectResult(auth).catch((err) => {
+      console.error("Erreur redirection Google :", err);
+    });
+
     document.getElementById("loginBtn").addEventListener("click", async () => {
       try {
         const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
@@ -647,15 +649,27 @@ a<!DOCTYPE html>
           await signInWithPopup(auth, provider);
         }
       } catch (e) {
-        alert("Erreur Google : " + e.message);{
+        if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
+          try {
+            await signInWithRedirect(auth, provider);
+            return;
+          } catch (redirErr) {
+            alert("Erreur Google : " + redirErr.message);
+            return;
+          }
+        }
+        alert("Erreur Google : " + e.message);
+      }
+    });
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
     onAuthStateChanged(auth, async (user) => {
       window.appState.user = user;
-      if (unsubProds) unsubProds();
-      if (unsubSales) unsubSales();
-      if (unsubUsers) unsubUsers();
+      if (unsubProds) { unsubProds(); unsubProds = null; }
+      if (unsubSales) { unsubSales(); unsubSales = null; }
+      if (unsubUsers) { unsubUsers(); unsubUsers = null; }
+      if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
 
       if (!user) {
         window.appState.isAdmin = false;
@@ -685,63 +699,68 @@ a<!DOCTYPE html>
         await updateDoc(doc(db, "products", prodId), { stock: newStock });
       };
 
-      const adminRef = doc(db, "config", "admin");
-      const adminSnap = await getDoc(adminRef);
-      if (!adminSnap.exists()) {
-        await setDoc(adminRef, { uid: user.uid, email: user.email, createdAt: Date.now() });
-        window.appState.isAdmin = true;
-      } else {
-        window.appState.isAdmin = adminSnap.data().uid === user.uid || user.email === "ousdic211@gmail.com";
-      }
-      document.getElementById("adminTabBtn").classList.toggle("hidden", !window.appState.isAdmin);
-      document.getElementById("mainTabs").classList.toggle("has-admin", window.appState.isAdmin);
-
-      const paySnap = await getDoc(doc(db, "config", "payment"));
-      document.getElementById("paymentInstructions").textContent =
-        paySnap.exists() && paySnap.data().instructions
-          ? paySnap.data().instructions
-          : "Contactez l'administrateur LAFIA BOUTIQUE pour activer votre licence PRO.";
-      document.getElementById("adminPayText").value = paySnap.exists() ? (paySnap.data().instructions || "") : "";
-
-      const userRef = doc(db, "users", user.uid);
-      const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) {
-        await setDoc(userRef, { email: user.email, isPro: window.appState.isAdmin, createdAt: Date.now() });
-      }
-      onSnapshot(userRef, snap => {
-        if (snap.exists()) {
-          window.appState.isPro = Boolean(snap.data().isPro) || window.appState.isAdmin;
-          window.renderApp();
+      try {
+        const adminRef = doc(db, "config", "admin");
+        const adminSnap = await getDoc(adminRef);
+        if (!adminSnap.exists()) {
+          await setDoc(adminRef, { uid: user.uid, email: user.email, createdAt: Date.now() });
+          window.appState.isAdmin = true;
+        } else {
+          window.appState.isAdmin = adminSnap.data().uid === user.uid || user.email === "ousdic211@gmail.com";
         }
-      });
+        document.getElementById("adminTabBtn").classList.toggle("hidden", !window.appState.isAdmin);
+        document.getElementById("mainTabs").classList.toggle("has-admin", window.appState.isAdmin);
 
-      unsubProds = onSnapshot(query(collection(db, "products"), where("userId", "==", user.uid)), snap => {
-        window.appState.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        window.renderApp();
-      });
+        const paySnap = await getDoc(doc(db, "config", "payment"));
+        document.getElementById("paymentInstructions").textContent =
+          paySnap.exists() && paySnap.data().instructions
+            ? paySnap.data().instructions
+            : "Contactez l'administrateur LAFIA BOUTIQUE pour activer votre licence PRO.";
+        document.getElementById("adminPayText").value = paySnap.exists() ? (paySnap.data().instructions || "") : "";
 
-      unsubSales = onSnapshot(query(collection(db, "sales"), where("userId", "==", user.uid)), snap => {
-        window.appState.sales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-        window.renderApp();
-      });
-
-      if (window.appState.isAdmin) {
-        unsubUsers = onSnapshot(collection(db, "users"), snap => {
-          document.getElementById("adminUsersList").innerHTML = snap.docs.map(d => {
-            const u = d.data();
-            return `
-              <div class="row">
-                <div style="min-width:0;">
-                  <div style="font-weight:700;font-size:13px;">${u.email || d.id}</div>
-                  <span class="badge ${u.isPro ? "badge-ok" : "badge-low"}">${u.isPro ? "PRO ACTIF" : "ESSAI GRATUIT"}</span>
-                </div>
-                <button class="btn btn-sm ${u.isPro ? "btn-red" : "btn-green"}" type="button"
-                  onclick="window.togglePro('${d.id}', ${!u.isPro})">
-                  ${u.isPro ? "Désactiver" : "Activer PRO"}
-                </button>
-              </div>`;
-          }).join("");
+        const userRef = doc(db, "users", user.uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) {
+          await setDoc(userRef, { email: user.email, isPro: window.appState.isAdmin, createdAt: Date.now() });
+        }
+        unsubUserDoc = onSnapshot(userRef, snap => {
+          if (snap.exists()) {
+            window.appState.isPro = Boolean(snap.data().isPro) || window.appState.isAdmin;
+            window.renderApp();
+          }
         });
+
+        unsubProds = onSnapshot(query(collection(db, "products"), where("userId", "==", user.uid)), snap => {
+          window.appState.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          window.renderApp();
+        });
+
+        unsubSales = onSnapshot(query(collection(db, "sales"), where("userId", "==", user.uid)), snap => {
+          window.appState.sales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          window.renderApp();
+        });
+
+        if (window.appState.isAdmin) {
+          unsubUsers = onSnapshot(collection(db, "users"), snap => {
+            document.getElementById("adminUsersList").innerHTML = snap.docs.map(d => {
+              const u = d.data();
+              return `
+                <div class="row">
+                  <div style="min-width:0;">
+                    <div style="font-weight:700;font-size:13px;">${u.email || d.id}</div>
+                    <span class="badge ${u.isPro ? "badge-ok" : "badge-low"}">${u.isPro ? "PRO ACTIF" : "ESSAI GRATUIT"}</span>
+                  </div>
+                  <button class="btn btn-sm ${u.isPro ? "btn-red" : "btn-green"}" type="button"
+                    onclick="window.togglePro('${d.id}', ${!u.isPro})">
+                    ${u.isPro ? "Désactiver" : "Activer PRO"}
+                  </button>
+                </div>`;
+            }).join("");
+          });
+        }
+      } catch (dbErr) {
+        console.error("Erreur Firestore :", dbErr);
+        document.getElementById("userStatus").textContent = user.email + " (Firestore: " + dbErr.code + ")";
       }
     });
 
@@ -757,5 +776,3 @@ a<!DOCTYPE html>
   </script>
 </body>
 </html>
-
-  
