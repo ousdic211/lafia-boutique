@@ -50,6 +50,9 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
 .msg-err{background:var(--err-bg);color:var(--err)}
 .login-box{text-align:center;padding:26px 16px}
 </style>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
+<script src="https://gstatic.com"></script>
 </head>
 <body>
 <div class="wrap">
@@ -123,14 +126,9 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
   </div>
 </div>
 
-<script type="module">
+<script>
 const authMsg = document.getElementById('authMsg');
 try {
-  const HOST = ['https:/', 'gstatic.com', 'firebasejs', '10.12.2'].join('/');
-  const { initializeApp } = await import(HOST + '/firebase-app.js');
-  const { getAuth, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, onAuthStateChanged, signOut } = await import(HOST + '/firebase-auth.js');
-  const { getFirestore, doc, getDoc, setDoc, updateDoc, collection, getDocs, addDoc, deleteDoc, query, orderBy } = await import(HOST + '/firebase-firestore.js');
-
   const firebaseConfig = {
     apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
     authDomain: "lafia-boutique." + "firebaseapp.com",
@@ -140,14 +138,12 @@ try {
     appId: "1:710848828421:web:d4c9f8c808344991d3786c"
   };
 
-  const app = initializeApp(firebaseConfig);
-  const auth = getAuth(app);
-  const db = getFirestore(app);
-  const provider = new GoogleAuthProvider();
+  firebase.initializeApp(firebaseConfig);
+  const auth = firebase.auth();
+  const db = firebase.firestore();
+  const provider = new firebase.auth.GoogleAuthProvider();
   provider.setCustomParameters({ prompt: 'select_account' });
   const MAX_TRIAL = 10;
-
-  setPersistence(auth, browserLocalPersistence).catch(() => {});
 
   let currentUser = null;
   let userProfile = { isPro: false };
@@ -160,17 +156,17 @@ try {
   document.getElementById('statusBadge').textContent = 'Hors ligne';
 
   document.getElementById('btnLogin').addEventListener('click', () => {
-    authMsg.innerHTML = '<div class="msg msg-ok">Ouverture de la fenêtre Google...</div>';
-    signInWithPopup(auth, provider)
+    authMsg.innerHTML = '<div class="msg msg-ok">Ouverture de Google en cours...</div>';
+    auth.signInWithPopup(provider)
       .then((res) => {
-        authMsg.innerHTML = '<div class="msg msg-ok">Connecté : ' + res.user.email + '. Chargement...</div>';
+        authMsg.innerHTML = '<div class="msg msg-ok">Connecté : ' + res.user.email + '</div>';
       })
       .catch((err) => {
-        authMsg.innerHTML = '<div class="msg msg-err">Erreur (' + (err.code || 'inconnue') + ') : ' + err.message + '</div>';
+        authMsg.innerHTML = '<div class="msg msg-err">Erreur (' + (err.code || '') + ') : ' + err.message + '</div>';
       });
   });
 
-  document.getElementById('btnLogout').addEventListener('click', () => signOut(auth));
+  document.getElementById('btnLogout').addEventListener('click', () => auth.signOut());
 
   document.querySelectorAll('.tab').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -184,12 +180,12 @@ try {
     });
   });
 
-  onAuthStateChanged(auth, async (user) => {
+  auth.onAuthStateChanged(async (user) => {
     if (!user) {
       currentUser = null;
       document.getElementById('authScreen').classList.remove('hidden');
       document.getElementById('appScreen').classList.add('hidden');
-      document.getElementById('userEmailSub').textContent = 'Connexion Google requise';
+      document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
       document.getElementById('statusBadge').textContent = 'Hors ligne';
       document.getElementById('statusBadge').className = 'badge b-trial';
       return;
@@ -202,25 +198,25 @@ try {
       document.getElementById('userEmailSub').textContent = user.email;
       document.getElementById('accEmail').textContent = user.email;
 
-      const adminRef = doc(db, 'config', 'admin');
-      const adminSnap = await getDoc(adminRef);
-      if (!adminSnap.exists()) {
-        await setDoc(adminRef, { uid: user.uid, email: user.email, createdAt: Date.now() });
+      const adminRef = db.collection('config').doc('admin');
+      const adminSnap = await adminRef.get();
+      if (!adminSnap.exists) {
+        await adminRef.set({ uid: user.uid, email: user.email, createdAt: Date.now() });
         isAdmin = true;
       } else {
         isAdmin = adminSnap.data().uid === user.uid;
       }
 
-      const userRef = doc(db, 'users', user.uid);
-      const userSnap = await getDoc(userRef);
-      if (!userSnap.exists()) {
+      const userRef = db.collection('users').doc(user.uid);
+      const userSnap = await userRef.get();
+      if (!userSnap.exists) {
         userProfile = { email: user.email, name: user.displayName || '', isPro: isAdmin, createdAt: Date.now() };
-        await setDoc(userRef, userProfile);
+        await userRef.set(userProfile);
       } else {
         userProfile = userSnap.data();
         if (isAdmin && !userProfile.isPro) {
           userProfile.isPro = true;
-          await updateDoc(userRef, { isPro: true });
+          await userRef.update({ isPro: true });
         }
       }
 
@@ -258,8 +254,7 @@ try {
   }
 
   async function loadSales() {
-    const q = query(collection(db, 'users', currentUser.uid, 'sales'), orderBy('ts', 'desc'));
-    const snap = await getDocs(q);
+    const snap = await db.collection('users').doc(currentUser.uid).collection('sales').orderBy('ts', 'desc').get();
     salesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
   }
 
@@ -283,7 +278,7 @@ try {
       date: new Date().toLocaleDateString('fr-FR'),
       name, buy, sell, qty, profit
     };
-    const docRef = await addDoc(collection(db, 'users', currentUser.uid, 'sales'), saleData);
+    const docRef = await db.collection('users').doc(currentUser.uid).collection('sales').add(saleData);
     salesCache.unshift({ id: docRef.id, ...saleData });
     document.getElementById('pName').value = '';
     document.getElementById('pBuy').value = '';
@@ -326,7 +321,7 @@ try {
     listEl.querySelectorAll('[data-del]').forEach(btn => {
       btn.addEventListener('click', async () => {
         const id = btn.dataset.del;
-        await deleteDoc(doc(db, 'users', currentUser.uid, 'sales', id));
+        await db.collection('users').doc(currentUser.uid).collection('sales').doc(id).delete();
         salesCache = salesCache.filter(x => x.id !== id);
         renderStats();
         updateStatusUI();
@@ -350,7 +345,7 @@ try {
   async function loadAllUsers() {
     const listEl = document.getElementById('usersList');
     listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clients...</p>';
-    const snap = await getDocs(collection(db, 'users'));
+    const snap = await db.collection('users').get();
     const users = snap.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== currentUser.uid);
     if (!users.length) {
       listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucun client inscrit pour le moment.</p>';
@@ -372,7 +367,7 @@ try {
       btn.addEventListener('click', async () => {
         const uid = btn.dataset.toggle;
         const nextPro = btn.dataset.pro === '0';
-        await updateDoc(doc(db, 'users', uid), { isPro: nextPro });
+        await db.collection('users').doc(uid).update({ isPro: nextPro });
         loadAllUsers();
       });
     });
