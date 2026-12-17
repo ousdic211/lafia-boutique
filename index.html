@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+a<!DOCTYPE html>
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
@@ -611,7 +611,7 @@
   </script>
   <script type="module">
     const V = "11.0.2";
-    const CDN = ["https:/", "gstatic.com", "firebasejs", V].join("/");
+    const CDN = ["https:/", "www.gstatic.com", "firebasejs", V].join("/");
     const { initializeApp } = await import(`${CDN}/firebase-app.js`);
     const {
       getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged
@@ -640,15 +640,14 @@
     getRedirectResult(auth).catch(() => {});
     document.getElementById("loginBtn").addEventListener("click", async () => {
       try {
-        await signInWithPopup(auth, provider);
-      } catch (e) {
-        if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
+        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile) {
           await signInWithRedirect(auth, provider);
         } else {
-          alert("Erreur Google : " + e.message);
+          await signInWithPopup(auth, provider);
         }
-      }
-    });
+      } catch (e) {
+        alert("Erreur Google : " + e.message);{
 
     document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
 
