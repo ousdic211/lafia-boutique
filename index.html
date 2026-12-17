@@ -20,19 +20,23 @@ h1{margin:0;font-size:19px;font-weight:800;color:var(--brand)}
 .b-trial{background:var(--warn-bg);color:var(--warn)}
 .b-pro{background:var(--ok-bg);color:var(--ok)}
 .b-adm{background:#e0e7ff;color:#3730a3}
-.tabs{display:flex;gap:6px;background:var(--card);padding:6px;border-radius:16px;border:1px solid var(--border);margin-bottom:12px}
-.tab{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:12px;font-weight:700;font-size:13px;color:var(--brand);cursor:pointer}
+.alert-banner{background:var(--err-bg);border:1.5px solid #fca5a5;color:#991b1b;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.4}
+.alert-banner b{display:block;font-size:14px;margin-bottom:3px;color:var(--err)}
+.tabs{display:flex;gap:5px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--border);margin-bottom:12px;overflow-x:auto}
+.tab{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:12px;font-weight:700;font-size:12.5px;color:var(--brand);cursor:pointer;white-space:nowrap}
 .tab.active{background:var(--brand);color:#fff}
 .hidden{display:none!important}
 label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#334155}
-input{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
-input:focus{outline:2px solid var(--brand2);border-color:transparent}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--brand2);border-color:transparent}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{width:100%;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px}
+.btn{width:100%;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none;display:block}
 .btn-main{background:var(--brand2);color:#fff}
 .btn-google{background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
+.btn-wa{background:#16a34a;color:#fff}
 .btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid var(--border)}
-.btn-sm{padding:8px 11px;font-size:12px;margin:0;width:auto;border-radius:9px}
+.btn-sm{padding:8px 11px;font-size:12px;margin:0;width:auto;border-radius:9px;display:inline-block}
+.btn-qty{width:34px;height:34px;padding:0;margin:0;border-radius:10px;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
 .btn-ok{background:var(--ok);color:#fff}
 .btn-danger{background:var(--err-bg);color:var(--err)}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
@@ -41,10 +45,16 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
 .kpi strong{display:block;font-size:17px;margin-top:4px;color:var(--ink)}
 .profit{color:var(--ok)!important}
 .loss{color:var(--err)!important}
-.item{border-top:1px solid var(--border);padding:11px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.item{border-top:1px solid var(--border);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
 .item:first-child{border-top:0;padding-top:0}
 .item b{font-size:14px;display:block}
-.item span{font-size:12px;color:var(--muted);word-break:break-all}
+.item span{font-size:12px;color:var(--muted);word-break:break-word}
+.pay-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;margin-top:12px}
+.pay-line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px}
+.pay-line:last-child{border-bottom:0;padding-bottom:0}
+.tag-low{display:inline-block;background:var(--err-bg);color:var(--err);font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px}
+.tag-ok{display:inline-block;background:var(--ok-bg);color:var(--ok);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:4px}
+.tag-idle{display:inline-block;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:4px}
 .msg{margin-top:10px;font-size:13px;font-weight:700;padding:10px;border-radius:10px;text-align:left}
 .msg-ok{background:var(--ok-bg);color:var(--ok)}
 .msg-err{background:var(--err-bg);color:var(--err)}
@@ -61,9 +71,11 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
     <span id="statusBadge" class="badge b-trial">Chargement...</span>
   </div>
 
+  <div id="lowStockAlert" class="alert-banner hidden"></div>
+
   <div id="authScreen" class="card login-box">
     <h2 style="margin:0 0 8px;font-size:18px;color:var(--brand)">Bienvenue sur LAFIA BOUTIQUE</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">Connectez-vous avec votre compte Google pour sauvegarder vos ventes et gérer votre licence.</p>
+    <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">Connectez-vous avec votre compte Google pour gérer votre stock, vos ventes et votre licence.</p>
     <button type="button" id="btnLogin" class="btn btn-google">Continuer avec Google</button>
     <div id="authMsg"></div>
   </div>
@@ -71,14 +83,19 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
   <div id="appScreen" class="hidden">
     <div class="tabs">
       <button type="button" class="tab active" data-tab="vente">Vente</button>
+      <button type="button" class="tab" data-tab="stock">Stock</button>
       <button type="button" class="tab" data-tab="stats">Analytique</button>
       <button type="button" class="tab" data-tab="lic">Compte</button>
       <button type="button" id="tabBtnAdmin" class="tab hidden" data-tab="admin">Clients</button>
     </div>
 
     <div id="tab-vente" class="card">
+      <label>Choisir dans mon stock (optionnel)</label>
+      <select id="stockSelect">
+        <option value="">-- Saisie libre ou sélectionner un produit --</option>
+      </select>
       <label>Nom de l'article</label>
-      <input id="pName" placeholder="Ex : Chaussures, Tissu, Téléphone..." />
+      <input id="pName" placeholder="Ex : Chaussures, Tissu, Parfum..." />
       <div class="row2">
         <div>
           <label>Prix d'achat (FCFA)</label>
@@ -93,6 +110,38 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
       <input id="pQty" type="number" inputmode="numeric" value="1" min="1" />
       <button type="button" id="btnAddSale" class="btn btn-main">Enregistrer la vente</button>
       <div id="saleMsg"></div>
+    </div>
+
+    <div id="tab-stock" class="card hidden">
+      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:6px">Ajouter un produit en boutique</strong>
+      <label>Nom du produit</label>
+      <input id="sName" placeholder="Ex : Bazin riche, Sac à main..." />
+      <div class="row2">
+        <div>
+          <label>Prix d'achat (FCFA)</label>
+          <input id="sBuy" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+        <div>
+          <label>Prix de vente (FCFA)</label>
+          <input id="sSell" type="number" inputmode="numeric" placeholder="0" />
+        </div>
+      </div>
+      <div class="row2">
+        <div>
+          <label>Quantité en stock</label>
+          <input id="sQty" type="number" inputmode="numeric" placeholder="10" min="0" />
+        </div>
+        <div>
+          <label>Alerte si stock ≤</label>
+          <input id="sMin" type="number" inputmode="numeric" value="3" min="0" />
+        </div>
+      </div>
+      <button type="button" id="btnAddProd" class="btn btn-main">Enregistrer le produit</button>
+      <div id="stockMsg"></div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
+      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:10px">Inventaire & mouvements</strong>
+      <div id="productsList"></div>
     </div>
 
     <div id="tab-stats" class="card hidden">
@@ -110,12 +159,32 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
       <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">Compte connecté :</p>
       <strong id="accEmail" style="font-size:15px;display:block;margin-bottom:12px"></strong>
       <div id="licStatusBox"></div>
+      <div id="clientPayBox"></div>
       <button type="button" id="btnLogout" class="btn btn-soft">Se déconnecter</button>
     </div>
 
     <div id="tab-admin" class="card hidden">
+      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:6px">Mes modes de paiement (affichés aux clientes)</strong>
+      <label>Tarif de la licence PRO</label>
+      <input id="cfgPrice" placeholder="Ex : 5 000 FCFA / mois ou 15 000 FCFA à vie" />
+      <div class="row2">
+        <div>
+          <label>Numéro Orange Money</label>
+          <input id="cfgOm" type="tel" placeholder="Ex : +223 7X XX XX XX" />
+        </div>
+        <div>
+          <label>Numéro Wave / Moov</label>
+          <input id="cfgWave" type="tel" placeholder="Ex : +223 6X XX XX XX" />
+        </div>
+      </div>
+      <label>Numéro WhatsApp (pour recevoir les preuves)</label>
+      <input id="cfgWa" type="tel" placeholder="Ex : 2237XXXXXXX (avec indicatif sans +)" />
+      <button type="button" id="btnSavePay" class="btn btn-main">Enregistrer mes infos de paiement</button>
+      <div id="paySaveMsg"></div>
+
+      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <strong style="font-size:15px;color:var(--brand)">Gestion des clients</strong>
+        <strong style="font-size:15px;color:var(--brand)">Gestion des clientes</strong>
         <button type="button" id="btnRefreshUsers" class="btn btn-soft btn-sm">Actualiser</button>
       </div>
       <div id="usersList"></div>
@@ -167,6 +236,8 @@ function loadScript(url) {
     let userProfile = { isPro: false };
     let isAdmin = false;
     let salesCache = [];
+    let productsCache = [];
+    let paymentConfig = { price: '5 000 FCFA', om: '', wave: '', wa: '' };
 
     const fmt = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
 
@@ -189,11 +260,13 @@ function loadScript(url) {
     document.querySelectorAll('.tab').forEach(btn => {
       btn.addEventListener('click', () => {
         const target = btn.dataset.tab;
-        ['vente','stats','lic','admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+        ['vente','stock','stats','lic','admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
         document.getElementById('tab-' + target).classList.remove('hidden');
         document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
+        if (target === 'stock') renderProducts();
         if (target === 'stats') renderStats();
+        if (target === 'lic') updateStatusUI();
         if (target === 'admin' && isAdmin) loadAllUsers();
       });
     });
@@ -203,6 +276,7 @@ function loadScript(url) {
         currentUser = null;
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('appScreen').classList.add('hidden');
+        document.getElementById('lowStockAlert').classList.add('hidden');
         document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
         document.getElementById('statusBadge').textContent = 'Hors ligne';
         document.getElementById('statusBadge').className = 'badge b-trial';
@@ -244,8 +318,10 @@ function loadScript(url) {
           document.getElementById('tabBtnAdmin').classList.add('hidden');
         }
 
-        await loadSales();
+        await Promise.all([loadSales(), loadProducts(), loadPaymentConfig()]);
         updateStatusUI();
+        refreshStockDropdown();
+        checkLowStockNotifications();
       } catch (err) {
         document.getElementById('authScreen').classList.remove('hidden');
         document.getElementById('appScreen').classList.add('hidden');
@@ -253,22 +329,85 @@ function loadScript(url) {
       }
     });
 
+    async function loadPaymentConfig() {
+      try {
+        const snap = await db.collection('config').doc('payment').get();
+        if (snap.exists) {
+          paymentConfig = { ...paymentConfig, ...snap.data() };
+        }
+        if (isAdmin) {
+          document.getElementById('cfgPrice').value = paymentConfig.price || '';
+          document.getElementById('cfgOm').value = paymentConfig.om || '';
+          document.getElementById('cfgWave').value = paymentConfig.wave || '';
+          document.getElementById('cfgWa').value = paymentConfig.wa || '';
+        }
+      } catch (e) {}
+    }
+
+    document.getElementById('btnSavePay').addEventListener('click', async () => {
+      const box = document.getElementById('paySaveMsg');
+      paymentConfig = {
+        price: document.getElementById('cfgPrice').value.trim(),
+        om: document.getElementById('cfgOm').value.trim(),
+        wave: document.getElementById('cfgWave').value.trim(),
+        wa: document.getElementById('cfgWa').value.trim().replace(/[^0-9]/g, '')
+      };
+      await db.collection('config').doc('payment').set(paymentConfig);
+      box.innerHTML = '<div class="msg msg-ok">Modes de paiement enregistrés ! Vos clientes les voient maintenant dans leur onglet Compte.</div>';
+      updateStatusUI();
+    });
+
+    function renderPaymentBox() {
+      const box = document.getElementById('clientPayBox');
+      if (isAdmin || userProfile.isPro) {
+        box.innerHTML = '';
+        return;
+      }
+      const lines = [];
+      if (paymentConfig.price) {
+        lines.push(`<div class="pay-line"><span>Tarif Licence PRO :</span><strong>${paymentConfig.price}</strong></div>`);
+      }
+      if (paymentConfig.om) {
+        lines.push(`<div class="pay-line"><div><small style="color:var(--muted);display:block">Orange Money</small><strong>${paymentConfig.om}</strong></div><button type="button" class="btn btn-soft btn-sm" data-copy="${paymentConfig.om}">Copier</button></div>`);
+      }
+      if (paymentConfig.wave) {
+        lines.push(`<div class="pay-line"><div><small style="color:var(--muted);display:block">Wave / Moov Money</small><strong>${paymentConfig.wave}</strong></div><button type="button" class="btn btn-soft btn-sm" data-copy="${paymentConfig.wave}">Copier</button></div>`);
+      }
+      const waText = encodeURIComponent(`Bonjour, je viens de payer la licence PRO LAFIA BOUTIQUE. Mon compte Google est : ${currentUser.email}`);
+      const waBtn = paymentConfig.wa
+        ? `<a class="btn btn-wa" href="https://wa.me{paymentConfig.wa}?text=${waText}" target="_blank">Envoyer ma preuve sur WhatsApp</a>`
+        : '';
+
+      if (!lines.length && !waBtn) {
+        box.innerHTML = '';
+        return;
+      }
+      box.innerHTML = `<div class="pay-box"><strong style="font-size:14px;color:var(--brand);display:block;margin-bottom:6px">Payer pour activer la Licence PRO</strong>${lines.join('')}${waBtn}<div id="copyFeedback"></div></div>`;
+      box.querySelectorAll('[data-copy]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          navigator.clipboard?.writeText(btn.dataset.copy);
+          document.getElementById('copyFeedback').innerHTML = `<div class="msg msg-ok">Numéro ${btn.dataset.copy} copié !</div>`;
+        });
+      });
+    }
+
     function updateStatusUI() {
       const badge = document.getElementById('statusBadge');
       const licBox = document.getElementById('licStatusBox');
       if (isAdmin) {
         badge.textContent = 'Administrateur';
         badge.className = 'badge b-adm';
-        licBox.innerHTML = '<div class="msg msg-ok">Compte Administrateur : accès illimité et gestion des clients.</div>';
+        licBox.innerHTML = '<div class="msg msg-ok">Compte Administrateur : accès illimité et gestion des clientes.</div>';
       } else if (userProfile.isPro) {
         badge.textContent = 'Licence PRO';
         badge.className = 'badge b-pro';
-        licBox.innerHTML = '<div class="msg msg-ok">Votre licence PRO est active. Ventes illimitées.</div>';
+        licBox.innerHTML = '<div class="msg msg-ok">Votre licence PRO est active. Ventes et stock illimités.</div>';
       } else {
         badge.textContent = `Essai (${salesCache.length}/${MAX_TRIAL})`;
         badge.className = 'badge b-trial';
-        licBox.innerHTML = `<div class="msg msg-err">Mode Essai (${salesCache.length}/${MAX_TRIAL} ventes). Contactez l'administrateur avec votre e-mail Google pour activer la licence PRO après paiement.</div>`;
+        licBox.innerHTML = `<div class="msg msg-err">Mode Essai (${salesCache.length}/${MAX_TRIAL} ventes). Effectuez votre paiement ci-dessous puis envoyez votre adresse Google pour activation.</div>`;
       }
+      renderPaymentBox();
     }
 
     async function loadSales() {
@@ -276,12 +415,130 @@ function loadScript(url) {
       salesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
     }
 
+    async function loadProducts() {
+      const snap = await db.collection('users').doc(currentUser.uid).collection('products').orderBy('name', 'asc').get();
+      productsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    }
+
+    function checkLowStockNotifications() {
+      const banner = document.getElementById('lowStockAlert');
+      const lowItems = productsCache.filter(p => p.qty <= (p.minQty ?? 3));
+      if (!lowItems.length) {
+        banner.classList.add('hidden');
+        banner.innerHTML = '';
+        return;
+      }
+      const names = lowItems.map(p => `${p.name} (${p.qty} restant${p.qty > 1 ? 's' : ''})`).join(', ');
+      banner.innerHTML = `<b>Alerte Approvisionnement (${lowItems.length} produit${lowItems.length > 1 ? 's' : ''}) :</b>Stock faible pour : ${names}. Pensez à vous réapprovisionner !`;
+      banner.classList.remove('hidden');
+    }
+
+    function refreshStockDropdown() {
+      const sel = document.getElementById('stockSelect');
+      sel.innerHTML = '<option value="">-- Saisie libre ou sélectionner un produit --</option>' +
+        productsCache.map(p => `<option value="${p.id}">${p.name} (Stock : ${p.qty} • ${fmt(p.sell)})</option>`).join('');
+    }
+
+    document.getElementById('stockSelect').addEventListener('change', (e) => {
+      const prod = productsCache.find(p => p.id === e.target.value);
+      if (!prod) return;
+      document.getElementById('pName').value = prod.name;
+      document.getElementById('pBuy').value = prod.buy;
+      document.getElementById('pSell').value = prod.sell;
+    });
+
+    document.getElementById('btnAddProd').addEventListener('click', async () => {
+      const box = document.getElementById('stockMsg');
+      const name = document.getElementById('sName').value.trim();
+      const buy = parseFloat(document.getElementById('sBuy').value);
+      const sell = parseFloat(document.getElementById('sSell').value);
+      const qty = parseInt(document.getElementById('sQty').value, 10);
+      const minQty = parseInt(document.getElementById('sMin').value, 10);
+      if (!name || isNaN(buy) || isNaN(sell) || isNaN(qty) || qty < 0) {
+        box.innerHTML = '<div class="msg msg-err">Veuillez remplir tous les champs du produit.</div>';
+        return;
+      }
+      const prodData = {
+        name, buy, sell, qty,
+        minQty: isNaN(minQty) ? 3 : minQty,
+        soldTotal: 0,
+        createdAt: Date.now()
+      };
+      const ref = await db.collection('users').doc(currentUser.uid).collection('products').add(prodData);
+      productsCache.push({ id: ref.id, ...prodData });
+      productsCache.sort((a, b) => a.name.localeCompare(b.name));
+      document.getElementById('sName').value = '';
+      document.getElementById('sBuy').value = '';
+      document.getElementById('sSell').value = '';
+      document.getElementById('sQty').value = '';
+      box.innerHTML = `<div class="msg msg-ok">Produit "${name}" ajouté au stock (${qty}) !</div>`;
+      renderProducts();
+      refreshStockDropdown();
+      checkLowStockNotifications();
+    });
+
+    function renderProducts() {
+      const listEl = document.getElementById('productsList');
+      if (!productsCache.length) {
+        listEl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">Aucun produit enregistré dans votre boutique.</p>';
+        return;
+      }
+      listEl.innerHTML = productsCache.map(p => {
+        const isLow = p.qty <= (p.minQty ?? 3);
+        const sold = p.soldTotal || 0;
+        const moveTag = sold === 0
+          ? '<span class="tag-idle">Ne diminue pas (0 vendu)</span>'
+          : `<span class="tag-ok">${sold} vendu${sold > 1 ? 's' : ''}</span>`;
+        const lowTag = isLow ? `<span class="tag-low">Stock bas !</span>` : '';
+        return `
+          <div class="item">
+            <div style="flex:1">
+              <b>${p.name} ${lowTag}</b>
+              <span>Stock : <strong style="color:${isLow ? 'var(--err)' : 'var(--ink)'}">${p.qty}</strong> (Alerte ≤ ${p.minQty ?? 3}) • ${moveTag}<br>Achat: ${fmt(p.buy)} • Vente: ${fmt(p.sell)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <button type="button" class="btn btn-soft btn-qty" data-step="-1" data-id="${p.id}">-</button>
+              <button type="button" class="btn btn-ok btn-qty" data-step="1" data-id="${p.id}">+</button>
+              <button type="button" class="btn btn-danger btn-sm" data-delprod="${p.id}">X</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      listEl.querySelectorAll('[data-step]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          const delta = parseInt(btn.dataset.step, 10);
+          const prod = productsCache.find(x => x.id === id);
+          if (!prod) return;
+          const newQty = Math.max(0, prod.qty + delta);
+          await db.collection('users').doc(currentUser.uid).collection('products').doc(id).update({ qty: newQty });
+          prod.qty = newQty;
+          renderProducts();
+          refreshStockDropdown();
+          checkLowStockNotifications();
+        });
+      });
+
+      listEl.querySelectorAll('[data-delprod]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.delprod;
+          await db.collection('users').doc(currentUser.uid).collection('products').doc(id).delete();
+          productsCache = productsCache.filter(x => x.id !== id);
+          renderProducts();
+          refreshStockDropdown();
+          checkLowStockNotifications();
+        });
+      });
+    }
+
     document.getElementById('btnAddSale').addEventListener('click', async () => {
       const box = document.getElementById('saleMsg');
       if (!userProfile.isPro && !isAdmin && salesCache.length >= MAX_TRIAL) {
-        box.innerHTML = '<div class="msg msg-err">Limite de 10 ventes atteinte. Contactez l\'administrateur pour activer votre compte.</div>';
+        box.innerHTML = '<div class="msg msg-err">Limite de 10 ventes atteinte. Allez dans Compte pour activer votre licence PRO.</div>';
         return;
       }
+      const selectedProdId = document.getElementById('stockSelect').value;
       const name = document.getElementById('pName').value.trim();
       const buy = parseFloat(document.getElementById('pBuy').value);
       const sell = parseFloat(document.getElementById('pSell').value);
@@ -294,15 +551,34 @@ function loadScript(url) {
       const saleData = {
         ts: Date.now(),
         date: new Date().toLocaleDateString('fr-FR'),
-        name, buy, sell, qty, profit
+        name, buy, sell, qty, profit,
+        productId: selectedProdId || null
       };
       const docRef = await db.collection('users').doc(currentUser.uid).collection('sales').add(saleData);
       salesCache.unshift({ id: docRef.id, ...saleData });
+
+      const matchedProd = productsCache.find(p => p.id === selectedProdId || p.name.toLowerCase() === name.toLowerCase());
+      let stockNote = '';
+      if (matchedProd) {
+        const nextQty = Math.max(0, matchedProd.qty - qty);
+        const nextSold = (matchedProd.soldTotal || 0) + qty;
+        await db.collection('users').doc(currentUser.uid).collection('products').doc(matchedProd.id).update({
+          qty: nextQty,
+          soldTotal: nextSold
+        });
+        matchedProd.qty = nextQty;
+        matchedProd.soldTotal = nextSold;
+        stockNote = ` • Stock restant : ${nextQty}`;
+        refreshStockDropdown();
+        checkLowStockNotifications();
+      }
+
+      document.getElementById('stockSelect').value = '';
       document.getElementById('pName').value = '';
       document.getElementById('pBuy').value = '';
       document.getElementById('pSell').value = '';
       document.getElementById('pQty').value = '1';
-      box.innerHTML = `<div class="msg msg-ok">Vente enregistrée ! Bénéfice : ${fmt(profit)}</div>`;
+      box.innerHTML = `<div class="msg msg-ok">Vente enregistrée ! Bénéfice : ${fmt(profit)}${stockNote}</div>`;
       updateStatusUI();
     });
 
@@ -362,17 +638,17 @@ function loadScript(url) {
 
     async function loadAllUsers() {
       const listEl = document.getElementById('usersList');
-      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clients...</p>';
+      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clientes...</p>';
       const snap = await db.collection('users').get();
       const users = snap.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== currentUser.uid);
       if (!users.length) {
-        listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucun client inscrit pour le moment.</p>';
+        listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucune cliente inscrite pour le moment.</p>';
         return;
       }
       listEl.innerHTML = users.map(u => `
         <div class="item">
           <div>
-            <b>${u.name || 'Client'}</b>
+            <b>${u.name || 'Cliente'}</b>
             <span>${u.email} • Statut : <strong>${u.isPro ? 'PRO Actif' : 'Essai gratuit'}</strong></span>
           </div>
           <button type="button" class="btn btn-sm ${u.isPro ? 'btn-danger' : 'btn-ok'}" data-toggle="${u.uid}" data-pro="${u.isPro ? '1' : '0'}">
