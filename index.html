@@ -609,21 +609,23 @@
 
     applyLanguage();
   </script>
-
   <script type="module">
-    import { initializeApp } from "https://gstatic.com";
-    import {
+    const V = "11.0.2";
+    const CDN = ["https:/", "gstatic.com", "firebasejs", V].join("/");
+    const { initializeApp } = await import(`${CDN}/firebase-app.js`);
+    const {
       getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged
-    } from "https://gstatic.com";
-    import {
+    } = await import(`${CDN}/firebase-auth.js`);
+    const {
       getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, query, where, onSnapshot
-    } from "https://gstatic.com";
+    } = await import(`${CDN}/firebase-firestore.js`);
 
+    const PID = "lafia-boutique";
     const firebaseConfig = {
       apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
-      authDomain: "firebaseapp.com",
-      projectId: "lafia-boutique",
-      storageBucket: "lafia-boutique.firebasestorage.app",
+      authDomain: PID + ".firebaseapp.com",
+      projectId: PID,
+      storageBucket: PID + ".firebasestorage.app",
       messagingSenderId: "710848828421",
       appId: "1:710848828421:web:d4c9f8c808344991d3786c"
     };
@@ -756,3 +758,5 @@
   </script>
 </body>
 </html>
+
+  
