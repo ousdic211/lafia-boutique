@@ -50,9 +50,6 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
 .msg-err{background:var(--err-bg);color:var(--err)}
 .login-box{text-align:center;padding:26px 16px}
 </style>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
-<script src="https://gstatic.com"></script>
 </head>
 <body>
 <div class="wrap">
@@ -128,256 +125,278 @@ input:focus{outline:2px solid var(--brand2);border-color:transparent}
 
 <script>
 const authMsg = document.getElementById('authMsg');
-try {
-  const firebaseConfig = {
-    apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
-    authDomain: "lafia-boutique." + "firebaseapp.com",
-    projectId: "lafia-boutique",
-    storageBucket: "lafia-boutique." + "firebasestorage.app",
-    messagingSenderId: "710848828421",
-    appId: "1:710848828421:web:d4c9f8c808344991d3786c"
-  };
 
-  firebase.initializeApp(firebaseConfig);
-  const auth = firebase.auth();
-  const db = firebase.firestore();
-  const provider = new firebase.auth.GoogleAuthProvider();
-  provider.setCustomParameters({ prompt: 'select_account' });
-  const MAX_TRIAL = 10;
-
-  let currentUser = null;
-  let userProfile = { isPro: false };
-  let isAdmin = false;
-  let salesCache = [];
-
-  const fmt = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
-
-  document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
-  document.getElementById('statusBadge').textContent = 'Hors ligne';
-
-  document.getElementById('btnLogin').addEventListener('click', () => {
-    authMsg.innerHTML = '<div class="msg msg-ok">Ouverture de Google en cours...</div>';
-    auth.signInWithPopup(provider)
-      .then((res) => {
-        authMsg.innerHTML = '<div class="msg msg-ok">Connecté : ' + res.user.email + '</div>';
-      })
-      .catch((err) => {
-        authMsg.innerHTML = '<div class="msg msg-err">Erreur (' + (err.code || '') + ') : ' + err.message + '</div>';
-      });
+function loadScript(url) {
+  return new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.src = url;
+    s.onload = resolve;
+    s.onerror = () => reject(new Error('Impossible de charger : ' + url));
+    document.head.appendChild(s);
   });
-
-  document.getElementById('btnLogout').addEventListener('click', () => auth.signOut());
-
-  document.querySelectorAll('.tab').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const target = btn.dataset.tab;
-      ['vente','stats','lic','admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
-      document.getElementById('tab-' + target).classList.remove('hidden');
-      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      if (target === 'stats') renderStats();
-      if (target === 'admin' && isAdmin) loadAllUsers();
-    });
-  });
-
-  auth.onAuthStateChanged(async (user) => {
-    if (!user) {
-      currentUser = null;
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('appScreen').classList.add('hidden');
-      document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
-      document.getElementById('statusBadge').textContent = 'Hors ligne';
-      document.getElementById('statusBadge').className = 'badge b-trial';
-      return;
-    }
-
-    try {
-      currentUser = user;
-      document.getElementById('authScreen').classList.add('hidden');
-      document.getElementById('appScreen').classList.remove('hidden');
-      document.getElementById('userEmailSub').textContent = user.email;
-      document.getElementById('accEmail').textContent = user.email;
-
-      const adminRef = db.collection('config').doc('admin');
-      const adminSnap = await adminRef.get();
-      if (!adminSnap.exists) {
-        await adminRef.set({ uid: user.uid, email: user.email, createdAt: Date.now() });
-        isAdmin = true;
-      } else {
-        isAdmin = adminSnap.data().uid === user.uid;
-      }
-
-      const userRef = db.collection('users').doc(user.uid);
-      const userSnap = await userRef.get();
-      if (!userSnap.exists) {
-        userProfile = { email: user.email, name: user.displayName || '', isPro: isAdmin, createdAt: Date.now() };
-        await userRef.set(userProfile);
-      } else {
-        userProfile = userSnap.data();
-        if (isAdmin && !userProfile.isPro) {
-          userProfile.isPro = true;
-          await userRef.update({ isPro: true });
-        }
-      }
-
-      if (isAdmin) {
-        document.getElementById('tabBtnAdmin').classList.remove('hidden');
-      } else {
-        document.getElementById('tabBtnAdmin').classList.add('hidden');
-      }
-
-      await loadSales();
-      updateStatusUI();
-    } catch (err) {
-      document.getElementById('authScreen').classList.remove('hidden');
-      document.getElementById('appScreen').classList.add('hidden');
-      authMsg.innerHTML = `<div class="msg msg-err">Compte Google OK (${user.email}), mais erreur base de données : ${err.message}</div>`;
-    }
-  });
-
-  function updateStatusUI() {
-    const badge = document.getElementById('statusBadge');
-    const licBox = document.getElementById('licStatusBox');
-    if (isAdmin) {
-      badge.textContent = 'Administrateur';
-      badge.className = 'badge b-adm';
-      licBox.innerHTML = '<div class="msg msg-ok">Compte Administrateur : accès illimité et gestion des clients.</div>';
-    } else if (userProfile.isPro) {
-      badge.textContent = 'Licence PRO';
-      badge.className = 'badge b-pro';
-      licBox.innerHTML = '<div class="msg msg-ok">Votre licence PRO est active. Ventes illimitées.</div>';
-    } else {
-      badge.textContent = `Essai (${salesCache.length}/${MAX_TRIAL})`;
-      badge.className = 'badge b-trial';
-      licBox.innerHTML = `<div class="msg msg-err">Mode Essai (${salesCache.length}/${MAX_TRIAL} ventes). Contactez l'administrateur avec votre e-mail Google pour activer la licence PRO après paiement.</div>`;
-    }
-  }
-
-  async function loadSales() {
-    const snap = await db.collection('users').doc(currentUser.uid).collection('sales').orderBy('ts', 'desc').get();
-    salesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  }
-
-  document.getElementById('btnAddSale').addEventListener('click', async () => {
-    const box = document.getElementById('saleMsg');
-    if (!userProfile.isPro && !isAdmin && salesCache.length >= MAX_TRIAL) {
-      box.innerHTML = '<div class="msg msg-err">Limite de 10 ventes atteinte. Contactez l\'administrateur pour activer votre compte.</div>';
-      return;
-    }
-    const name = document.getElementById('pName').value.trim();
-    const buy = parseFloat(document.getElementById('pBuy').value);
-    const sell = parseFloat(document.getElementById('pSell').value);
-    const qty = parseInt(document.getElementById('pQty').value, 10) || 1;
-    if (!name || isNaN(buy) || isNaN(sell) || qty < 1) {
-      box.innerHTML = '<div class="msg msg-err">Veuillez remplir tous les champs correctement.</div>';
-      return;
-    }
-    const profit = (sell - buy) * qty;
-    const saleData = {
-      ts: Date.now(),
-      date: new Date().toLocaleDateString('fr-FR'),
-      name, buy, sell, qty, profit
-    };
-    const docRef = await db.collection('users').doc(currentUser.uid).collection('sales').add(saleData);
-    salesCache.unshift({ id: docRef.id, ...saleData });
-    document.getElementById('pName').value = '';
-    document.getElementById('pBuy').value = '';
-    document.getElementById('pSell').value = '';
-    document.getElementById('pQty').value = '1';
-    box.innerHTML = `<div class="msg msg-ok">Vente enregistrée ! Bénéfice : ${fmt(profit)}</div>`;
-    updateStatusUI();
-  });
-
-  function renderStats() {
-    let rev = 0, cost = 0, prof = 0, items = 0;
-    salesCache.forEach(s => {
-      rev += s.sell * s.qty;
-      cost += s.buy * s.qty;
-      prof += s.profit;
-      items += s.qty;
-    });
-    document.getElementById('kRev').textContent = fmt(rev);
-    document.getElementById('kCost').textContent = fmt(cost);
-    const pEl = document.getElementById('kProf');
-    pEl.textContent = fmt(prof);
-    pEl.className = prof >= 0 ? 'profit' : 'loss';
-    document.getElementById('kCount').textContent = items;
-
-    const listEl = document.getElementById('salesList');
-    if (!salesCache.length) {
-      listEl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">Aucune vente enregistrée.</p>';
-      return;
-    }
-    listEl.innerHTML = salesCache.map(s => `
-      <div class="item">
-        <div>
-          <b>${s.name} (x${s.qty})</b>
-          <span>${s.date} • Vente: ${fmt(s.sell * s.qty)} • Gain: <strong class="${s.profit>=0?'profit':'loss'}">${fmt(s.profit)}</strong></span>
-        </div>
-        <button type="button" class="btn btn-danger btn-sm" data-del="${s.id}">Suppr.</button>
-      </div>
-    `).join('');
-
-    listEl.querySelectorAll('[data-del]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const id = btn.dataset.del;
-        await db.collection('users').doc(currentUser.uid).collection('sales').doc(id).delete();
-        salesCache = salesCache.filter(x => x.id !== id);
-        renderStats();
-        updateStatusUI();
-      });
-    });
-  }
-
-  document.getElementById('btnCsv').addEventListener('click', () => {
-    if (!salesCache.length) return;
-    let csv = 'Date;Article;Quantite;Prix_Achat;Prix_Vente;Benefice_FCFA\n';
-    salesCache.forEach(s => {
-      csv += `${s.date};"${s.name.replace(/"/g,'')}";${s.qty};${s.buy};${s.sell};${s.profit}\n`;
-    });
-    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'lafia_boutique_ventes.csv';
-    a.click();
-  });
-
-  async function loadAllUsers() {
-    const listEl = document.getElementById('usersList');
-    listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clients...</p>';
-    const snap = await db.collection('users').get();
-    const users = snap.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== currentUser.uid);
-    if (!users.length) {
-      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucun client inscrit pour le moment.</p>';
-      return;
-    }
-    listEl.innerHTML = users.map(u => `
-      <div class="item">
-        <div>
-          <b>${u.name || 'Client'}</b>
-          <span>${u.email} • Statut : <strong>${u.isPro ? 'PRO Actif' : 'Essai gratuit'}</strong></span>
-        </div>
-        <button type="button" class="btn btn-sm ${u.isPro ? 'btn-danger' : 'btn-ok'}" data-toggle="${u.uid}" data-pro="${u.isPro ? '1' : '0'}">
-          ${u.isPro ? 'Bloquer' : 'Activer PRO'}
-        </button>
-      </div>
-    `).join('');
-
-    listEl.querySelectorAll('[data-toggle]').forEach(btn => {
-      btn.addEventListener('click', async () => {
-        const uid = btn.dataset.toggle;
-        const nextPro = btn.dataset.pro === '0';
-        await db.collection('users').doc(uid).update({ isPro: nextPro });
-        loadAllUsers();
-      });
-    });
-  }
-
-  document.getElementById('btnRefreshUsers').addEventListener('click', loadAllUsers);
-} catch (fatal) {
-  document.getElementById('statusBadge').textContent = 'Erreur';
-  authMsg.innerHTML = '<div class="msg msg-err">Erreur chargement : ' + fatal.message + '</div>';
 }
+
+(async function boot() {
+  try {
+    const d1 = 'https://' + 'gstatic.com';
+    const d2 = 'firebasejs';
+    const d3 = '10.12.2';
+    const base = [d1, d2, d3].join('/') + '/';
+
+    await loadScript(base + 'firebase-app-compat.js');
+    await loadScript(base + 'firebase-auth-compat.js');
+    await loadScript(base + 'firebase-firestore-compat.js');
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
+      authDomain: "lafia-boutique." + "firebaseapp.com",
+      projectId: "lafia-boutique",
+      storageBucket: "lafia-boutique." + "firebasestorage.app",
+      messagingSenderId: "710848828421",
+      appId: "1:710848828421:web:d4c9f8c808344991d3786c"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+    const db = firebase.firestore();
+    const provider = new firebase.auth.GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: 'select_account' });
+    const MAX_TRIAL = 10;
+
+    let currentUser = null;
+    let userProfile = { isPro: false };
+    let isAdmin = false;
+    let salesCache = [];
+
+    const fmt = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+
+    document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
+    document.getElementById('statusBadge').textContent = 'Hors ligne';
+
+    document.getElementById('btnLogin').addEventListener('click', () => {
+      authMsg.innerHTML = '<div class="msg msg-ok">Ouverture de Google en cours...</div>';
+      auth.signInWithPopup(provider)
+        .then((res) => {
+          authMsg.innerHTML = '<div class="msg msg-ok">Connecté : ' + res.user.email + '</div>';
+        })
+        .catch((err) => {
+          authMsg.innerHTML = '<div class="msg msg-err">Erreur (' + (err.code || '') + ') : ' + err.message + '</div>';
+        });
+    });
+
+    document.getElementById('btnLogout').addEventListener('click', () => auth.signOut());
+
+    document.querySelectorAll('.tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.tab;
+        ['vente','stats','lic','admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
+        document.getElementById('tab-' + target).classList.remove('hidden');
+        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (target === 'stats') renderStats();
+        if (target === 'admin' && isAdmin) loadAllUsers();
+      });
+    });
+
+    auth.onAuthStateChanged(async (user) => {
+      if (!user) {
+        currentUser = null;
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appScreen').classList.add('hidden');
+        document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
+        document.getElementById('statusBadge').textContent = 'Hors ligne';
+        document.getElementById('statusBadge').className = 'badge b-trial';
+        return;
+      }
+
+      try {
+        currentUser = user;
+        document.getElementById('authScreen').classList.add('hidden');
+        document.getElementById('appScreen').classList.remove('hidden');
+        document.getElementById('userEmailSub').textContent = user.email;
+        document.getElementById('accEmail').textContent = user.email;
+
+        const adminRef = db.collection('config').doc('admin');
+        const adminSnap = await adminRef.get();
+        if (!adminSnap.exists) {
+          await adminRef.set({ uid: user.uid, email: user.email, createdAt: Date.now() });
+          isAdmin = true;
+        } else {
+          isAdmin = adminSnap.data().uid === user.uid;
+        }
+
+        const userRef = db.collection('users').doc(user.uid);
+        const userSnap = await userRef.get();
+        if (!userSnap.exists) {
+          userProfile = { email: user.email, name: user.displayName || '', isPro: isAdmin, createdAt: Date.now() };
+          await userRef.set(userProfile);
+        } else {
+          userProfile = userSnap.data();
+          if (isAdmin && !userProfile.isPro) {
+            userProfile.isPro = true;
+            await userRef.update({ isPro: true });
+          }
+        }
+
+        if (isAdmin) {
+          document.getElementById('tabBtnAdmin').classList.remove('hidden');
+        } else {
+          document.getElementById('tabBtnAdmin').classList.add('hidden');
+        }
+
+        await loadSales();
+        updateStatusUI();
+      } catch (err) {
+        document.getElementById('authScreen').classList.remove('hidden');
+        document.getElementById('appScreen').classList.add('hidden');
+        authMsg.innerHTML = `<div class="msg msg-err">Compte Google OK (${user.email}), mais erreur base de données : ${err.message}</div>`;
+      }
+    });
+
+    function updateStatusUI() {
+      const badge = document.getElementById('statusBadge');
+      const licBox = document.getElementById('licStatusBox');
+      if (isAdmin) {
+        badge.textContent = 'Administrateur';
+        badge.className = 'badge b-adm';
+        licBox.innerHTML = '<div class="msg msg-ok">Compte Administrateur : accès illimité et gestion des clients.</div>';
+      } else if (userProfile.isPro) {
+        badge.textContent = 'Licence PRO';
+        badge.className = 'badge b-pro';
+        licBox.innerHTML = '<div class="msg msg-ok">Votre licence PRO est active. Ventes illimitées.</div>';
+      } else {
+        badge.textContent = `Essai (${salesCache.length}/${MAX_TRIAL})`;
+        badge.className = 'badge b-trial';
+        licBox.innerHTML = `<div class="msg msg-err">Mode Essai (${salesCache.length}/${MAX_TRIAL} ventes). Contactez l'administrateur avec votre e-mail Google pour activer la licence PRO après paiement.</div>`;
+      }
+    }
+
+    async function loadSales() {
+      const snap = await db.collection('users').doc(currentUser.uid).collection('sales').orderBy('ts', 'desc').get();
+      salesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    }
+
+    document.getElementById('btnAddSale').addEventListener('click', async () => {
+      const box = document.getElementById('saleMsg');
+      if (!userProfile.isPro && !isAdmin && salesCache.length >= MAX_TRIAL) {
+        box.innerHTML = '<div class="msg msg-err">Limite de 10 ventes atteinte. Contactez l\'administrateur pour activer votre compte.</div>';
+        return;
+      }
+      const name = document.getElementById('pName').value.trim();
+      const buy = parseFloat(document.getElementById('pBuy').value);
+      const sell = parseFloat(document.getElementById('pSell').value);
+      const qty = parseInt(document.getElementById('pQty').value, 10) || 1;
+      if (!name || isNaN(buy) || isNaN(sell) || qty < 1) {
+        box.innerHTML = '<div class="msg msg-err">Veuillez remplir tous les champs correctement.</div>';
+        return;
+      }
+      const profit = (sell - buy) * qty;
+      const saleData = {
+        ts: Date.now(),
+        date: new Date().toLocaleDateString('fr-FR'),
+        name, buy, sell, qty, profit
+      };
+      const docRef = await db.collection('users').doc(currentUser.uid).collection('sales').add(saleData);
+      salesCache.unshift({ id: docRef.id, ...saleData });
+      document.getElementById('pName').value = '';
+      document.getElementById('pBuy').value = '';
+      document.getElementById('pSell').value = '';
+      document.getElementById('pQty').value = '1';
+      box.innerHTML = `<div class="msg msg-ok">Vente enregistrée ! Bénéfice : ${fmt(profit)}</div>`;
+      updateStatusUI();
+    });
+
+    function renderStats() {
+      let rev = 0, cost = 0, prof = 0, items = 0;
+      salesCache.forEach(s => {
+        rev += s.sell * s.qty;
+        cost += s.buy * s.qty;
+        prof += s.profit;
+        items += s.qty;
+      });
+      document.getElementById('kRev').textContent = fmt(rev);
+      document.getElementById('kCost').textContent = fmt(cost);
+      const pEl = document.getElementById('kProf');
+      pEl.textContent = fmt(prof);
+      pEl.className = prof >= 0 ? 'profit' : 'loss';
+      document.getElementById('kCount').textContent = items;
+
+      const listEl = document.getElementById('salesList');
+      if (!salesCache.length) {
+        listEl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">Aucune vente enregistrée.</p>';
+        return;
+      }
+      listEl.innerHTML = salesCache.map(s => `
+        <div class="item">
+          <div>
+            <b>${s.name} (x${s.qty})</b>
+            <span>${s.date} • Vente: ${fmt(s.sell * s.qty)} • Gain: <strong class="${s.profit>=0?'profit':'loss'}">${fmt(s.profit)}</strong></span>
+          </div>
+          <button type="button" class="btn btn-danger btn-sm" data-del="${s.id}">Suppr.</button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-del]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.del;
+          await db.collection('users').doc(currentUser.uid).collection('sales').doc(id).delete();
+          salesCache = salesCache.filter(x => x.id !== id);
+          renderStats();
+          updateStatusUI();
+        });
+      });
+    }
+
+    document.getElementById('btnCsv').addEventListener('click', () => {
+      if (!salesCache.length) return;
+      let csv = 'Date;Article;Quantite;Prix_Achat;Prix_Vente;Benefice_FCFA\n';
+      salesCache.forEach(s => {
+        csv += `${s.date};"${s.name.replace(/"/g,'')}";${s.qty};${s.buy};${s.sell};${s.profit}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'lafia_boutique_ventes.csv';
+      a.click();
+    });
+
+    async function loadAllUsers() {
+      const listEl = document.getElementById('usersList');
+      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clients...</p>';
+      const snap = await db.collection('users').get();
+      const users = snap.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== currentUser.uid);
+      if (!users.length) {
+        listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucun client inscrit pour le moment.</p>';
+        return;
+      }
+      listEl.innerHTML = users.map(u => `
+        <div class="item">
+          <div>
+            <b>${u.name || 'Client'}</b>
+            <span>${u.email} • Statut : <strong>${u.isPro ? 'PRO Actif' : 'Essai gratuit'}</strong></span>
+          </div>
+          <button type="button" class="btn btn-sm ${u.isPro ? 'btn-danger' : 'btn-ok'}" data-toggle="${u.uid}" data-pro="${u.isPro ? '1' : '0'}">
+            ${u.isPro ? 'Bloquer' : 'Activer PRO'}
+          </button>
+        </div>
+      `).join('');
+
+      listEl.querySelectorAll('[data-toggle]').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const uid = btn.dataset.toggle;
+          const nextPro = btn.dataset.pro === '0';
+          await db.collection('users').doc(uid).update({ isPro: nextPro });
+          loadAllUsers();
+        });
+      });
+    }
+
+    document.getElementById('btnRefreshUsers').addEventListener('click', loadAllUsers);
+  } catch (fatal) {
+    document.getElementById('statusBadge').textContent = 'Erreur';
+    authMsg.innerHTML = '<div class="msg msg-err">Erreur chargement : ' + fatal.message + '</div>';
+  }
+})();
 </script>
 </body>
 </html>
