@@ -3,42 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LAFIA BOUTIQUE — Vente, Stock & Analytique</title>
-  <link rel="preconnect" href="https://googleapis.com" />
-  <link rel="preconnect" href="https://gstatic.com" crossorigin />
-  <link href="https://googleapis.com" rel="stylesheet" />
+  <title>LAFIA BOUTIQUE</title>
   <style>
     :root {
-      --bg: #f3f5f9;
-      --surface: #ffffff;
-      --surface-alt: #f8fafc;
-      --ink: #0f172a;
-      --muted: #526074;
-      --border: #e2e8f0;
-      --brand: #0f4c81;
-      --brand-2: #0284c7;
-      --green: #15803d;
-      --green-bg: #dcfce7;
-      --red: #dc2626;
-      --red-bg: #fee2e2;
-      --amber: #b45309;
-      --amber-bg: #fef3c7;
+      --bg: #f3f5f9; --surface: #ffffff; --surface-alt: #f8fafc;
+      --ink: #0f172a; --muted: #526074; --border: #e2e8f0;
+      --brand: #0f4c81; --brand-2: #0284c7;
+      --green: #15803d; --green-bg: #dcfce7;
+      --red: #dc2626; --red-bg: #fee2e2;
+      --amber: #b45309; --amber-bg: #fef3c7;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     body {
-      margin: 0;
-      font-family: "Inter", -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      padding-bottom: 80px;
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--ink); padding-bottom: 80px;
     }
     .hidden { display: none !important; }
     .topbar {
-      position: sticky; top: 0; z-index: 30;
-      background: rgba(255,255,255,0.96);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 16px;
+      position: sticky; top: 0; z-index: 30; background: #fff;
+      border-bottom: 1px solid var(--border); padding: 12px 16px;
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
     .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
@@ -121,7 +104,6 @@
       <button id="adminTabBtn" class="btn hidden" data-tab="admin" type="button">Admin</button>
     </nav>
 
-    <!-- ONGLET VENTE -->
     <section id="tab-vente" class="card">
       <h3 style="margin-top:0;">Nouvelle vente</h3>
       <form id="saleForm">
@@ -140,7 +122,6 @@
       <div id="recentSales" style="margin-top:14px;"></div>
     </section>
 
-    <!-- ONGLET STOCK -->
     <section id="tab-stock" class="card hidden">
       <h3 style="margin-top:0;">Ajouter un produit</h3>
       <form id="prodForm">
@@ -159,7 +140,6 @@
       <div id="stockList"></div>
     </section>
 
-    <!-- ONGLET ANALYTIQUE -->
     <section id="tab-bilan" class="card hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
         <h3 style="margin:0;">Bilan FCFA</h3>
@@ -173,25 +153,34 @@
       </div>
     </section>
 
-    <!-- ONGLET ACTIVATION -->
     <section id="tab-pro" class="card hidden">
       <h3 style="margin-top:0;">Licence LAFIA BOUTIQUE</h3>
       <p id="proInfo" style="font-weight:700;">Essai gratuit : 10 ventes maximum.</p>
       <div id="paymentInstructions" class="pay-box">Connectez-vous avec Google pour voir les modalités d'activation.</div>
     </section>
 
-    <!-- ONGLET ADMIN -->
     <section id="tab-admin" class="card hidden">
       <h3 style="margin-top:0;">Panneau Administrateur</h3>
       <div style="margin-bottom:16px;">
         <label style="font-weight:700;font-size:13px;display:block;margin-bottom:6px;">Instructions de paiement clients (Orange Money / Wave / WhatsApp)</label>
-        <textarea id="adminPayText" rows="3" placeholder="Ex: Envoyez 5 000 FCFA sur Orange Money / Wave puis envoyez votre adresse email sur WhatsApp..."></textarea>
+        <textarea id="adminPayText" rows="3" placeholder="Ex: Envoyez 5 000 FCFA sur Orange Money / Wave..."></textarea>
         <button id="savePayConfigBtn" class="btn btn-primary btn-sm" type="button">Enregistrer les infos paiement</button>
       </div>
       <h4>Utilisateurs inscrits (Activation PRO)</h4>
       <div id="adminUsersList"></div>
     </section>
   </main>
+
+  <script>
+    document.querySelectorAll(".tabs .btn").forEach(function(btn) {
+      btn.addEventListener("click", function() {
+        document.querySelectorAll(".tabs .btn").forEach(function(b) { b.classList.remove("btn-primary"); });
+        btn.classList.add("btn-primary");
+        document.querySelectorAll("main section").forEach(function(s) { s.classList.add("hidden"); });
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
+      });
+    });
+  </script>
 
   <script type="module">
     import { initializeApp } from "https://gstatic.com";
@@ -227,15 +216,6 @@
     let unsubUsers = null;
 
     const fmt = n => Number(n || 0).toLocaleString("fr-FR") + " FCFA";
-
-    document.querySelectorAll(".tabs .btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.remove("btn-primary"));
-        btn.classList.add("btn-primary");
-        document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
-        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
-      });
-    });
 
     getRedirectResult(auth).catch(() => {});
     document.getElementById("loginBtn").addEventListener("click", async () => {
@@ -351,7 +331,7 @@
 
     document.getElementById("prodForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) return alert("Connectez-vous d'abord avec Google.");
+      if (!currentUser) return alert("Appuyez sur Connexion Google en haut à droite d'abord.");
       await addDoc(collection(db, "products"), {
         userId: currentUser.uid,
         name: document.getElementById("pName").value.trim(),
@@ -379,7 +359,7 @@
 
     document.getElementById("saleForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!currentUser) return alert("Connectez-vous d'abord avec Google.");
+      if (!currentUser) return alert("Appuyez sur Connexion Google en haut à droite d'abord.");
       if (!isPro && sales.length >= 10) {
         return alert("Limite gratuite de 10 ventes atteinte. Passez en version PRO dans l'onglet Activation.");
       }
