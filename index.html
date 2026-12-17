@@ -1,678 +1,483 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-<meta name="apple-mobile-web-app-title" content="LAFIA BOUTIQUE" />
-<title>LAFIA BOUTIQUE</title>
-<style>
-:root{--bg:#f1f5f9;--card:#ffffff;--ink:#0f172a;--muted:#64748b;--brand:#0f4c81;--brand2:#0284c7;--ok:#15803d;--ok-bg:#dcfce7;--warn:#b45309;--warn-bg:#fef3c7;--err:#dc2626;--err-bg:#fee2e2;--border:#e2e8f0}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);padding-bottom:40px}
-.wrap{max-width:540px;margin:0 auto;padding:14px}
-.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(15,23,42,.04)}
-.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px}
-h1{margin:0;font-size:19px;font-weight:800;color:var(--brand)}
-.sub{margin:2px 0 0;font-size:12px;color:var(--muted)}
-.badge{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
-.b-trial{background:var(--warn-bg);color:var(--warn)}
-.b-pro{background:var(--ok-bg);color:var(--ok)}
-.b-adm{background:#e0e7ff;color:#3730a3}
-.alert-banner{background:var(--err-bg);border:1.5px solid #fca5a5;color:#991b1b;border-radius:16px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.4}
-.alert-banner b{display:block;font-size:14px;margin-bottom:3px;color:var(--err)}
-.tabs{display:flex;gap:5px;background:var(--card);padding:5px;border-radius:16px;border:1px solid var(--border);margin-bottom:12px;overflow-x:auto}
-.tab{flex:1;border:0;background:transparent;padding:10px 4px;border-radius:12px;font-weight:700;font-size:12.5px;color:var(--brand);cursor:pointer;white-space:nowrap}
-.tab.active{background:var(--brand);color:#fff}
-.hidden{display:none!important}
-label{display:block;font-size:13px;font-weight:700;margin:10px 0 5px;color:#334155}
-input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:12px;font-size:15px;background:#fff;color:var(--ink)}
-input:focus,select:focus{outline:2px solid var(--brand2);border-color:transparent}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.btn{width:100%;border:0;border-radius:13px;padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:12px;text-align:center;text-decoration:none;display:block}
-.btn-main{background:var(--brand2);color:#fff}
-.btn-google{background:#0f172a;color:#fff;display:flex;align-items:center;justify-content:center;gap:10px}
-.btn-wa{background:#16a34a;color:#fff}
-.btn-soft{background:#f1f5f9;color:var(--ink);border:1px solid var(--border)}
-.btn-sm{padding:8px 11px;font-size:12px;margin:0;width:auto;border-radius:9px;display:inline-block}
-.btn-qty{width:34px;height:34px;padding:0;margin:0;border-radius:10px;font-size:18px;font-weight:800;display:inline-flex;align-items:center;justify-content:center}
-.btn-ok{background:var(--ok);color:#fff}
-.btn-danger{background:var(--err-bg);color:var(--err)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kpi{background:#f8fafc;border:1px solid var(--border);border-radius:14px;padding:12px}
-.kpi small{display:block;font-size:12px;color:var(--muted);font-weight:600}
-.kpi strong{display:block;font-size:17px;margin-top:4px;color:var(--ink)}
-.profit{color:var(--ok)!important}
-.loss{color:var(--err)!important}
-.item{border-top:1px solid var(--border);padding:12px 0;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.item:first-child{border-top:0;padding-top:0}
-.item b{font-size:14px;display:block}
-.item span{font-size:12px;color:var(--muted);word-break:break-word}
-.pay-box{background:#f8fafc;border:1.5px solid #cbd5e1;border-radius:14px;padding:14px;margin-top:12px}
-.pay-line{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px}
-.pay-line:last-child{border-bottom:0;padding-bottom:0}
-.tag-low{display:inline-block;background:var(--err-bg);color:var(--err);font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;margin-left:4px}
-.tag-ok{display:inline-block;background:var(--ok-bg);color:var(--ok);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:4px}
-.tag-idle{display:inline-block;background:var(--warn-bg);color:var(--warn);font-size:11px;font-weight:700;padding:2px 7px;border-radius:6px;margin-left:4px}
-.msg{margin-top:10px;font-size:13px;font-weight:700;padding:10px;border-radius:10px;text-align:left}
-.msg-ok{background:var(--ok-bg);color:var(--ok)}
-.msg-err{background:var(--err-bg);color:var(--err)}
-.login-box{text-align:center;padding:26px 16px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LAFIA BOUTIQUE — Vente, Stock & Analytique</title>
+  <link rel="preconnect" href="https://googleapis.com" />
+  <link rel="preconnect" href="https://gstatic.com" crossorigin />
+  <link href="https://googleapis.com" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f5f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --ink: #0f172a;
+      --muted: #526074;
+      --border: #e2e8f0;
+      --brand: #0f4c81;
+      --brand-2: #0284c7;
+      --green: #15803d;
+      --green-bg: #dcfce7;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --amber: #b45309;
+      --amber-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: "Inter", -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      padding-bottom: 80px;
+    }
+    .hidden { display: none !important; }
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: #fff; font-weight: 900; display: grid; place-items: center;
+    }
+    .container { max-width: 960px; margin: 0 auto; padding: 14px; }
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; }
+    .tabs .btn { flex: 1; white-space: nowrap; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+      padding: 10px 12px; border-radius: 12px; font-weight: 700; cursor: pointer; font-size: 13px;
+    }
+    .btn-primary { background: var(--brand); color: #fff; border-color: var(--brand); }
+    .btn-green { background: var(--green); color: #fff; border-color: var(--green); }
+    .btn-red { background: var(--red); color: #fff; border-color: var(--red); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 9px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px; margin-bottom: 14px;
+    }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 10px; font-size: 15px; margin-bottom: 10px; background: #fff; font-family: inherit;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi-val { font-size: 17px; font-weight: 900; margin-top: 4px; }
+    .alert-low {
+      background: var(--amber-bg); color: var(--amber); border: 1px solid #fcd34d;
+      padding: 10px 12px; border-radius: 12px; font-weight: 700; margin-bottom: 12px; font-size: 13px;
+    }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid var(--border);
+    }
+    .row:last-child { border-bottom: none; }
+    .qty-box { display: flex; align-items: center; gap: 8px; }
+    .qty-btn {
+      width: 34px; height: 34px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--surface-alt); font-weight: 900; font-size: 16px; cursor: pointer;
+    }
+    .badge {
+      display: inline-block; padding: 3px 8px; border-radius: 999px; font-size: 11px; font-weight: 800;
+    }
+    .badge-ok { background: var(--green-bg); color: var(--green); }
+    .badge-low { background: var(--red-bg); color: var(--red); }
+    .pay-box {
+      background: var(--surface-alt); border: 1px dashed var(--brand-2);
+      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 14px; white-space: pre-line;
+    }
+  </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="card hdr">
-    <div>
-      <h1>LAFIA BOUTIQUE</h1>
-      <p id="userEmailSub" class="sub">Initialisation...</p>
-    </div>
-    <span id="statusBadge" class="badge b-trial">Chargement...</span>
-  </div>
-
-  <div id="lowStockAlert" class="alert-banner hidden"></div>
-
-  <div id="authScreen" class="card login-box">
-    <h2 style="margin:0 0 8px;font-size:18px;color:var(--brand)">Bienvenue sur LAFIA BOUTIQUE</h2>
-    <p style="margin:0 0 16px;font-size:13px;color:var(--muted)">Connectez-vous avec votre compte Google pour gérer votre stock, vos ventes et votre licence.</p>
-    <button type="button" id="btnLogin" class="btn btn-google">Continuer avec Google</button>
-    <div id="authMsg"></div>
-  </div>
-
-  <div id="appScreen" class="hidden">
-    <div class="tabs">
-      <button type="button" class="tab active" data-tab="vente">Vente</button>
-      <button type="button" class="tab" data-tab="stock">Stock</button>
-      <button type="button" class="tab" data-tab="stats">Analytique</button>
-      <button type="button" class="tab" data-tab="lic">Compte</button>
-      <button type="button" id="tabBtnAdmin" class="tab hidden" data-tab="admin">Clients</button>
-    </div>
-
-    <div id="tab-vente" class="card">
-      <label>Choisir dans mon stock (optionnel)</label>
-      <select id="stockSelect">
-        <option value="">-- Saisie libre ou sélectionner un produit --</option>
-      </select>
-      <label>Nom de l'article</label>
-      <input id="pName" placeholder="Ex : Chaussures, Tissu, Parfum..." />
-      <div class="row2">
-        <div>
-          <label>Prix d'achat (FCFA)</label>
-          <input id="pBuy" type="number" inputmode="numeric" placeholder="0" />
-        </div>
-        <div>
-          <label>Prix de vente (FCFA)</label>
-          <input id="pSell" type="number" inputmode="numeric" placeholder="0" />
-        </div>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">LB</div>
+      <div style="min-width:0;">
+        <div style="font-weight:900;font-size:15px;">LAFIA BOUTIQUE</div>
+        <div id="userStatus" style="font-size:11px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;">Non connecté</div>
       </div>
-      <label>Quantité vendue</label>
-      <input id="pQty" type="number" inputmode="numeric" value="1" min="1" />
-      <button type="button" id="btnAddSale" class="btn btn-main">Enregistrer la vente</button>
-      <div id="saleMsg"></div>
     </div>
-
-    <div id="tab-stock" class="card hidden">
-      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:6px">Ajouter un produit en boutique</strong>
-      <label>Nom du produit</label>
-      <input id="sName" placeholder="Ex : Bazin riche, Sac à main..." />
-      <div class="row2">
-        <div>
-          <label>Prix d'achat (FCFA)</label>
-          <input id="sBuy" type="number" inputmode="numeric" placeholder="0" />
-        </div>
-        <div>
-          <label>Prix de vente (FCFA)</label>
-          <input id="sSell" type="number" inputmode="numeric" placeholder="0" />
-        </div>
-      </div>
-      <div class="row2">
-        <div>
-          <label>Quantité en stock</label>
-          <input id="sQty" type="number" inputmode="numeric" placeholder="10" min="0" />
-        </div>
-        <div>
-          <label>Alerte si stock ≤</label>
-          <input id="sMin" type="number" inputmode="numeric" value="3" min="0" />
-        </div>
-      </div>
-      <button type="button" id="btnAddProd" class="btn btn-main">Enregistrer le produit</button>
-      <div id="stockMsg"></div>
-
-      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
-      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:10px">Inventaire & mouvements</strong>
-      <div id="productsList"></div>
+    <div style="display:flex;gap:6px;flex-shrink:0;">
+      <button id="loginBtn" class="btn btn-primary btn-sm" type="button">Connexion Google</button>
+      <button id="logoutBtn" class="btn btn-sm hidden" type="button">Quitter</button>
     </div>
+  </header>
 
-    <div id="tab-stats" class="card hidden">
-      <div class="kpis">
-        <div class="kpi"><small>Chiffre d'affaires</small><strong id="kRev">0 FCFA</strong></div>
-        <div class="kpi"><small>Bénéfice net</small><strong id="kProf" class="profit">0 FCFA</strong></div>
-        <div class="kpi"><small>Coût d'achat total</small><strong id="kCost">0 FCFA</strong></div>
-        <div class="kpi"><small>Articles vendus</small><strong id="kCount">0</strong></div>
-      </div>
-      <button type="button" id="btnCsv" class="btn btn-soft" style="margin-top:0;margin-bottom:12px">Exporter les ventes (CSV)</button>
-      <div id="salesList"></div>
-    </div>
+  <main class="container">
+    <div id="lowStockBanner" class="alert-low hidden"></div>
 
-    <div id="tab-lic" class="card hidden">
-      <p style="margin:0 0 6px;font-size:13px;color:var(--muted)">Compte connecté :</p>
-      <strong id="accEmail" style="font-size:15px;display:block;margin-bottom:12px"></strong>
-      <div id="licStatusBox"></div>
-      <div id="clientPayBox"></div>
-      <button type="button" id="btnLogout" class="btn btn-soft">Se déconnecter</button>
-    </div>
+    <nav class="tabs">
+      <button class="btn btn-primary" data-tab="vente" type="button">Vente</button>
+      <button class="btn" data-tab="stock" type="button">Stock</button>
+      <button class="btn" data-tab="bilan" type="button">Analytique</button>
+      <button class="btn" data-tab="pro" type="button">Activation</button>
+      <button id="adminTabBtn" class="btn hidden" data-tab="admin" type="button">Admin</button>
+    </nav>
 
-    <div id="tab-admin" class="card hidden">
-      <strong style="font-size:15px;color:var(--brand);display:block;margin-bottom:6px">Mes modes de paiement (affichés aux clientes)</strong>
-      <label>Tarif de la licence PRO</label>
-      <input id="cfgPrice" placeholder="Ex : 5 000 FCFA / mois ou 15 000 FCFA à vie" />
-      <div class="row2">
-        <div>
-          <label>Numéro Orange Money</label>
-          <input id="cfgOm" type="tel" placeholder="Ex : +223 7X XX XX XX" />
+    <!-- ONGLET VENTE -->
+    <section id="tab-vente" class="card">
+      <h3 style="margin-top:0;">Nouvelle vente</h3>
+      <form id="saleForm">
+        <select id="saleProduct" required></select>
+        <div class="grid-2">
+          <input id="saleQty" type="number" min="1" value="1" placeholder="Quantité" required />
+          <select id="salePayment">
+            <option value="Espèces">Espèces</option>
+            <option value="Orange Money">Orange Money</option>
+            <option value="Wave">Wave</option>
+            <option value="Moov Money">Moov Money</option>
+          </select>
         </div>
-        <div>
-          <label>Numéro Wave / Moov</label>
-          <input id="cfgWave" type="tel" placeholder="Ex : +223 6X XX XX XX" />
+        <button class="btn btn-primary" style="width:100%;" type="submit">Enregistrer la vente</button>
+      </form>
+      <div id="recentSales" style="margin-top:14px;"></div>
+    </section>
+
+    <!-- ONGLET STOCK -->
+    <section id="tab-stock" class="card hidden">
+      <h3 style="margin-top:0;">Ajouter un produit</h3>
+      <form id="prodForm">
+        <input id="pName" placeholder="Nom du produit" required />
+        <div class="grid-2">
+          <input id="pPrice" type="number" min="0" placeholder="Prix vente (FCFA)" required />
+          <input id="pCost" type="number" min="0" placeholder="Coût achat (FCFA)" required />
         </div>
+        <div class="grid-2">
+          <input id="pStock" type="number" min="0" placeholder="Stock initial" required />
+          <input id="pMin" type="number" min="0" value="3" placeholder="Seuil alerte stock bas" />
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">Ajouter au stock</button>
+      </form>
+      <h3>Inventaire & Mouvements</h3>
+      <div id="stockList"></div>
+    </section>
+
+    <!-- ONGLET ANALYTIQUE -->
+    <section id="tab-bilan" class="card hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;">Bilan FCFA</h3>
+        <button id="csvBtn" class="btn btn-sm" type="button">Export CSV</button>
       </div>
-      <label>Numéro WhatsApp (pour recevoir les preuves)</label>
-      <input id="cfgWa" type="tel" placeholder="Ex : 2237XXXXXXX (avec indicatif sans +)" />
-      <button type="button" id="btnSavePay" class="btn btn-main">Enregistrer mes infos de paiement</button>
-      <div id="paySaveMsg"></div>
-
-      <hr style="border:0;border-top:1px solid var(--border);margin:16px 0" />
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
-        <strong style="font-size:15px;color:var(--brand)">Gestion des clientes</strong>
-        <button type="button" id="btnRefreshUsers" class="btn btn-soft btn-sm">Actualiser</button>
+      <div class="kpi-grid">
+        <div class="kpi"><div style="font-size:12px;color:var(--muted);">Chiffre d'affaires</div><div id="kpiRev" class="kpi-val">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:var(--muted);">Bénéfice net</div><div id="kpiProf" class="kpi-val" style="color:var(--green);">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:var(--muted);">Nombre de ventes</div><div id="kpiCount" class="kpi-val">0</div></div>
+        <div class="kpi"><div style="font-size:12px;color:var(--muted);">Articles en stock</div><div id="kpiItems" class="kpi-val">0</div></div>
       </div>
-      <div id="usersList"></div>
-    </div>
-  </div>
-</div>
+    </section>
 
-<script>
-const authMsg = document.getElementById('authMsg');
+    <!-- ONGLET ACTIVATION -->
+    <section id="tab-pro" class="card hidden">
+      <h3 style="margin-top:0;">Licence LAFIA BOUTIQUE</h3>
+      <p id="proInfo" style="font-weight:700;">Essai gratuit : 10 ventes maximum.</p>
+      <div id="paymentInstructions" class="pay-box">Connectez-vous avec Google pour voir les modalités d'activation.</div>
+    </section>
 
-function loadScript(url) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = url;
-    s.onload = resolve;
-    s.onerror = () => reject(new Error('Impossible de charger : ' + url));
-    document.head.appendChild(s);
-  });
-}
+    <!-- ONGLET ADMIN -->
+    <section id="tab-admin" class="card hidden">
+      <h3 style="margin-top:0;">Panneau Administrateur</h3>
+      <div style="margin-bottom:16px;">
+        <label style="font-weight:700;font-size:13px;display:block;margin-bottom:6px;">Instructions de paiement clients (Orange Money / Wave / WhatsApp)</label>
+        <textarea id="adminPayText" rows="3" placeholder="Ex: Envoyez 5 000 FCFA sur Orange Money / Wave puis envoyez votre adresse email sur WhatsApp..."></textarea>
+        <button id="savePayConfigBtn" class="btn btn-primary btn-sm" type="button">Enregistrer les infos paiement</button>
+      </div>
+      <h4>Utilisateurs inscrits (Activation PRO)</h4>
+      <div id="adminUsersList"></div>
+    </section>
+  </main>
 
-(async function boot() {
-  try {
-    const d1 = 'https://' + 'gstatic.com';
-    const d2 = 'firebasejs';
-    const d3 = '10.12.2';
-    const base = [d1, d2, d3].join('/') + '/';
-
-    await loadScript(base + 'firebase-app-compat.js');
-    await loadScript(base + 'firebase-auth-compat.js');
-    await loadScript(base + 'firebase-firestore-compat.js');
+  <script type="module">
+    import { initializeApp } from "https://gstatic.com";
+    import {
+      getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged
+    } from "https://gstatic.com";
+    import {
+      getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc,
+      query, where, onSnapshot
+    } from "https://gstatic.com";
 
     const firebaseConfig = {
       apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
-      authDomain: "lafia-boutique." + "firebaseapp.com",
+      authDomain: "firebaseapp.com",
       projectId: "lafia-boutique",
-      storageBucket: "lafia-boutique." + "firebasestorage.app",
+      storageBucket: "lafia-boutique.firebasestorage.app",
       messagingSenderId: "710848828421",
       appId: "1:710848828421:web:d4c9f8c808344991d3786c"
     };
 
-    firebase.initializeApp(firebaseConfig);
-    const auth = firebase.auth();
-    const db = firebase.firestore();
-    const provider = new firebase.auth.GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: 'select_account' });
-    const MAX_TRIAL = 10;
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const provider = new GoogleAuthProvider();
 
     let currentUser = null;
-    let userProfile = { isPro: false };
+    let isPro = false;
     let isAdmin = false;
-    let salesCache = [];
-    let productsCache = [];
-    let paymentConfig = { price: '5 000 FCFA', om: '', wave: '', wa: '' };
+    let products = [];
+    let sales = [];
+    let unsubProds = null;
+    let unsubSales = null;
+    let unsubUsers = null;
 
-    const fmt = n => Math.round(n).toLocaleString('fr-FR') + ' FCFA';
+    const fmt = n => Number(n || 0).toLocaleString("fr-FR") + " FCFA";
 
-    document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
-    document.getElementById('statusBadge').textContent = 'Hors ligne';
-
-    document.getElementById('btnLogin').addEventListener('click', () => {
-      authMsg.innerHTML = '<div class="msg msg-ok">Ouverture de Google en cours...</div>';
-      auth.signInWithPopup(provider)
-        .then((res) => {
-          authMsg.innerHTML = '<div class="msg msg-ok">Connecté : ' + res.user.email + '</div>';
-        })
-        .catch((err) => {
-          authMsg.innerHTML = '<div class="msg msg-err">Erreur (' + (err.code || '') + ') : ' + err.message + '</div>';
-        });
-    });
-
-    document.getElementById('btnLogout').addEventListener('click', () => auth.signOut());
-
-    document.querySelectorAll('.tab').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const target = btn.dataset.tab;
-        ['vente','stock','stats','lic','admin'].forEach(t => document.getElementById('tab-' + t).classList.add('hidden'));
-        document.getElementById('tab-' + target).classList.remove('hidden');
-        document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (target === 'stock') renderProducts();
-        if (target === 'stats') renderStats();
-        if (target === 'lic') updateStatusUI();
-        if (target === 'admin' && isAdmin) loadAllUsers();
+    document.querySelectorAll(".tabs .btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tabs .btn").forEach(b => b.classList.remove("btn-primary"));
+        btn.classList.add("btn-primary");
+        document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+        document.getElementById("tab-" + btn.dataset.tab).classList.remove("hidden");
       });
     });
 
-    auth.onAuthStateChanged(async (user) => {
+    getRedirectResult(auth).catch(() => {});
+    document.getElementById("loginBtn").addEventListener("click", async () => {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (e) {
+        if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
+          await signInWithRedirect(auth, provider);
+        } else {
+          alert("Erreur connexion : " + e.message);
+        }
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (unsubProds) unsubProds();
+      if (unsubSales) unsubSales();
+      if (unsubUsers) unsubUsers();
+
       if (!user) {
-        currentUser = null;
-        document.getElementById('authScreen').classList.remove('hidden');
-        document.getElementById('appScreen').classList.add('hidden');
-        document.getElementById('lowStockAlert').classList.add('hidden');
-        document.getElementById('userEmailSub').textContent = 'Prêt — Connexion Google requise';
-        document.getElementById('statusBadge').textContent = 'Hors ligne';
-        document.getElementById('statusBadge').className = 'badge b-trial';
+        isAdmin = false;
+        isPro = false;
+        document.getElementById("userStatus").textContent = "Non connecté";
+        document.getElementById("loginBtn").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.add("hidden");
+        document.getElementById("adminTabBtn").classList.add("hidden");
+        products = [];
+        sales = [];
+        render();
         return;
       }
 
-      try {
-        currentUser = user;
-        document.getElementById('authScreen').classList.add('hidden');
-        document.getElementById('appScreen').classList.remove('hidden');
-        document.getElementById('userEmailSub').textContent = user.email;
-        document.getElementById('accEmail').textContent = user.email;
+      document.getElementById("userStatus").textContent = user.email;
+      document.getElementById("loginBtn").classList.add("hidden");
+      document.getElementById("logoutBtn").classList.remove("hidden");
 
-        const adminRef = db.collection('config').doc('admin');
-        const adminSnap = await adminRef.get();
-        if (!adminSnap.exists) {
-          await adminRef.set({ uid: user.uid, email: user.email, createdAt: Date.now() });
-          isAdmin = true;
-        } else {
-          isAdmin = adminSnap.data().uid === user.uid;
-        }
-
-        const userRef = db.collection('users').doc(user.uid);
-        const userSnap = await userRef.get();
-        if (!userSnap.exists) {
-          userProfile = { email: user.email, name: user.displayName || '', isPro: isAdmin, createdAt: Date.now() };
-          await userRef.set(userProfile);
-        } else {
-          userProfile = userSnap.data();
-          if (isAdmin && !userProfile.isPro) {
-            userProfile.isPro = true;
-            await userRef.update({ isPro: true });
-          }
-        }
-
-        if (isAdmin) {
-          document.getElementById('tabBtnAdmin').classList.remove('hidden');
-        } else {
-          document.getElementById('tabBtnAdmin').classList.add('hidden');
-        }
-
-        await Promise.all([loadSales(), loadProducts(), loadPaymentConfig()]);
-        updateStatusUI();
-        refreshStockDropdown();
-        checkLowStockNotifications();
-      } catch (err) {
-        document.getElementById('authScreen').classList.remove('hidden');
-        document.getElementById('appScreen').classList.add('hidden');
-        authMsg.innerHTML = `<div class="msg msg-err">Compte Google OK (${user.email}), mais erreur base de données : ${err.message}</div>`;
-      }
-    });
-
-    async function loadPaymentConfig() {
-      try {
-        const snap = await db.collection('config').doc('payment').get();
-        if (snap.exists) {
-          paymentConfig = { ...paymentConfig, ...snap.data() };
-        }
-        if (isAdmin) {
-          document.getElementById('cfgPrice').value = paymentConfig.price || '';
-          document.getElementById('cfgOm').value = paymentConfig.om || '';
-          document.getElementById('cfgWave').value = paymentConfig.wave || '';
-          document.getElementById('cfgWa').value = paymentConfig.wa || '';
-        }
-      } catch (e) {}
-    }
-
-    document.getElementById('btnSavePay').addEventListener('click', async () => {
-      const box = document.getElementById('paySaveMsg');
-      paymentConfig = {
-        price: document.getElementById('cfgPrice').value.trim(),
-        om: document.getElementById('cfgOm').value.trim(),
-        wave: document.getElementById('cfgWave').value.trim(),
-        wa: document.getElementById('cfgWa').value.trim().replace(/[^0-9]/g, '')
-      };
-      await db.collection('config').doc('payment').set(paymentConfig);
-      box.innerHTML = '<div class="msg msg-ok">Modes de paiement enregistrés ! Vos clientes les voient maintenant dans leur onglet Compte.</div>';
-      updateStatusUI();
-    });
-
-    function renderPaymentBox() {
-      const box = document.getElementById('clientPayBox');
-      if (isAdmin || userProfile.isPro) {
-        box.innerHTML = '';
-        return;
-      }
-      const lines = [];
-      if (paymentConfig.price) {
-        lines.push(`<div class="pay-line"><span>Tarif Licence PRO :</span><strong>${paymentConfig.price}</strong></div>`);
-      }
-      if (paymentConfig.om) {
-        lines.push(`<div class="pay-line"><div><small style="color:var(--muted);display:block">Orange Money</small><strong>${paymentConfig.om}</strong></div><button type="button" class="btn btn-soft btn-sm" data-copy="${paymentConfig.om}">Copier</button></div>`);
-      }
-      if (paymentConfig.wave) {
-        lines.push(`<div class="pay-line"><div><small style="color:var(--muted);display:block">Wave / Moov Money</small><strong>${paymentConfig.wave}</strong></div><button type="button" class="btn btn-soft btn-sm" data-copy="${paymentConfig.wave}">Copier</button></div>`);
-      }
-      const waText = encodeURIComponent(`Bonjour, je viens de payer la licence PRO LAFIA BOUTIQUE. Mon compte Google est : ${currentUser.email}`);
-      const waBtn = paymentConfig.wa
-        ? `<a class="btn btn-wa" href="https://wa.me{paymentConfig.wa}?text=${waText}" target="_blank">Envoyer ma preuve sur WhatsApp</a>`
-        : '';
-
-      if (!lines.length && !waBtn) {
-        box.innerHTML = '';
-        return;
-      }
-      box.innerHTML = `<div class="pay-box"><strong style="font-size:14px;color:var(--brand);display:block;margin-bottom:6px">Payer pour activer la Licence PRO</strong>${lines.join('')}${waBtn}<div id="copyFeedback"></div></div>`;
-      box.querySelectorAll('[data-copy]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          navigator.clipboard?.writeText(btn.dataset.copy);
-          document.getElementById('copyFeedback').innerHTML = `<div class="msg msg-ok">Numéro ${btn.dataset.copy} copié !</div>`;
-        });
-      });
-    }
-
-    function updateStatusUI() {
-      const badge = document.getElementById('statusBadge');
-      const licBox = document.getElementById('licStatusBox');
-      if (isAdmin) {
-        badge.textContent = 'Administrateur';
-        badge.className = 'badge b-adm';
-        licBox.innerHTML = '<div class="msg msg-ok">Compte Administrateur : accès illimité et gestion des clientes.</div>';
-      } else if (userProfile.isPro) {
-        badge.textContent = 'Licence PRO';
-        badge.className = 'badge b-pro';
-        licBox.innerHTML = '<div class="msg msg-ok">Votre licence PRO est active. Ventes et stock illimités.</div>';
+      const adminRef = doc(db, "config", "admin");
+      const adminSnap = await getDoc(adminRef);
+      if (!adminSnap.exists()) {
+        await setDoc(adminRef, { uid: user.uid, email: user.email, createdAt: Date.now() });
+        isAdmin = true;
       } else {
-        badge.textContent = `Essai (${salesCache.length}/${MAX_TRIAL})`;
-        badge.className = 'badge b-trial';
-        licBox.innerHTML = `<div class="msg msg-err">Mode Essai (${salesCache.length}/${MAX_TRIAL} ventes). Effectuez votre paiement ci-dessous puis envoyez votre adresse Google pour activation.</div>`;
+        isAdmin = adminSnap.data().uid === user.uid;
       }
-      renderPaymentBox();
-    }
 
-    async function loadSales() {
-      const snap = await db.collection('users').doc(currentUser.uid).collection('sales').orderBy('ts', 'desc').get();
-      salesCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    }
+      document.getElementById("adminTabBtn").classList.toggle("hidden", !isAdmin);
 
-    async function loadProducts() {
-      const snap = await db.collection('users').doc(currentUser.uid).collection('products').orderBy('name', 'asc').get();
-      productsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-    }
+      const paySnap = await getDoc(doc(db, "config", "payment"));
+      const payText = paySnap.exists() && paySnap.data().instructions
+        ? paySnap.data().instructions
+        : "Contactez l'administrateur LAFIA BOUTIQUE pour activer votre licence PRO illimitée.";
+      document.getElementById("paymentInstructions").textContent = payText;
+      document.getElementById("adminPayText").value = paySnap.exists() ? (paySnap.data().instructions || "") : "";
 
-    function checkLowStockNotifications() {
-      const banner = document.getElementById('lowStockAlert');
-      const lowItems = productsCache.filter(p => p.qty <= (p.minQty ?? 3));
-      if (!lowItems.length) {
-        banner.classList.add('hidden');
-        banner.innerHTML = '';
-        return;
+      const userRef = doc(db, "users", user.uid);
+      const userSnap = await getDoc(userRef);
+      if (!userSnap.exists()) {
+        await setDoc(userRef, { email: user.email, isPro: isAdmin, createdAt: Date.now() });
       }
-      const names = lowItems.map(p => `${p.name} (${p.qty} restant${p.qty > 1 ? 's' : ''})`).join(', ');
-      banner.innerHTML = `<b>Alerte Approvisionnement (${lowItems.length} produit${lowItems.length > 1 ? 's' : ''}) :</b>Stock faible pour : ${names}. Pensez à vous réapprovisionner !`;
-      banner.classList.remove('hidden');
-    }
+      onSnapshot(userRef, snap => {
+        if (snap.exists()) {
+          isPro = Boolean(snap.data().isPro) || isAdmin;
+          render();
+        }
+      });
 
-    function refreshStockDropdown() {
-      const sel = document.getElementById('stockSelect');
-      sel.innerHTML = '<option value="">-- Saisie libre ou sélectionner un produit --</option>' +
-        productsCache.map(p => `<option value="${p.id}">${p.name} (Stock : ${p.qty} • ${fmt(p.sell)})</option>`).join('');
-    }
+      const qProds = query(collection(db, "products"), where("userId", "==", user.uid));
+      unsubProds = onSnapshot(qProds, snap => {
+        products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
 
-    document.getElementById('stockSelect').addEventListener('change', (e) => {
-      const prod = productsCache.find(p => p.id === e.target.value);
-      if (!prod) return;
-      document.getElementById('pName').value = prod.name;
-      document.getElementById('pBuy').value = prod.buy;
-      document.getElementById('pSell').value = prod.sell;
+      const qSales = query(collection(db, "sales"), where("userId", "==", user.uid));
+      unsubSales = onSnapshot(qSales, snap => {
+        sales = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        render();
+      });
+
+      if (isAdmin) {
+        unsubUsers = onSnapshot(collection(db, "users"), snap => {
+          const users = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          document.getElementById("adminUsersList").innerHTML = users.map(u => `
+            <div class="row">
+              <div style="min-width:0;">
+                <div style="font-weight:700;font-size:13px;overflow:hidden;text-overflow:ellipsis;">${u.email || u.id}</div>
+                <span class="badge ${u.isPro ? "badge-ok" : "badge-low"}">${u.isPro ? "PRO ACTIF" : "ESSAI GRATUIT"}</span>
+              </div>
+              <button class="btn btn-sm ${u.isPro ? "btn-red" : "btn-green"}" type="button"
+                onclick="toggleUserPro('${u.id}', ${!u.isPro})">
+                ${u.isPro ? "Désactiver" : "Activer PRO"}
+              </button>
+            </div>
+          `).join("");
+        });
+      }
     });
 
-    document.getElementById('btnAddProd').addEventListener('click', async () => {
-      const box = document.getElementById('stockMsg');
-      const name = document.getElementById('sName').value.trim();
-      const buy = parseFloat(document.getElementById('sBuy').value);
-      const sell = parseFloat(document.getElementById('sSell').value);
-      const qty = parseInt(document.getElementById('sQty').value, 10);
-      const minQty = parseInt(document.getElementById('sMin').value, 10);
-      if (!name || isNaN(buy) || isNaN(sell) || isNaN(qty) || qty < 0) {
-        box.innerHTML = '<div class="msg msg-err">Veuillez remplir tous les champs du produit.</div>';
-        return;
-      }
-      const prodData = {
-        name, buy, sell, qty,
-        minQty: isNaN(minQty) ? 3 : minQty,
-        soldTotal: 0,
+    window.toggleUserPro = async (uid, nextState) => {
+      await updateDoc(doc(db, "users", uid), { isPro: nextState });
+    };
+
+    document.getElementById("savePayConfigBtn").addEventListener("click", async () => {
+      if (!isAdmin) return;
+      await setDoc(doc(db, "config", "payment"), {
+        instructions: document.getElementById("adminPayText").value.trim(),
+        updatedAt: Date.now()
+      });
+      alert("Instructions de paiement mises à jour.");
+    });
+
+    document.getElementById("prodForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return alert("Connectez-vous d'abord avec Google.");
+      await addDoc(collection(db, "products"), {
+        userId: currentUser.uid,
+        name: document.getElementById("pName").value.trim(),
+        price: Number(document.getElementById("pPrice").value),
+        cost: Number(document.getElementById("pCost").value),
+        stock: Number(document.getElementById("pStock").value),
+        minStock: Number(document.getElementById("pMin").value || 3),
         createdAt: Date.now()
-      };
-      const ref = await db.collection('users').doc(currentUser.uid).collection('products').add(prodData);
-      productsCache.push({ id: ref.id, ...prodData });
-      productsCache.sort((a, b) => a.name.localeCompare(b.name));
-      document.getElementById('sName').value = '';
-      document.getElementById('sBuy').value = '';
-      document.getElementById('sSell').value = '';
-      document.getElementById('sQty').value = '';
-      box.innerHTML = `<div class="msg msg-ok">Produit "${name}" ajouté au stock (${qty}) !</div>`;
-      renderProducts();
-      refreshStockDropdown();
-      checkLowStockNotifications();
+      });
+      e.target.reset();
     });
 
-    function renderProducts() {
-      const listEl = document.getElementById('productsList');
-      if (!productsCache.length) {
-        listEl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">Aucun produit enregistré dans votre boutique.</p>';
-        return;
-      }
-      listEl.innerHTML = productsCache.map(p => {
-        const isLow = p.qty <= (p.minQty ?? 3);
-        const sold = p.soldTotal || 0;
-        const moveTag = sold === 0
-          ? '<span class="tag-idle">Ne diminue pas (0 vendu)</span>'
-          : `<span class="tag-ok">${sold} vendu${sold > 1 ? 's' : ''}</span>`;
-        const lowTag = isLow ? `<span class="tag-low">Stock bas !</span>` : '';
-        return `
-          <div class="item">
-            <div style="flex:1">
-              <b>${p.name} ${lowTag}</b>
-              <span>Stock : <strong style="color:${isLow ? 'var(--err)' : 'var(--ink)'}">${p.qty}</strong> (Alerte ≤ ${p.minQty ?? 3}) • ${moveTag}<br>Achat: ${fmt(p.buy)} • Vente: ${fmt(p.sell)}</span>
-            </div>
-            <div style="display:flex;align-items:center;gap:5px">
-              <button type="button" class="btn btn-soft btn-qty" data-step="-1" data-id="${p.id}">-</button>
-              <button type="button" class="btn btn-ok btn-qty" data-step="1" data-id="${p.id}">+</button>
-              <button type="button" class="btn btn-danger btn-sm" data-delprod="${p.id}">X</button>
-            </div>
-          </div>
-        `;
-      }).join('');
+    window.changeStock = async (id, delta) => {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const next = Math.max(0, Number(p.stock) + delta);
+      await updateDoc(doc(db, "products", id), { stock: next });
+    };
 
-      listEl.querySelectorAll('[data-step]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const id = btn.dataset.id;
-          const delta = parseInt(btn.dataset.step, 10);
-          const prod = productsCache.find(x => x.id === id);
-          if (!prod) return;
-          const newQty = Math.max(0, prod.qty + delta);
-          await db.collection('users').doc(currentUser.uid).collection('products').doc(id).update({ qty: newQty });
-          prod.qty = newQty;
-          renderProducts();
-          refreshStockDropdown();
-          checkLowStockNotifications();
-        });
+    window.removeProd = async (id) => {
+      if (confirm("Supprimer ce produit ?")) {
+        await deleteDoc(doc(db, "products", id));
+      }
+    };
+
+    document.getElementById("saleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return alert("Connectez-vous d'abord avec Google.");
+      if (!isPro && sales.length >= 10) {
+        return alert("Limite gratuite de 10 ventes atteinte. Passez en version PRO dans l'onglet Activation.");
+      }
+      const prodId = document.getElementById("saleProduct").value;
+      const qty = Number(document.getElementById("saleQty").value);
+      const payment = document.getElementById("salePayment").value;
+      const p = products.find(x => x.id === prodId);
+      if (!p || qty > p.stock) return alert("Stock insuffisant.");
+
+      await addDoc(collection(db, "sales"), {
+        userId: currentUser.uid,
+        productId: p.id,
+        productName: p.name,
+        qty,
+        payment,
+        total: p.price * qty,
+        profit: (p.price - p.cost) * qty,
+        createdAt: Date.now()
       });
-
-      listEl.querySelectorAll('[data-delprod]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const id = btn.dataset.delprod;
-          await db.collection('users').doc(currentUser.uid).collection('products').doc(id).delete();
-          productsCache = productsCache.filter(x => x.id !== id);
-          renderProducts();
-          refreshStockDropdown();
-          checkLowStockNotifications();
-        });
-      });
-    }
-
-    document.getElementById('btnAddSale').addEventListener('click', async () => {
-      const box = document.getElementById('saleMsg');
-      if (!userProfile.isPro && !isAdmin && salesCache.length >= MAX_TRIAL) {
-        box.innerHTML = '<div class="msg msg-err">Limite de 10 ventes atteinte. Allez dans Compte pour activer votre licence PRO.</div>';
-        return;
-      }
-      const selectedProdId = document.getElementById('stockSelect').value;
-      const name = document.getElementById('pName').value.trim();
-      const buy = parseFloat(document.getElementById('pBuy').value);
-      const sell = parseFloat(document.getElementById('pSell').value);
-      const qty = parseInt(document.getElementById('pQty').value, 10) || 1;
-      if (!name || isNaN(buy) || isNaN(sell) || qty < 1) {
-        box.innerHTML = '<div class="msg msg-err">Veuillez remplir tous les champs correctement.</div>';
-        return;
-      }
-      const profit = (sell - buy) * qty;
-      const saleData = {
-        ts: Date.now(),
-        date: new Date().toLocaleDateString('fr-FR'),
-        name, buy, sell, qty, profit,
-        productId: selectedProdId || null
-      };
-      const docRef = await db.collection('users').doc(currentUser.uid).collection('sales').add(saleData);
-      salesCache.unshift({ id: docRef.id, ...saleData });
-
-      const matchedProd = productsCache.find(p => p.id === selectedProdId || p.name.toLowerCase() === name.toLowerCase());
-      let stockNote = '';
-      if (matchedProd) {
-        const nextQty = Math.max(0, matchedProd.qty - qty);
-        const nextSold = (matchedProd.soldTotal || 0) + qty;
-        await db.collection('users').doc(currentUser.uid).collection('products').doc(matchedProd.id).update({
-          qty: nextQty,
-          soldTotal: nextSold
-        });
-        matchedProd.qty = nextQty;
-        matchedProd.soldTotal = nextSold;
-        stockNote = ` • Stock restant : ${nextQty}`;
-        refreshStockDropdown();
-        checkLowStockNotifications();
-      }
-
-      document.getElementById('stockSelect').value = '';
-      document.getElementById('pName').value = '';
-      document.getElementById('pBuy').value = '';
-      document.getElementById('pSell').value = '';
-      document.getElementById('pQty').value = '1';
-      box.innerHTML = `<div class="msg msg-ok">Vente enregistrée ! Bénéfice : ${fmt(profit)}${stockNote}</div>`;
-      updateStatusUI();
+      await updateDoc(doc(db, "products", p.id), { stock: p.stock - qty });
+      e.target.reset();
     });
 
-    function renderStats() {
-      let rev = 0, cost = 0, prof = 0, items = 0;
-      salesCache.forEach(s => {
-        rev += s.sell * s.qty;
-        cost += s.buy * s.qty;
-        prof += s.profit;
-        items += s.qty;
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      const lines = [["Date", "Produit", "Quantite", "Paiement", "Total_FCFA", "Benefice_FCFA"]];
+      sales.forEach(s => {
+        lines.push([
+          new Date(s.createdAt).toLocaleString("fr-FR"),
+          `"${s.productName}"`, s.qty, s.payment, s.total, s.profit
+        ]);
       });
-      document.getElementById('kRev').textContent = fmt(rev);
-      document.getElementById('kCost').textContent = fmt(cost);
-      const pEl = document.getElementById('kProf');
-      pEl.textContent = fmt(prof);
-      pEl.className = prof >= 0 ? 'profit' : 'loss';
-      document.getElementById('kCount').textContent = items;
-
-      const listEl = document.getElementById('salesList');
-      if (!salesCache.length) {
-        listEl.innerHTML = '<p style="text-align:center;color:var(--muted);font-size:13px">Aucune vente enregistrée.</p>';
-        return;
-      }
-      listEl.innerHTML = salesCache.map(s => `
-        <div class="item">
-          <div>
-            <b>${s.name} (x${s.qty})</b>
-            <span>${s.date} • Vente: ${fmt(s.sell * s.qty)} • Gain: <strong class="${s.profit>=0?'profit':'loss'}">${fmt(s.profit)}</strong></span>
-          </div>
-          <button type="button" class="btn btn-danger btn-sm" data-del="${s.id}">Suppr.</button>
-        </div>
-      `).join('');
-
-      listEl.querySelectorAll('[data-del]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const id = btn.dataset.del;
-          await db.collection('users').doc(currentUser.uid).collection('sales').doc(id).delete();
-          salesCache = salesCache.filter(x => x.id !== id);
-          renderStats();
-          updateStatusUI();
-        });
-      });
-    }
-
-    document.getElementById('btnCsv').addEventListener('click', () => {
-      if (!salesCache.length) return;
-      let csv = 'Date;Article;Quantite;Prix_Achat;Prix_Vente;Benefice_FCFA\n';
-      salesCache.forEach(s => {
-        csv += `${s.date};"${s.name.replace(/"/g,'')}";${s.qty};${s.buy};${s.sell};${s.profit}\n`;
-      });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const a = document.createElement('a');
+      const blob = new Blob([lines.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
-      a.download = 'lafia_boutique_ventes.csv';
+      a.download = "lafia-boutique-ventes.csv";
       a.click();
     });
 
-    async function loadAllUsers() {
-      const listEl = document.getElementById('usersList');
-      listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Chargement des clientes...</p>';
-      const snap = await db.collection('users').get();
-      const users = snap.docs.map(d => ({ uid: d.id, ...d.data() })).filter(u => u.uid !== currentUser.uid);
-      if (!users.length) {
-        listEl.innerHTML = '<p style="font-size:13px;color:var(--muted)">Aucune cliente inscrite pour le moment.</p>';
-        return;
+    function render() {
+      const low = products.filter(p => p.stock <= (p.minStock ?? 3));
+      const banner = document.getElementById("lowStockBanner");
+      if (low.length > 0) {
+        banner.textContent = "Alerte stock bas : " + low.map(p => `${p.name} (${p.stock})`).join(" • ");
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
       }
-      listEl.innerHTML = users.map(u => `
-        <div class="item">
-          <div>
-            <b>${u.name || 'Cliente'}</b>
-            <span>${u.email} • Statut : <strong>${u.isPro ? 'PRO Actif' : 'Essai gratuit'}</strong></span>
-          </div>
-          <button type="button" class="btn btn-sm ${u.isPro ? 'btn-danger' : 'btn-ok'}" data-toggle="${u.uid}" data-pro="${u.isPro ? '1' : '0'}">
-            ${u.isPro ? 'Bloquer' : 'Activer PRO'}
-          </button>
-        </div>
-      `).join('');
 
-      listEl.querySelectorAll('[data-toggle]').forEach(btn => {
-        btn.addEventListener('click', async () => {
-          const uid = btn.dataset.toggle;
-          const nextPro = btn.dataset.pro === '0';
-          await db.collection('users').doc(uid).update({ isPro: nextPro });
-          loadAllUsers();
-        });
-      });
+      const sel = document.getElementById("saleProduct");
+      sel.innerHTML = products.length
+        ? products.map(p => `<option value="${p.id}">${p.name} — ${fmt(p.price)} (Stock: ${p.stock})</option>`).join("")
+        : `<option value="">Ajoutez un produit dans l'onglet Stock</option>`;
+
+      document.getElementById("stockList").innerHTML = products.map(p => {
+        const isLow = p.stock <= (p.minStock ?? 3);
+        return `
+          <div class="row">
+            <div>
+              <div style="font-weight:800;">${p.name}</div>
+              <div style="font-size:12px;color:var(--muted);">Vente: ${fmt(p.price)} • Achat: ${fmt(p.cost)}</div>
+              <span class="badge ${isLow ? "badge-low" : "badge-ok"}">${isLow ? "Stock bas (à commander)" : "En stock"}</span>
+            </div>
+            <div class="qty-box">
+              <button class="qty-btn" type="button" onclick="changeStock('${p.id}', -1)">-</button>
+              <strong style="min-width:24px;text-align:center;">${p.stock}</strong>
+              <button class="qty-btn" type="button" onclick="changeStock('${p.id}', 1)">+</button>
+              <button class="btn btn-sm" type="button" onclick="removeProd('${p.id}')">×</button>
+            </div>
+          </div>`;
+      }).join("") || "<p style='color:var(--muted);'>Aucun produit enregistré.</p>";
+
+      const sorted = [...sales].sort((a, b) => b.createdAt - a.createdAt);
+      document.getElementById("recentSales").innerHTML = sorted.slice(0, 10).map(s => `
+        <div class="row">
+          <div>
+            <strong>${s.productName}</strong> ×${s.qty}
+            <div style="font-size:12px;color:var(--muted);">${s.payment} • ${new Date(s.createdAt).toLocaleDateString("fr-FR")}</div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800;">${fmt(s.total)}</div>
+            <div style="font-size:12px;color:var(--green);">+${fmt(s.profit)}</div>
+          </div>
+        </div>
+      `).join("");
+
+      const rev = sales.reduce((acc, s) => acc + Number(s.total || 0), 0);
+      const prof = sales.reduce((acc, s) => acc + Number(s.profit || 0), 0);
+      document.getElementById("kpiRev").textContent = fmt(rev);
+      document.getElementById("kpiProf").textContent = fmt(prof);
+      document.getElementById("kpiCount").textContent = sales.length;
+      document.getElementById("kpiItems").textContent = products.reduce((acc, p) => acc + Number(p.stock || 0), 0);
+
+      document.getElementById("proInfo").textContent = isPro
+        ? "Compte PRO actif : ventes illimitées."
+        : `Essai gratuit : ${sales.length}/10 ventes utilisées.`;
     }
 
-    document.getElementById('btnRefreshUsers').addEventListener('click', loadAllUsers);
-  } catch (fatal) {
-    document.getElementById('statusBadge').textContent = 'Erreur';
-    authMsg.innerHTML = '<div class="msg msg-err">Erreur chargement : ' + fatal.message + '</div>';
-  }
-})();
-</script>
+    render();
+  </script>
 </body>
 </html>
