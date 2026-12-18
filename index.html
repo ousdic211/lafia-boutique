@@ -634,44 +634,48 @@
     const db = getFirestore(app);
     const provider = new GoogleAuthProvider();
 
-    let unsubProds = null, unsubSales = null, unsubUsers = null, unsubUserDoc = null;
+    let unsubProds = null, unsubSales = null, unsubUsers = null, unsubUserDoc = const loginBtn = document.getElementById("loginBtn");
+const statusEl = document.getElementById("userStatus");
 
-    getRedirectResult(auth).catch((err) => {
-      console.error("Erreur redirection Google :", err);
-    });
+statusEl.textContent = "Vérification session...";
 
-    document.getElementById("loginBtn").addEventListener("click", async () => {
+getRedirectResult(auth)
+  .then((res) => {
+    if (res && res.user) {
+      statusEl.textContent = "Connexion réussie...";
+    }
+  })
+  .catch((err) => {
+    console.error("Erreur redirection Google :", err);
+    alert("Retour Google (" + (err.code || "err") + ") : " + err.message);
+  });
+
+loginBtn.addEventListener("click", async () => {
+  loginBtn.disabled = true;
+  statusEl.textContent = "Ouverture Google...";
+  try {
+    await signInWithPopup(auth, provider);
+  } catch (e) {
+    if (
+      e.code === "auth/popup-blocked" ||
+      e.code === "auth/cancelled-popup-request" ||
+      e.code === "auth/operation-not-supported-in-this-environment"
+    ) {
+      statusEl.textContent = "Redirection Google...";
       try {
-        const isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
-        if (isMobile) {
-          await signInWithRedirect(auth, provider);
-        } else {
-          await signInWithPopup(auth, provider);
-        }
-      } catch (e) {
-        if (e.code === "auth/popup-blocked" || e.code === "auth/cancelled-popup-request") {
-          try {
-            await signInWithRedirect(auth, provider);
-            return;
-          } catch (redirErr) {
-            alert("Erreur Google : " + redirErr.message);
-            return;
-          }
-        }
-        alert("Erreur Google : " + e.message);
+        await signInWithRedirect(auth, provider);
+        return;
+      } catch (redirErr) {
+        alert("Erreur Google : " + redirErr.message);
       }
-    });
+    } else {
+      alert("Erreur Google (" + (e.code || "err") + ") : " + e.message);
+    }
+  } finally {
+    loginBtn.disabled = false;
+  }
+});
 
-    document.getElementById("logoutBtn").addEventListener("click", () => signOut(auth));
-
-    onAuthStateChanged(auth, async (user) => {
-      window.appState.user = user;
-      if (unsubProds) { unsubProds(); unsubProds = null; }
-      if (unsubSales) { unsubSales(); unsubSales = null; }
-      if (unsubUsers) { unsubUsers(); unsubUsers = null; }
-      if (unsubUserDoc) { unsubUserDoc(); unsubUserDoc = null; }
-
-      if (!user) {
         window.appState.isAdmin = false;
         window.appState.isPro = false;
         window.fbAddProd = null;
