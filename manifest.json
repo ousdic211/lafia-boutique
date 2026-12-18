@@ -1,0 +1,26 @@
+{
+  "name": "LAFIA BOUTIQUE",
+  "short_name": "LAFIA BOUTIQUE",
+  "description": "Gestion des ventes, stocks, crédits, SAV et bilans pour boutiques et ateliers.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#0f4c81",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "./IMG_7126.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./IMG_7126.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
