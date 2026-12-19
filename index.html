@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f4c81" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preload" as="image" href="./IMG_7129.png" />
+  <title>LAFIA BOUTIQUE — v11.1</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { overscroll-behavior-y: contain; }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9; color: #0f172a; padding-bottom: 96px;
+    }
+    .hidden { display: none !important; }
+
+    @keyframes ringPulse {
+      0%, 100% { transform: scale(0.96); opacity: 0.45; }
+      50% { transform: scale(1.1); opacity: 0.9; }
+    }
+
+    .splash {
+      position: fixed; inset: 0; z-index: 100;
+      background: radial-gradient(circle at top, #0284c7 0%, #0f172a 72%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; color: #fff; pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .splash.fade-out { opacity: 0; transform: scale(1.02); }
+    .splash-ring {
+      position: relative; width: 132px; height: 132px; border-radius: 999px;
+      display: grid; place-items: center;
+    }
+    .splash-ring::before {
+      content: ""; position: absolute; inset: 0; border-radius: 999px;
+      border: 3px solid rgba(255, 255, 255, 0.55);
+      animation: ringPulse 1.2s ease-in-out infinite;
+    }
+    .splash-logo {
+      width: 116px; height: 116px; border-radius: 999px; overflow: hidden;
+      background: #fff; border: 4px solid #fff;
+      box-shadow: 0 14px 35px rgba(0, 0, 0, 0.4);
+      display: grid; place-items: center; color: #0f4c81; font-weight: 900; font-size: 34px;
+    }
+    .splash-logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .splash-title { font-weight: 900; font-size: 21px; }
+    .splash-sub { font-size: 12px; opacity: 0.85; }
+
+    .topbar {
+      position: sticky; top: 0; z-index: 30; background: #fff;
+      border-bottom: 1px solid #cbd5e1; padding: 10px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0;
+      background: linear-gradient(135deg, #0f4c81, #0284c7);
+      color: #fff; font-weight: 900; font-size: 16px; display: grid; place-items: center;
+      overflow: hidden; cursor: pointer; border: none; padding: 0;
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bell-btn, .menu-btn {
+      position: relative; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      width: 38px; height: 38px; border-radius: 10px; font-size: 18px;
+      font-weight: 900; cursor: pointer; display: grid; place-items: center;
+    }
+    .bell-count {
+      position: absolute; top: -5px; right: -5px; background: #dc2626; color: #fff;
+      font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 999px;
+    }
+    .lang-bar {
+      background: #e2e8f0; padding: 4px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap;
+    }
+    .lang-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .lang-btn {
+      border: 1px solid #94a3b8; background: #fff; color: #0f172a;
+      padding: 3px 7px; border-radius: 999px; font-weight: 700; font-size: 10.5px; cursor: pointer;
+    }
+    .lang-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .speak-btn {
+      border: none; background: #0284c7; color: #fff;
+      padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 10.5px; cursor: pointer;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 14px; }
+    .tabs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; margin-bottom: 14px; }
+    .tabs.has-admin { grid-template-columns: repeat(11, 1fr); }
+    .tab-btn {
+      border: 2px solid #cbd5e1; background: #fff; color: #0f172a;
+      padding: 8px 2px; border-radius: 13px; font-weight: 800; cursor: pointer;
+      font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px;
+    }
+    .tab-btn span.ico { font-size: 16px; }
+    .tab-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .btn {
+      border: 1px solid #cbd5e1; background: #fff; color: #0f172a;
+      padding: 11px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px;
+      text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .btn-green { background: #15803d; color: #fff; border-color: #15803d; }
+    .btn-red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn-amber { background: #b45309; color: #fff; border-color: #b45309; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+    .card {
+      background: #fff; border: 1px solid #cbd5e1;
+      border-radius: 18px; padding: 16px; margin-bottom: 14px;
+    }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    label.field-lbl { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1;
+      border-radius: 12px; font-size: 15px; margin-bottom: 11px; background: #fff; font-weight: 600;
+    }
+    .total-preview {
+      background: #f0fdf4; border: 1px solid #86efac; color: #166534;
+      border-radius: 12px; padding: 10px 12px; font-weight: 900; font-size: 15px;
+      margin-bottom: 11px; display: flex; justify-content: space-between;
+    }
+    .plan-card {
+      border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 14px;
+      padding: 12px 10px; text-align: center; cursor: pointer; font-weight: 800;
+    }
+    .plan-card.active { border-color: #0f4c81; background: #e0f2fe; color: #0f4c81; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; }
+    .kpi-val { font-size: 18px; font-weight: 900; margin-top: 4px; }
+    .breakdown-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 10px;
+    }
+    .alert-low {
+      background: #fef2f2; color: #991b1b; border: 1.5px solid #ef4444;
+      padding: 7px 10px; border-radius: 12px; font-weight: 800; margin-bottom: 10px; font-size: 12px;
+      line-height: 1.25; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .alert-low #lowStockText { overflow: hidden; text-overflow: ellipsis; }
+    .sync-bar {
+      background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a;
+      padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 800;
+      margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .sync-bar.offline { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .notif-drawer {
+      background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px;
+      padding: 14px; margin-bottom: 14px;
+    }
+    .row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 0; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap;
+    }
+    .row:last-child { border-bottom: none; }
+    .qty-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .qty-btn {
+      width: 36px; height: 36px; border-radius: 10px; border: 2px solid #94a3b8;
+      background: #f8fafc; font-weight: 900; font-size: 20px; cursor: pointer;
+    }
+    .badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-ok { background: #dcfce7; color: #15803d; }
+    .badge-low { background: #fee2e2; color: #dc2626; }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .pay-box {
+      background: #f8fafc; border: 2px dashed #0284c7;
+      border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 14px; white-space: pre-line;
+    }
+    .pay-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip {
+      border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a;
+      padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .chip.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .code-box {
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap;
+    }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 95;
+      background: rgba(15, 23, 42, 0.5);
+    }
+    .side-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 96;
+      width: min(340px, 88vw); background: #fff;
+      border-left: 1px solid #cbd5e1; padding: 16px;
+      overflow-y: auto; box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .drawer-section {
+      border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #f8fafc;
+    }
+    .drawer-title {
+      font-size: 12px; font-weight: 900; color: #475569;
+      text-transform: uppercase; margin-bottom: 8px;
+    }
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.65);
+      display: flex; align-items: center; justify-content: center; padding: 14px;
+    }
+    .modal-card {
+      background: #fff; border-radius: 18px; padding: 18px; width: 100%; max-width: 460px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .photo-modal-card {
+      background: #0f172a; color: #fff; border-radius: 18px; padding: 16px;
+      width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    .photo-stage {
+      position: relative; width: 100%; height: 320px; border-radius: 14px;
+      overflow: hidden; background: #020617; border: 1px solid #334155;
+      display: grid; place-items: center; margin: 10px 0;
+    }
+    .photo-stage img {
+      width: 100%; height: 100%; object-fit: contain;
+      transition: transform 0.2s ease;
+    }
+    .compare-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px;
+    }
+    .compare-box {
+      background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 8px;
+      text-align: center; cursor: pointer;
+    }
+    .compare-box img {
+      width: 100%; height: 110px; object-fit: cover; border-radius: 8px; display: block;
+    }
+    .toast {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px;
+      font-size: 13px; font-weight: 700; z-index: 120;
+    }
+    #ptr-indicator {
+      position: fixed; top: -54px; left: 50%; transform: translateX(-50%);
+      z-index: 110; background: #15803d; color: #fff; font-size: 12px; font-weight: 800;
+      padding: 7px 14px; border-radius: 999px; box-shadow: 0 6px 18px rgba(15, 23, 42, 0.25);
+      transition: top 0.2s ease, opacity 0.2s ease; opacity: 0; pointer-events: none;
+    }
+    #ptr-indicator.visible { top: 12px; opacity: 1; }
+    @media (max-width: 820px) {
+      .tabs, .tabs.has-admin { grid-template-columns: repeat(5, 1fr); }
+      .grid-2, .grid-3, .kpi-grid, .compare-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 20px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="ptr-indicator" aria-live="polite">↓ Tirer pour actualiser</div>
+
+  <div id="splashScreen" class="splash" aria-hidden="true">
+    <div class="splash-ring">
+      <div id="splashLogo" class="splash-logo">LB</div>
+    </div>
+    <div class="splash-title">LAFIA BOUTIQUE</div>
+    <div class="splash-sub">Chargement 1.5s</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <button id="brandLogo" class="logo" type="button" title="Agrandir et comparer le logo" aria-label="Agrandir et comparer le logo">LB</button>
+      <div style="min-width:0;">
+        <div style="font-weight:900;font-size:15px;">LAFIA BOUTIQUE</div>
+        <div id="userStatus" style="font-size:11px;color:#475569;overflow:hidden;text-overflow:ellipsis;">Non connecté</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button id="bellBtn" class="bell-btn" type="button" title="Alertes">
+        🔔<span id="bellCount" class="bell-count hidden">0</span>
+      </button>
+      <button id="loginBtn" class="btn btn-primary btn-sm" type="button">Google</button>
+      <button id="sideMenuBtn" class="menu-btn" type="button" title="Menu & Paramètres" aria-label="Menu et paramètres">☰</button>
+    </div>
+  </header>
+
+  <div class="lang-bar">
+    <div class="lang-group">
+      <button class="lang-btn" data-lang="bm" type="button">🇲🇱 Bamanankan</button>
+      <button class="lang-btn active" data-lang="fr" type="button">🇫🇷 Français</button>
+      <button class="lang-btn" data-lang="en" type="button">🇬🇧 English</button>
+    </div>
+    <div style="display:flex;gap:4px;">
+      <button id="enableNotifBtn" class="speak-btn" style="background:#b45309;" type="button">🔔</button>
+      <button id="speakGuideBtn" class="speak-btn" type="button">🔊 Choriste</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="syncBar" class="sync-bar">
+      <span id="syncStatusText">🟢 En ligne • File d'attente : 0</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="flushQueueBtn" class="btn btn-sm" type="button">🔄 Synchroniser</button>
+        <button id="clearQueueBtn" class="btn btn-sm" type="button">🧹 Vider file</button>
+      </div>
+    </div>
+
+    <div id="notifPanel" class="notif-drawer hidden">
+      <div class="card-head" style="margin-bottom:8px;">
+        <strong style="color:#92400e;">🔔 Alertes & Notifications</strong>
+        <button id="testAlarmBtn" class="btn btn-sm" type="button">🔊 Chœur test</button>
+      </div>
+      <div id="notifList" style="font-size:13px;color:#78350f;"></div>
+    </div>
+
+    <div id="lowStockBanner" class="alert-low hidden">
+      <span id="lowStockText"></span>
+      <button id="alarmBeepBtn" class="btn btn-red btn-sm" type="button">🔊</button>
+    </div>
+
+    <nav id="mainTabs" class="tabs">
+      <button class="tab-btn active" data-tab="vente" type="button"><span class="ico">🛒</span><span>Vente</span></button>
+      <button class="tab-btn" data-tab="stock" type="button"><span class="ico">📦</span><span>Stock</span></button>
+      <button class="tab-btn" data-tab="credit" type="button"><span class="ico">📒</span><span>Crédit</span></button>
+      <button class="tab-btn" data-tab="sav" type="button"><span class="ico">🔧</span><span>SAV</span></button>
+      <button class="tab-btn" data-tab="clients" type="button"><span class="ico">🪪</span><span>Clients</span></button>
+      <button class="tab-btn" data-tab="reappro" type="button"><span class="ico">🚚</span><span>Réappro</span></button>
+      <button class="tab-btn" data-tab="depenses" type="button"><span class="ico">🧾</span><span>Charges</span></button>
+      <button class="tab-btn" data-tab="bilan" type="button"><span class="ico">💰</span><span>Bilan</span></button>
+      <button class="tab-btn" data-tab="team" type="button"><span class="ico">👥</span><span>Équipe</span></button>
+      <button class="tab-btn" data-tab="pro" type="button"><span class="ico">⭐</span><span>Licence</span></button>
+      <button id="adminTabBtn" class="tab-btn hidden" data-tab="admin" type="button"><span class="ico">⚙️</span><span>Admin</span></button>
+    </nav>
+
+    <section id="tab-vente" class="card">
+      <div class="card-head">
+        <h3 style="margin:0;">🛒 Nouvelle vente & panier rapide</h3>
+        <span id="activeShopBadge" class="badge badge-info">Boutique locale</span>
+      </div>
+      <form id="saleForm">
+        <label class="field-lbl">1. Choisir le produit</label>
+        <select id="saleProduct" required></select>
+        <div class="grid-3">
+          <div><label class="field-lbl">2. Quantité</label><input id="saleQty" type="number" min="1" value="1" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Remise (FCFA)</label><input id="saleDiscount" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+          <div>
+            <label class="field-lbl">3. Paiement</label>
+            <select id="salePayment" style="margin-bottom:8px;">
+              <option value="Espèces">💵 Espèces / Wari</option>
+              <option value="Orange Money">🟠 Orange Money</option>
+              <option value="Wave">🔵 Wave</option>
+              <option value="Moov Money">🟢 Moov Money</option>
+            </select>
+          </div>
+        </div>
+        <div class="total-preview">
+          <span id="saleTotalLabel">Total à encaisser</span>
+          <span id="saleTotalPreview">0 FCFA</span>
+        </div>
+        <div class="grid-2" style="margin-bottom:8px;">
+          <button id="addToCartBtn" class="btn btn-primary" type="button">🧺 Ajouter au panier</button>
+          <button id="saveSaleBtn" class="btn btn-green" type="submit">✅ Vente directe</button>
+        </div>
+      </form>
+
+      <div id="cartBox" class="breakdown-box hidden">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong>🧺 Panier (<span id="cartCount">0</span>)</strong>
+          <button id="clearCartBtn" class="btn btn-sm btn-red" type="button">Vider</button>
+        </div>
+        <div id="cartItems"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <strong id="cartTotalText">Total : 0 FCFA</strong>
+          <button id="checkoutCartBtn" class="btn btn-green btn-sm" type="button">💳 Encaisser le panier</button>
+        </div>
+      </div>
+
+      <div id="recentSales" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-stock" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">📦 Ajouter un produit / accessoire</h3>
+        <form id="prodForm">
+          <div class="grid-3">
+            <div><label class="field-lbl">Nom / Modèle</label><input id="pName" placeholder="Ex: Écran iPhone 14 Pro" required style="margin-bottom:8px;" /></div>
+            <div>
+              <label class="field-lbl">Catégorie</label>
+              <select id="pCat" style="margin-bottom:8px;">
+                <option value="Accessoires">🛡️ Coque / Verre</option>
+                <option value="Pièces SAV">🔧 Écran / Batterie / FPC</option>
+                <option value="Charge & Audio">🔌 Chargeur / Écouteurs</option>
+                <option value="Boutique">🛍️ Autre produit</option>
+              </select>
+            </div>
+            <div><label class="field-lbl">SKU / Réf (opt.)</label><input id="pSku" placeholder="Ex: IP14P-LCD" style="margin-bottom:8px;" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field-lbl">Prix vente (FCFA)</label><input id="pPrice" type="number" min="0" placeholder="1000" required /></div>
+            <div><label class="field-lbl">Prix achat (FCFA)</label><input id="pCost" type="number" min="0" placeholder="800" required /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field-lbl">Quantité en stock</label><input id="pStock" type="number" min="0" placeholder="10" required /></div>
+            <div><label class="field-lbl">Alerte si stock ≤</label><input id="pMin" type="number" min="0" value="3" /></div>
+          </div>
+          <button id="saveProdBtn" class="btn btn-primary" style="width:100%;font-size:16px;" type="submit">➕ Enregistrer le produit</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h3 style="margin:0;">📋 Produits ajoutés (+/-) <span id="prodCountBadge" class="badge badge-info">0</span></h3>
+          <button id="toggleStockListBtn" class="btn btn-sm" type="button">Masquer</button>
+        </div>
+        <div id="stockListWrap">
+          <div class="chip-row" id="catChips">
+            <button class="chip active" data-cat="all" type="button">Tout</button>
+            <button class="chip" data-cat="Accessoires" type="button">🛡️ Coque / Verre</button>
+            <button class="chip" data-cat="Pièces SAV" type="button">🔧 Pièces SAV</button>
+            <button class="chip" data-cat="Charge & Audio" type="button">🔌 Charge & Audio</button>
+            <button class="chip" data-cat="Boutique" type="button">🛍️ Boutique</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:4px;">
+            <input id="stockSearch" type="search" placeholder="🔍 Rechercher nom, modèle ou SKU..." style="margin-bottom:8px;padding:10px;font-size:14px;" />
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <button id="lowOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">🚨 Stock bas</button>
+              <button id="outOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">⛔ Rupture</button>
+            </div>
+          </div>
+          <div id="stockList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-credit" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">📒 Carnet crédit client</h3>
+        <span id="creditTotalBadge" class="badge badge-warn">Reste dû : 0 FCFA</span>
+      </div>
+      <form id="creditForm">
+        <div class="grid-2">
+          <div><label class="field-lbl">Nom du client</label><input id="cName" placeholder="Ex: Moussa Traoré" required /></div>
+          <div><label class="field-lbl">Téléphone / WhatsApp</label><input id="cPhone" type="tel" placeholder="Ex: 76000000" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="field-lbl">Montant dû (FCFA)</label><input id="cAmount" type="number" min="100" required /></div>
+          <div><label class="field-lbl">Article / Motif</label><input id="cNote" placeholder="Ex: Batterie iPhone 13" /></div>
+        </div>
+        <button class="btn btn-amber" style="width:100%;" type="submit">➕ Ajouter au carnet crédit</button>
+      </form>
+      <div id="creditList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-sav" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">🔧 Dossiers réparation / SAV</h3>
+        <span id="savCountBadge" class="badge badge-info">0</span>
+      </div>
+      <form id="savForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Client</label><input id="rClient" placeholder="Nom du client" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Modèle téléphone</label><input id="rModel" placeholder="Ex: Samsung A16, iPhone 14 Pro" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">IMEI / Série (opt.)</label><input id="rImei" placeholder="Ex: 3541..." style="margin-bottom:8px;" /></div>
+        </div>
+        <div class="grid-3">
+          <div><label class="field-lbl">Panne / Diagnostic</label><input id="rIssue" placeholder="Ex: Écran cassé, connecteur" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Devis (FCFA)</label><input id="rPrice" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Acompte reçu</label><input id="rDeposit" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="field-lbl">Technicien</label><input id="rTech" placeholder="Ex: Presi" /></div>
+          <div><label class="field-lbl">Garantie (jours)</label><input id="rWarranty" type="number" min="0" value="15" /></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">➕ Ouvrir le dossier SAV</button>
+      </form>
+      <div id="savList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-clients" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">🪪 Clients & fidélité</h3>
+        <span id="clientsCountBadge" class="badge badge-info">0</span>
+      </div>
+      <form id="clientForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Nom complet</label><input id="clName" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Téléphone</label><input id="clPhone" type="tel" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Note / Modèle habituel</label><input id="clNote" placeholder="Ex: iPhone 13, VIP" style="margin-bottom:8px;" /></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">➕ Ajouter le client</button>
+      </form>
+      <div id="clientsList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-reappro" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">🚚 Réapprovisionnement fournisseurs</h3>
+        <button id="copyReorderBtn" class="btn btn-sm btn-green" type="button">📋 Copier bon de commande</button>
+      </div>
+      <p style="font-size:13px;color:#475569;margin-top:0;">Produits en rupture ou sous le seuil d'alerte.</p>
+      <div id="reorderList"></div>
+    </section>
+
+    <section id="tab-depenses" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">🧾 Dépenses & charges boutique</h3>
+        <span id="expTotalBadge" class="badge badge-low">Total : 0 FCFA</span>
+      </div>
+      <form id="expForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Motif</label><input id="eLabel" placeholder="Ex: Solaire, Loyer, Transport" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Montant (FCFA)</label><input id="eAmount" type="number" min="50" required style="margin-bottom:8px;" /></div>
+          <div>
+            <label class="field-lbl">Paiement</label>
+            <select id="ePayment" style="margin-bottom:8px;">
+              <option value="Espèces">💵 Espèces</option>
+              <option value="Orange Money">🟠 Orange Money</option>
+              <option value="Wave">🔵 Wave</option>
+              <option value="Moov Money">🟢 Moov Money</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn btn-red" style="width:100%;" type="submit">➕ Enregistrer la dépense</button>
+      </form>
+      <div id="expList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-bilan" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">💰 Bilan FCFA & clôture caisse</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="closeShiftBtn" class="btn btn-sm btn-amber" type="button">🔒 Clôturer caisse</button>
+          <button id="csvBtn" class="btn btn-sm" type="button">📥 CSV</button>
+          <button id="backupJsonBtn" class="btn btn-sm" type="button">💾 Export JSON</button>
+          <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+            📂 Restaurer <input id="restoreJsonInput" type="file" accept="application/json" class="hidden" />
+          </label>
+        </div>
+      </div>
+      <div class="chip-row" id="periodChips">
+        <button class="chip" data-days="1" type="button">Aujourd'hui</button>
+        <button class="chip" data-days="7" type="button">7 jours</button>
+        <button class="chip" data-days="30" type="button">30 jours</button>
+        <button class="chip active" data-days="all" type="button">Tout</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Encaissements totaux</div><div id="kpiRev" class="kpi-val">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Bénéfice net réel</div><div id="kpiNet" class="kpi-val" style="color:#15803d;">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Charges / Dépenses</div><div id="kpiExp" class="kpi-val" style="color:#dc2626;">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Créances clients</div><div id="kpiCredit" class="kpi-val" style="color:#b45309;">0 FCFA</div></div>
+      </div>
+      <div class="breakdown-box">
+        <div style="font-weight:800;margin-bottom:6px;">💳 Répartition par paiement (<span id="kpiCount">0</span> ventes • Stock : <span id="kpiItems">0</span>)</div>
+        <div id="paymentBreakdown"></div>
+      </div>
+      <div class="breakdown-box">
+        <div style="font-weight:800;margin-bottom:6px;">📋 Historique des clôtures</div>
+        <div id="shiftHistoryList"></div>
+      </div>
+      <div class="breakdown-box">
+        <div style="font-weight:800;margin-bottom:6px;">🧾 Journal récent (audit)</div>
+        <div id="auditLog"></div>
+      </div>
+    </section>
+
+    <section id="tab-team" class="card hidden">
+      <h3 style="margin-top:0;">👥 Boutique partagée & employés</h3>
+      <label class="field-lbl">Nom de la boutique</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="shopNameInput" type="text" placeholder="Ex: Boutique Bamako Centre" style="margin-bottom:0;" />
+        <button id="saveShopNameBtn" class="btn btn-primary btn-sm" type="button">OK</button>
+      </div>
+      <label class="field-lbl">Code d'invitation de la boutique active</label>
+      <div class="code-box">
+        <span id="currentShopCode">Non connecté</span>
+        <div style="display:flex;gap:6px;">
+          <button id="copyShopCodeBtn" class="btn btn-sm" type="button">Copier</button>
+          <button id="rotateShopCodeBtn" class="btn btn-red btn-sm hidden" type="button">🔄 Nouveau code</button>
+        </div>
+      </div>
+      <label class="field-lbl">Rejoindre une boutique (code patron)</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;">
+        <input id="joinShopCodeInput" type="text" placeholder="Ex: LAFIA-XXXX" style="margin-bottom:0;text-transform:uppercase;" />
+        <button id="joinShopBtn" class="btn btn-green btn-sm" type="button">Rejoindre</button>
+      </div>
+      <button id="backToMyShopBtn" class="btn btn-sm hidden" type="button" style="margin-bottom:12px;">↩️ Quitter la boutique & revenir à la mienne</button>
+      <h4>Membres connectés</h4>
+      <div id="shopMembersList" style="font-size:13px;color:#475569;">Connectez-vous avec Google.</div>
+    </section>
+
+    <section id="tab-pro" class="card hidden">
+      <h3 style="margin-top:0;">⭐ Compte LAFIA BOUTIQUE</h3>
+      <p id="proInfo" style="font-weight:800;">Essai gratuit : 10 ventes maximum.</p>
+
+      <label class="field-lbl">1. Choisir la durée de licence</label>
+      <div class="grid-3" id="planSelector">
+        <button type="button" class="plan-card active" data-plan="1m">
+          <div>1 mois</div>
+          <div id="planPrice1m" style="font-size:12px;color:#475569;">5 000 FCFA</div>
+        </button>
+        <button type="button" class="plan-card" data-plan="6m">
+          <div>6 mois</div>
+          <div id="planPrice6m" style="font-size:12px;color:#475569;">25 000 FCFA</div>
+        </button>
+        <button type="button" class="plan-card" data-plan="vie">
+          <div>À vie</div>
+          <div id="planPriceVie" style="font-size:12px;color:#475569;">50 000 FCFA</div>
+        </button>
+      </div>
+
+      <label class="field-lbl">2. Montant sélectionné (modifiable)</label>
+      <input id="selectedLicenseAmount" type="number" min="500" step="500" value="5000" />
+      <div id="licenseVerdict" class="badge badge-ok" style="margin-bottom:10px;">Avis : Montant bon pour 1 mois (renouvelable)</div>
+
+      <div id="paymentInstructions" class="pay-box">Connectez-vous avec Google pour voir les numéros de paiement.</div>
+      <div class="pay-actions">
+        <button id="copyPayBtn" class="btn btn-sm" type="button">📋 Copier demande</button>
+        <a id="whatsappPayLink" class="btn btn-green btn-sm hidden" target="_blank" rel="noopener noreferrer">💬 Envoyer sur WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="card hidden">
+      <h3 style="margin-top:0;">⚙️ Panneau Administrateur</h3>
+      <label class="field-lbl">🖼️ Logo de la boutique</label>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <button id="adminLogoPreview" class="logo" type="button" style="width:56px;height:56px;" title="Agrandir">LB</button>
+        <div style="flex:1;">
+          <input id="adminLogoInput" type="file" accept="image/*" style="margin-bottom:6px;padding:8px;font-size:13px;" />
+          <button id="resetLogoBtn" class="btn btn-sm" type="button">Réinitialiser (IMG_7129.png)</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div><label class="field-lbl">Prix 1 mois</label><input id="adminPrice1m" type="number" min="0" value="5000" style="margin-bottom:8px;" /></div>
+        <div><label class="field-lbl">Prix 6 mois</label><input id="adminPrice6m" type="number" min="0" value="25000" style="margin-bottom:8px;" /></div>
+        <div><label class="field-lbl">Prix À vie</label><input id="adminPriceVie" type="number" min="0" value="50000" style="margin-bottom:8px;" /></div>
+      </div>
+
+      <div class="grid-2">
+        <div><label class="field-lbl">🟠 Orange Money</label><input id="adminOrangeNum" type="tel" /></div>
+        <div><label class="field-lbl">🟢 Moov Money</label><input id="adminMoovNum" type="tel" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-lbl">🔵 Wave</label><input id="adminWaveNum" type="tel" /></div>
+        <div><label class="field-lbl">WhatsApp</label><input id="adminWhatsapp" type="tel" /></div>
+      </div>
+      <textarea id="adminPayText" rows="2" placeholder="Instructions..."></textarea>
+      <button id="savePayConfigBtn" class="btn btn-primary btn-sm" type="button">Enregistrer</button>
+      <h4>Utilisateurs & licences</h4>
+      <div id="adminUsersList"></div>
+    </section>
+  </main>
+
+  <div id="sideDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="side-drawer hidden" aria-label="Menu et paramètres">
+    <div class="card-head" style="margin-bottom:0;">
+      <div>
+        <div style="font-weight:900;font-size:16px;">⚙️ Menu & Paramètres</div>
+        <div id="drawerAccountEmail" style="font-size:12px;color:#475569;">Non connecté</div>
+      </div>
+      <button id="closeSideDrawerBtn" class="btn btn-sm" type="button">✕</button>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Compte Google</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="drawerConnectBtn" class="btn btn-primary btn-sm" style="flex:1;" type="button">Connexion Google</button>
+        <button id="switchAccountBtn" class="btn btn-sm hidden" style="flex:1;" type="button">⇄ Changer</button>
+        <button id="logoutBtn" class="btn btn-red btn-sm hidden" type="button">Quitter</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Langue & Choriste</div>
+      <div class="lang-group" style="margin-bottom:8px;">
+        <button class="lang-btn" data-lang="bm" type="button">🇲🇱 Bamanankan</button>
+        <button class="lang-btn active" data-lang="fr" type="button">🇫🇷 Français</button>
+        <button class="lang-btn" data-lang="en" type="button">🇬🇧 English</button>
+      </div>
+      <div style="display:flex;gap:6px;">
+        <button id="drawerNotifBtn" class="btn btn-amber btn-sm" style="flex:1;" type="button">🔔 Alertes</button>
+        <button id="drawerSpeakBtn" class="btn btn-primary btn-sm" style="flex:1;" type="button">🔊 Choriste</button>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Sécurité & Fichiers</div>
+      <div style="display:flex;flex-direction:column;gap:6px;">
+        <button id="drawerSyncBtn" class="btn btn-sm" type="button">🔄 Synchroniser maintenant</button>
+        <button id="drawerClearQueueBtn" class="btn btn-sm" type="button">🧹 Vider la file hors ligne</button>
+        <button id="drawerExportJsonBtn" class="btn btn-sm" type="button">💾 Export JSON</button>
+        <label class="btn btn-sm" style="margin:0;cursor:pointer;">
+          📂 Restaurer JSON <input id="drawerRestoreJsonInput" type="file" accept="application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+
+    <div class="drawer-section">
+      <div class="drawer-title">Accès rapide</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <button class="btn btn-sm" type="button" data-jump-tab="team">👥 Équipe</button>
+        <button class="btn btn-sm" type="button" data-jump-tab="pro">⭐ Licence</button>
+        <button class="btn btn-sm" type="button" data-jump-tab="bilan">💰 Bilan</button>
+        <button id="drawerAdminJumpBtn" class="btn btn-sm hidden" type="button" data-jump-tab="admin">⚙️ Admin</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">✏️ Modifier le produit</h3>
+      <input id="editId" type="hidden" />
+      <label class="field-lbl">Nom / Modèle</label>
+      <input id="editName" type="text" />
+      <div class="grid-2">
+        <div><label class="field-lbl">Prix vente</label><input id="editPrice" type="number" min="0" /></div>
+        <div><label class="field-lbl">Prix achat</label><input id="editCost" type="number" min="0" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-lbl">Stock</label><input id="editStock" type="number" min="0" /></div>
+        <div><label class="field-lbl">Alerte ≤</label><input id="editMin" type="number" min="0" /></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="closeEditModalBtn" class="btn btn-sm" type="button">Annuler</button>
+        <button id="saveEditProdBtn" class="btn btn-primary btn-sm" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoCompareModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Comparateur photo">
+    <div class="photo-modal-card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <strong id="photoCompareTitle">🖼️ Comparaison logo — Actuel</strong>
+        <div style="display:flex;gap:6px;">
+          <button id="photoZoomBtn" class="btn btn-sm" type="button">🔍 Zoom 1.6x</button>
+          <button id="closePhotoModalBtn" class="btn btn-sm btn-red" type="button">✕</button>
+        </div>
+      </div>
+      <div class="photo-stage">
+        <img id="photoCompareMain" src="./IMG_7129.png" alt="Aperçu logo" />
+      </div>
+      <div class="compare-grid">
+        <div id="pickCurrentLogo" class="compare-box">
+          <img id="thumbCurrentLogo" src="./IMG_7129.png" alt="Photo actuelle" />
+          <div style="font-size:12px;font-weight:800;margin-top:6px;">Photo actuelle</div>
+        </div>
+        <div id="pickRefLogo" class="compare-box">
+          <img id="thumbRefLogo" src="./IMG_7129.png" alt="Exemple IMG_7129.png" />
+          <div style="font-size:12px;font-weight:800;margin-top:6px;">Exemple (IMG_7129.png)</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap;">
+        <button id="useRefAsLogoBtn" class="btn btn-green btn-sm" type="button">✅ Utiliser l'exemple</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea" class="hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    const LOCAL_PREFIX = "lafia_local_v11_1_";
+    const QUEUE_KEY = "lafia_queue_v11_1";
+    const LOGO_KEY = "lafia_logo_v1";
+    const DEFAULT_LOGO = "./IMG_7129.png";
+    const RECENT_SALES_LIMIT = 8;
+
+    const safeParse = (raw, fallback) => {
+      try { const v = JSON.parse(raw); return v ?? fallback; } catch (e) { return fallback; }
+    };
+
+    const emptyStore = () => ({
+      products: [], sales: [], credits: [], creditPayments: [], repairs: [], clients: [], expenses: [], shifts: [], audit: []
+    });
+
+    const getStoreKey = shopId => LOCAL_PREFIX + (shopId || "local");
+
+    function loadStoreForShop(shopId) {
+      const key = getStoreKey(shopId);
+      const raw = localStorage.getItem(key) || localStorage.getItem("lafia_local_v11_0_" + (shopId || "local")) || localStorage.getItem("lafia_local_v10_9");
+      const st = safeParse(raw, null) || emptyStore();
+      ["products", "sales", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts", "audit"].forEach(k => {
+        if (!Array.isArray(st[k])) st[k] = [];
+      });
+      return st;
+    }
+
+    let localStore = loadStoreForShop(null);
+    const rawQueue = localStorage.getItem(QUEUE_KEY) || localStorage.getItem("lafia_queue_v11_0");
+    let offlineQueue = safeParse(rawQueue, []);
+    if (!Array.isArray(offlineQueue)) offlineQueue = [];
+
+    const saveLocal = () => {
+      try { localStorage.setItem(getStoreKey(window.appState.shopId), JSON.stringify(localStore)); } catch (e) {}
+    };
+    const saveQueue = () => {
+      try { localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue.slice(-300))); } catch (e) {}
+    };
+
+    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const clampNum = (v, min = 0, fallback = 0) => { const n = Number(v); return Number.isFinite(n) ? Math.max(min, n) : fallback; };
+    window.fmt = n => clampNum(n, 0, 0).toLocaleString("fr-FR") + " FCFA";
+
+    function formatDateTime(ts) {
+      const d = new Date(clampNum(ts, 0, Date.now()));
+      if (Number.isNaN(d.getTime())) return "";
+      return `${d.toLocaleDateString("fr-FR")} à ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    function pushAudit(text) {
+      localStore.audit = [{ id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), text: String(text || ""), at: Date.now() }, ...(localStore.audit || [])].slice(0, 120);
+      window.appState.audit = localStore.audit;
+      saveLocal();
+    }
+
+    let toastTimer = null;
+    window.showToast = msg => {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = String(msg || ""); el.classList.remove("hidden");
+      clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2000);
+    };
+
+    window.evaluateLicense = (u = {}, isAdmin = false) => {
+      if (isAdmin) return { active: true, kind: "lifetime", expiresAt: null, daysLeft: null, source: "admin" };
+      if (!u || !u.isPro) return { active: false, kind: u && u.proExpiresAt ? "expired" : "trial", expiresAt: u && u.proExpiresAt || null, daysLeft: 0, source: "self" };
+      const exp = clampNum(u.proExpiresAt, 0, 0);
+      if (!exp) return { active: true, kind: "lifetime", expiresAt: null, daysLeft: null, source: "self" };
+      const diff = exp - Date.now();
+      if (diff <= 0) return { active: false, kind: "expired", expiresAt: exp, daysLeft: 0, source: "self" };
+      return { active: true, kind: "timed", expiresAt: exp, daysLeft: Math.max(1, Math.ceil(diff / 86400000)), source: "self" };
+    };
+
+    window.appState = {
+      lang: localStorage.getItem("lafia_lang") || "fr",
+      user: null, shopId: null, ownShopId: null, shopData: null,
+      isPro: false,
+      ownLicense: { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" },
+      license: { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" },
+      isAdmin: false, logoDataUrl: localStorage.getItem(LOGO_KEY) || DEFAULT_LOGO,
+      products: localStore.products, sales: localStore.sales,
+      credits: localStore.credits, creditPayments: localStore.creditPayments,
+      repairs: localStore.repairs, clients: localStore.clients,
+      expenses: localStore.expenses, shifts: localStore.shifts, audit: localStore.audit,
+      cart: [],
+      stockFilter: "", catFilter: "all", lowOnly: false, outOnly: false, stockListOpen: true, periodDays: "all",
+      selectedPlan: "1m",
+      pricing: { price1m: 5000, price6m: 25000, priceVie: 50000 },
+      paymentMeta: {},
+      busyKeys: new Set()
+    };
+
+    window.switchStoreShop = shopId => {
+      localStore = loadStoreForShop(shopId);
+      window.appState.shopId = shopId;
+      ["products", "sales", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts", "audit"].forEach(k => {
+        window.appState[k] = localStore[k];
+      });
+    };
+
+    window.addEventListener("error", ev => { ev.preventDefault(); });
+    window.addEventListener("unhandledrejection", ev => { ev.preventDefault(); });
+
+    function sanitizeDataSilently() {
+      const activeShop = window.appState.shopId;
+      (window.appState.products || []).forEach(p => {
+        if (!p || typeof p !== "object") return;
+        p.stock = clampNum(p.stock, 0, 0);
+        p.price = clampNum(p.price, 0, 0);
+        p.cost = clampNum(p.cost, 0, 0);
+        p.minStock = clampNum(p.minStock, 0, 3);
+      });
+      const seen = new Set();
+      offlineQueue = offlineQueue.filter(op => {
+        if (!op || typeof op !== "object" || !op.col) return false;
+        if (activeShop && op.shopId && op.shopId !== activeShop) return true;
+        const key = op.clientOpId || `${op.col}_${op.id || ""}_${op.at || 0}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+      saveQueue();
+    }
+
+    const I18N = {
+      fr: {
+        titleSale: "🛒 Nouvelle vente & panier rapide",
+        totalLabel: "Total à encaisser",
+        saveSale: "✅ Vente directe",
+        addCart: "🧺 Ajouter au panier",
+        syncBtn: "🔄 Synchroniser",
+        clearQueue: "🧹 Vider file",
+        listen: "🔊 Choriste",
+        speakMsg: "Lafia Boutique 11.1.",
+        online: "🟢 En ligne",
+        offline: "🔴 Hors ligne",
+        queuePrefix: "File d'attente",
+        tabs: { vente: "Vente", stock: "Stock", credit: "Crédit", sav: "SAV", clients: "Clients", reappro: "Réappro", depenses: "Charges", bilan: "Bilan", team: "Équipe", pro: "Licence", admin: "Admin" }
+      },
+      en: {
+        titleSale: "🛒 New sale & quick cart",
+        totalLabel: "Total to collect",
+        saveSale: "✅ Direct sale",
+        addCart: "🧺 Add to cart",
+        syncBtn: "🔄 Sync now",
+        clearQueue: "🧹 Clear queue",
+        listen: "🔊 Chorus",
+        speakMsg: "Lafia Boutique 11.1.",
+        online: "🟢 Online",
+        offline: "🔴 Offline",
+        queuePrefix: "Queue",
+        tabs: { vente: "Sales", stock: "Stock", credit: "Credit", sav: "Repair", clients: "Clients", reappro: "Restock", depenses: "Expenses", bilan: "Report", team: "Team", pro: "License", admin: "Admin" }
+      },
+      bm: {
+        titleSale: "🛒 Feere kura ani sɔgɔ",
+        totalLabel: "Sɔrɔ lajɛlen",
+        saveSale: "✅ Feere sɔrɔ",
+        addCart: "🧺 Don sɔgɔ kɔnɔ",
+        syncBtn: "🔄 Dɔnniya jɛ",
+        clearQueue: "🧹 Jɔyɔrɔ bɔ",
+        listen: "🔊 Dɔnkilila",
+        speakMsg: "Lafia Boutique 11.1.",
+        online: "🟢 A bɛ baara la",
+        offline: "🔴 A tɛ baara la",
+        queuePrefix: "Makɔnɔ",
+        tabs: { vente: "Feere", stock: "Jirafɛ", credit: "Juru", sav: "Dilanni", clients: "Sancɛw", reappro: "Dafali", depenses: "Musaka", bilan: "Jate", team: "Jɛkulu", pro: "Yamaruya", admin: "Kuntigi" }
+      }
+    };
+
+    function getI18n() { return I18N[window.appState.lang] || I18N.fr; }
+
+    function applyLang() {
+      const lang = I18N[window.appState.lang] ? window.appState.lang : "fr";
+      const d = getI18n();
+      document.documentElement.lang = lang === "bm" ? "fr" : lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => {
+        const lbl = btn.querySelectorAll("span")[1];
+        if (lbl && d.tabs[btn.dataset.tab]) lbl.textContent = d.tabs[btn.dataset.tab];
+      });
+      const h3Sale = document.querySelector("#tab-vente .card-head h3");
+      if (h3Sale) h3Sale.textContent = d.titleSale;
+      const totalLbl = document.getElementById("saleTotalLabel");
+      if (totalLbl) totalLbl.textContent = d.totalLabel;
+      const saveSaleBtn = document.getElementById("saveSaleBtn");
+      if (saveSaleBtn) saveSaleBtn.textContent = d.saveSale;
+      const addCartBtn = document.getElementById("addToCartBtn");
+      if (addCartBtn) addCartBtn.textContent = d.addCart;
+      const flushBtn = document.getElementById("flushQueueBtn");
+      if (flushBtn) flushBtn.textContent = d.syncBtn;
+      const clearQBtn = document.getElementById("clearQueueBtn");
+      if (clearQBtn) clearQBtn.textContent = d.clearQueue;
+      const speakBtn = document.getElementById("speakGuideBtn");
+      if (speakBtn) speakBtn.textContent = d.listen;
+      renderSyncBar();
+    }
+
+    const sideDrawer = document.getElementById("sideDrawer");
+    const sideBackdrop = document.getElementById("sideDrawerBackdrop");
+    const openDrawer = () => { sideDrawer.classList.remove("hidden"); sideBackdrop.classList.remove("hidden"); };
+    const closeDrawer = () => { sideDrawer.classList.add("hidden"); sideBackdrop.classList.add("hidden"); };
+
+    document.getElementById("sideMenuBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeSideDrawerBtn").addEventListener("click", closeDrawer);
+    sideBackdrop.addEventListener("click", closeDrawer);
+
+    const photoModal = document.getElementById("photoCompareModal");
+    const photoMain = document.getElementById("photoCompareMain");
+    let photoZoomed = false;
+    let activeCompareSrc = DEFAULT_LOGO;
+
+    function openPhotoCompare(initialSrc) {
+      const current = window.appState.logoDataUrl || DEFAULT_LOGO;
+      document.getElementById("thumbCurrentLogo").src = current;
+      document.getElementById("thumbRefLogo").src = DEFAULT_LOGO;
+      activeCompareSrc = initialSrc || current;
+      photoMain.src = activeCompareSrc;
+      photoZoomed = false;
+      photoMain.style.transform = "scale(1)";
+      document.getElementById("photoZoomBtn").textContent = "🔍 Zoom 1.6x";
+      document.getElementById("photoCompareTitle").textContent =
+        activeCompareSrc === DEFAULT_LOGO ? "🖼️ Comparaison — Exemple (IMG_7129.png)" : "🖼️ Comparaison — Photo actuelle";
+      photoModal.classList.remove("hidden");
+    }
+
+    document.getElementById("brandLogo").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("adminLogoPreview").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("closePhotoModalBtn").addEventListener("click", () => photoModal.classList.add("hidden"));
+    photoModal.addEventListener("click", e => { if (e.target === photoModal) photoModal.classList.add("hidden"); });
+    document.getElementById("photoZoomBtn").addEventListener("click", () => {
+      photoZoomed = !photoZoomed;
+      photoMain.style.transform = photoZoomed ? "scale(1.6)" : "scale(1)";
+      document.getElementById("photoZoomBtn").textContent = photoZoomed ? "🔎 Zoom 1x" : "🔍 Zoom 1.6x";
+    });
+    document.getElementById("pickCurrentLogo").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("pickRefLogo").addEventListener("click", () => openPhotoCompare(DEFAULT_LOGO));
+    document.getElementById("useRefAsLogoBtn").addEventListener("click", () => {
+      localStorage.removeItem(LOGO_KEY);
+      window.applyLogoView(DEFAULT_LOGO);
+      if (window.fbSaveLogo) window.fbSaveLogo("");
+      photoModal.classList.add("hidden");
+      window.showToast("Exemple IMG_7129.png appliqué");
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        document.getElementById("editModal").classList.add("hidden");
+        photoModal.classList.add("hidden");
+        closeDrawer();
+      }
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.jumpTab;
+        const tabBtn = document.querySelector(`#mainTabs .tab-btn[data-tab="${target}"]`);
+        if (tabBtn) tabBtn.click();
+        closeDrawer();
+      });
+    });
+
+    document.getElementById("drawerNotifBtn").addEventListener("click", () => { document.getElementById("enableNotifBtn").click(); closeDrawer(); });
+    document.getElementById("drawerSpeakBtn").addEventListener("click", () => { document.getElementById("speakGuideBtn").click(); });
+    document.getElementById("drawerSyncBtn").addEventListener("click", () => { document.getElementById("flushQueueBtn").click(); });
+    document.getElementById("drawerClearQueueBtn").addEventListener("click", () => { document.getElementById("clearQueueBtn").click(); });
+    document.getElementById("drawerExportJsonBtn").addEventListener("click", () => { document.getElementById("backupJsonBtn").click(); });
+    document.getElementById("drawerRestoreJsonInput").addEventListener("change", e => {
+      const target = document.getElementById("restoreJsonInput");
+      if (e.target.files && e.target.files.length) {
+        const dt = new DataTransfer();
+        dt.items.add(e.target.files[0]);
+        target.files = dt.files;
+        target.dispatchEvent(new Event("change"));
+      }
+      e.target.value = "";
+      closeDrawer();
+    });
+
+    (function initPullToRefresh() {
+      const indicator = document.getElementById("ptr-indicator");
+      let startY = 0, pulling = false, triggered = false, reloading = false;
+      const THRESHOLD = 75;
+      const atTop = () => (window.scrollY || document.documentElement.scrollTop || 0) <= 1;
+
+      document.addEventListener("touchstart", e => {
+        if (reloading || !e.touches || e.touches.length !== 1) return;
+        if (atTop()) { startY = e.touches[0].clientY; pulling = true; triggered = false; }
+      }, { passive: true });
+
+      document.addEventListener("touchmove", e => {
+        if (reloading || !pulling || !e.touches || e.touches.length !== 1) return;
+        const deltaY = e.touches[0].clientY - startY;
+        if (deltaY > 12 && atTop()) {
+          triggered = deltaY >= THRESHOLD;
+          if (indicator) {
+            indicator.classList.add("visible");
+            indicator.textContent = triggered ? "↑ Relâcher pour actualiser" : "↓ Tirer pour actualiser";
+          }
+        }
+      }, { passive: true });
+
+      const triggerReload = () => {
+        reloading = true;
+        if (indicator) { indicator.classList.add("visible"); indicator.textContent = "↻ Actualisation…"; }
+        sanitizeDataSilently();
+        const doReload = () => window.location.reload();
+        if (navigator.onLine && window.flushOfflineQueue) {
+          Promise.race([Promise.resolve(window.flushOfflineQueue(true)), new Promise(r => setTimeout(r, 1200))]).finally(doReload);
+        } else {
+          setTimeout(doReload, 160);
+        }
+      };
+
+      const finish = () => {
+        if (!pulling) return;
+        pulling = false;
+        if (triggered) triggerReload();
+        else if (indicator) indicator.classList.remove("visible");
+        triggered = false;
+      };
+      document.addEventListener("touchend", finish, { passive: true });
+      document.addEventListener("touchcancel", finish, { passive: true });
+    })();
+
+    function enqueueOp(op) {
+      const clientOpId = op.clientOpId || ("op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
+      offlineQueue.push({ ...op, clientOpId, shopId: window.appState.shopId || null, at: Date.now() });
+      saveQueue();
+      renderSyncBar();
+    }
+
+    function renderSyncBar() {
+      const bar = document.getElementById("syncBar");
+      const d = getI18n();
+      bar.classList.toggle("offline", !navigator.onLine);
+      document.getElementById("syncStatusText").textContent = `${navigator.onLine ? d.online : d.offline} • ${d.queuePrefix} : ${offlineQueue.length}`;
+    }
+    window.addEventListener("online", () => { renderSyncBar(); if (window.flushOfflineQueue) window.flushOfflineQueue(true); });
+    window.addEventListener("offline", renderSyncBar);
+
+    document.getElementById("clearQueueBtn").addEventListener("click", () => {
+      if (!offlineQueue.length) return window.showToast("File déjà vide");
+      if (!confirm("Vider la file hors ligne locale ?")) return;
+      offlineQueue = []; saveQueue(); renderSyncBar(); window.showToast("File vidée");
+    });
+
+    async function runWithLock(key, fn) {
+      if (window.appState.busyKeys.has(key)) return;
+      window.appState.busyKeys.add(key);
+      try { return await fn(); } finally { window.appState.busyKeys.delete(key); }
+    }
+
+    function playChorus(mode = "chime") {
+      if (navigator.vibrate) navigator.vibrate(mode === "siren" ? [180, 70, 180] : [40]);
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        const notes = mode === "siren" ? [523.25, 659.25] : [440, 554.37];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          gain.gain.value = 0.02;
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.05);
+          osc.stop(ctx.currentTime + idx * 0.05 + 0.14);
+        });
+        setTimeout(() => { try { ctx.close(); } catch (e) {} }, 500);
+      } catch (e) {}
+    }
+
+    setTimeout(() => {
+      const sp = document.getElementById("splashScreen");
+      if (!sp || sp.classList.contains("hidden")) return;
+      sp.classList.add("fade-out");
+      setTimeout(() => sp.classList.add("hidden"), 350);
+    }, 1500);
+
+    function renderLogo(el, src) {
+      if (el) el.innerHTML = src ? `<img src="${escapeHtml(src)}" alt="Logo" decoding="async" onerror="this.parentElement.textContent='LB';" />` : "LB";
+    }
+    window.applyLogoView = src => {
+      window.appState.logoDataUrl = src || DEFAULT_LOGO;
+      renderLogo(document.getElementById("brandLogo"), window.appState.logoDataUrl);
+      renderLogo(document.getElementById("adminLogoPreview"), window.appState.logoDataUrl);
+      renderLogo(document.getElementById("splashLogo"), window.appState.logoDataUrl);
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+      const target = document.getElementById("tab-" + btn.dataset.tab);
+      if (target) target.classList.remove("hidden");
+    }));
+
+    const toggleBtn = document.getElementById("toggleStockListBtn");
+    const listWrap = document.getElementById("stockListWrap");
+    const syncListWrap = () => { listWrap.classList.toggle("hidden", !window.appState.stockListOpen); toggleBtn.textContent = window.appState.stockListOpen ? "Masquer" : "Afficher"; };
+    toggleBtn.addEventListener("click", () => { window.appState.stockListOpen = !window.appState.stockListOpen; syncListWrap(); });
+
+    document.querySelectorAll("#catChips .chip").forEach(chip => chip.addEventListener("click", () => {
+      window.appState.catFilter = chip.dataset.cat;
+      document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+      window.renderApp();
+    }));
+
+    let searchTimer = null;
+    document.getElementById("stockSearch").addEventListener("input", e => { clearTimeout(searchTimer); const val = e.target.value.trim().toLowerCase(); searchTimer = setTimeout(() => { window.appState.stockFilter = val; window.renderApp(); }, 100); });
+    document.getElementById("lowOnlyBtn").addEventListener("click", e => { window.appState.lowOnly = !window.appState.lowOnly; e.target.classList.toggle("btn-red", window.appState.lowOnly); window.renderApp(); });
+    document.getElementById("outOnlyBtn").addEventListener("click", e => { window.appState.outOnly = !window.appState.outOnly; e.target.classList.toggle("btn-red", window.appState.outOnly); window.renderApp(); });
+    document.getElementById("bellBtn").addEventListener("click", () => document.getElementById("notifPanel").classList.toggle("hidden"));
+    document.getElementById("testAlarmBtn").addEventListener("click", () => playChorus("chime"));
+    document.getElementById("alarmBeepBtn").addEventListener("click", () => playChorus("siren"));
+
+    document.getElementById("enableNotifBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return window.showToast("Alertes actives");
+      try {
+        const perm = await Notification.requestPermission();
+        window.showToast(perm === "granted" ? "Notifications activées" : "Permission refusée");
+      } catch (e) {}
+    });
+
+    document.getElementById("speakGuideBtn").addEventListener("click", () => {
+      const lang = I18N[window.appState.lang] ? window.appState.lang : "fr";
+      const msg = getI18n().speakMsg;
+      if (!("speechSynthesis" in window)) return window.showToast(msg);
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(msg);
+        u.lang = lang === "en" ? "en-US" : "fr-FR";
+        u.volume = 0.45;
+        u.rate = lang === "bm" ? 0.78 : 0.95;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    });
+
+    document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => {
+      window.appState.lang = btn.dataset.lang;
+      localStorage.setItem("lafia_lang", window.appState.lang);
+      applyLang(); window.renderApp(); window.showToast("Langue : " + btn.textContent);
+    }));
+
+    document.querySelectorAll("#periodChips .chip").forEach(chip => chip.addEventListener("click", () => {
+      window.appState.periodDays = chip.dataset.days;
+      document.querySelectorAll("#periodChips .chip").forEach(c => c.classList.toggle("active", c === chip));
+      window.renderApp();
+    }));
+
+    function updateSalePreview() {
+      const prodId = document.getElementById("saleProduct").value;
+      const qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1));
+      const disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+      const p = window.appState.products.find(x => x.id === prodId);
+      document.getElementById("saleTotalPreview").textContent = fmt(Math.max(0, (p ? clampNum(p.price, 0, 0) : 0) * qty - disc));
+    }
+    ["saleProduct", "saleQty", "saleDiscount"].forEach(id => { document.getElementById(id).addEventListener("input", updateSalePreview); document.getElementById(id).addEventListener("change", updateSalePreview); });
+
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      const prodId = document.getElementById("saleProduct").value;
+      const qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1));
+      const disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+      const p = window.appState.products.find(x => x.id === prodId);
+      if (!p) return alert("Choisissez un produit.");
+      if (qty > clampNum(p.stock, 0, 0)) return alert("Stock insuffisant !");
+      window.appState.cart.push({ prodId: p.id, name: p.name, qty, price: clampNum(p.price, 0, 0), cost: clampNum(p.cost, 0, 0), discount: disc });
+      window.renderApp(); window.showToast("Ajouté au panier");
+    });
+    document.getElementById("clearCartBtn").addEventListener("click", () => { window.appState.cart = []; window.renderApp(); });
+    window.removeCartItem = i => { window.appState.cart.splice(i, 1); window.renderApp(); };
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => runWithLock("checkout_cart", async () => {
+      const cart = [...window.appState.cart]; if (!cart.length) return;
+      if (!window.appState.isPro && window.appState.sales.length + cart.length > 10) return alert("Limite essai 10 ventes atteinte.");
+      const payment = document.getElementById("salePayment").value;
+      for (const item of cart) {
+        const p = window.appState.products.find(x => x.id === item.prodId);
+        if (!p || item.qty > clampNum(p.stock, 0, 0)) return alert(`Stock insuffisant pour ${item.name}`);
+      }
+      for (const item of cart) {
+        const clientOpId = "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        try {
+          if (window.fbCreateSaleTx && navigator.onLine) await window.fbCreateSaleTx(item.prodId, item.qty, payment, item.discount, clientOpId);
+          else throw new Error("offline");
+        } catch (err) {
+          const p = window.appState.products.find(x => x.id === item.prodId);
+          if (p) p.stock = Math.max(0, clampNum(p.stock, 0, 0) - item.qty);
+          const total = Math.max(0, item.price * item.qty - item.discount);
+          window.appState.sales.push({ id: clientOpId, clientOpId, productId: item.prodId, productName: item.name, qty: item.qty, payment, total, profit: total - item.cost * item.qty, soldByEmail: (window.appState.user && window.appState.user.email) || "", createdAt: Date.now() });
+          if (window.fbCreateSaleTx) enqueueOp({ col: "sales", clientOpId, prodId: item.prodId, qty: item.qty, payment, discount: item.discount });
+          localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+        }
+      }
+      window.appState.cart = []; pushAudit(`Panier encaissé (${cart.length} ligne(s), ${payment})`); window.renderApp(); window.showToast("Panier encaissé");
+    }));
+
+    function getPlanLabel(plan) { return plan === "6m" ? "6 mois (renouvelable)" : plan === "vie" ? "À vie" : "1 mois (renouvelable)"; }
+    function refreshLicenseVerdict() {
+      const plan = window.appState.selectedPlan; const amt = clampNum(document.getElementById("selectedLicenseAmount").value, 0, 0);
+      const { price1m, price6m, priceVie } = window.appState.pricing; const verdict = document.getElementById("licenseVerdict");
+      let ok = amt >= 500, msg = "Avis : Montant bon";
+      if (amt <= 0) { ok = false; msg = "Avis : Entrez un montant valide"; }
+      else if (plan === "1m") { ok = amt >= price1m; msg = ok ? `Avis : Bon pour 1 mois (réf. ${fmt(price1m)})` : `Avis : En dessous du tarif 1 mois (${fmt(price1m)})`; }
+      else if (plan === "6m") { ok = amt >= price6m; msg = ok ? `Avis : Bon pour 6 mois renouvelables (réf. ${fmt(price6m)})` : `Avis : En dessous du tarif 6 mois (${fmt(price6m)})`; }
+      else { ok = amt >= priceVie; msg = ok ? `Avis : Bon pour licence À vie (réf. ${fmt(priceVie)})` : `Avis : En dessous du tarif À vie (${fmt(priceVie)})`; }
+      verdict.textContent = msg; verdict.className = "badge " + (ok ? "badge-ok" : "badge-low");
+      window.applyPaymentView(window.appState.paymentMeta);
+    }
+
+    document.querySelectorAll("#planSelector .plan-card").forEach(card => card.addEventListener("click", () => {
+      const plan = card.dataset.plan; window.appState.selectedPlan = plan;
+      document.querySelectorAll("#planSelector .plan-card").forEach(c => c.classList.toggle("active", c === card));
+      const { price1m, price6m, priceVie } = window.appState.pricing;
+      document.getElementById("selectedLicenseAmount").value = plan === "6m" ? price6m : plan === "vie" ? priceVie : price1m;
+      refreshLicenseVerdict();
+    }));
+    document.getElementById("selectedLicenseAmount").addEventListener("input", refreshLicenseVerdict);
+
+    window.applyPaymentView = (d = {}) => {
+      window.appState.paymentMeta = d;
+      const p1 = clampNum(d.price1m, 0, 5000), p6 = clampNum(d.price6m, 0, 25000), pv = clampNum(d.priceVie, 0, 50000);
+      window.appState.pricing = { price1m: p1, price6m: p6, priceVie: pv };
+      document.getElementById("planPrice1m").textContent = fmt(p1); document.getElementById("planPrice6m").textContent = fmt(p6); document.getElementById("planPriceVie").textContent = fmt(pv);
+      const plan = window.appState.selectedPlan;
+      const amt = clampNum(document.getElementById("selectedLicenseAmount").value, 0, plan === "6m" ? p6 : plan === "vie" ? pv : p1);
+      const lines = [`Forfait choisi : ${getPlanLabel(plan)}`, `Montant sélectionné : ${fmt(amt)}`];
+      if (d.orangeNum) lines.push("🟠 Orange Money : " + d.orangeNum);
+      if (d.moovNum) lines.push("🟢 Moov Money : " + d.moovNum);
+      if (d.waveNum) lines.push("🔵 Wave : " + d.waveNum);
+      if (d.instructions) lines.push(d.instructions);
+      document.getElementById("paymentInstructions").textContent = lines.join("\n");
+      const waBtn = document.getElementById("whatsappPayLink"); const digits = String(d.whatsapp || "").replace(/\D/g, "");
+      if (digits) {
+        const email = (window.appState.user && window.appState.user.email) || "";
+        waBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent(`Bonjour LAFIA BOUTIQUE, demande licence ${getPlanLabel(plan)} — Montant : ${fmt(amt)}${email ? " (" + email + ")" : ""}.`)}`;
+        waBtn.classList.remove("hidden");
+      } else waBtn.classList.add("hidden");
+    };
+
+    document.getElementById("copyPayBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("paymentInstructions").textContent || ""); window.showToast("Demande copiée"); } catch (e) {} });
+    document.getElementById("copyShopCodeBtn").addEventListener("click", async () => { const code = window.appState.shopId || ""; if (!code) return; try { await navigator.clipboard.writeText(code); window.showToast("Code copié : " + code); } catch (e) {} });
+
+    function printReceiptHtml(title, rows) {
+      const area = document.getElementById("printArea");
+      area.innerHTML = `<h2 style="margin:0 0 8px;">LAFIA BOUTIQUE — ${escapeHtml(title)}</h2>` + rows.map(r => `<div style="padding:4px 0;border-bottom:1px dashed #cbd5e1;"><strong>${escapeHtml(r[0])}:</strong> ${escapeHtml(r[1])}</div>`).join("");
+      area.classList.remove("hidden"); window.print(); setTimeout(() => area.classList.add("hidden"), 400);
+    }
+    window.printSaleReceipt = saleId => { const s = window.appState.sales.find(x => x.id === saleId); if (s) printReceiptHtml("Ticket Vente", [["Produit", `${s.productName} ×${s.qty}`], ["Total", fmt(s.total)], ["Paiement", s.payment], ["Date / Heure", formatDateTime(s.createdAt)]]); };
+    window.shareSaleReceipt = saleId => { const s = window.appState.sales.find(x => x.id === saleId); if (s) window.open(`https://wa.me/?text=${encodeURIComponent(["🧾 *LAFIA BOUTIQUE — Reçu*", `Produit : ${s.productName} ×${s.qty}`, `Total : ${fmt(s.total)}`, `Paiement : ${s.payment}`, `Heure : ${formatDateTime(s.createdAt)}`].join("\n"))}`, "_blank", "noopener,noreferrer"); };
+    window.shareSavReceipt = savId => { const r = window.appState.repairs.find(x => x.id === savId); if (!r) return; const reste = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0)); window.open(`https://wa.me/?text=${encodeURIComponent(["🔧 *LAFIA BOUTIQUE — SAV*", `Client : ${r.client}`, `Modèle : ${r.model}`, `Panne : ${r.issue}`, `Statut : ${r.status}`, `Garantie : ${clampNum(r.warranty, 0, 15)} j`, `Reste à payer : ${fmt(reste)}`].join("\n"))}`, "_blank", "noopener,noreferrer"); };
+
+    window.openEditProd = id => {
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      document.getElementById("editId").value = p.id;
+      document.getElementById("editName").value = p.name || "";
+      document.getElementById("editPrice").value = p.price ?? 0;
+      document.getElementById("editCost").value = p.cost ?? 0;
+      document.getElementById("editStock").value = p.stock ?? 0;
+      document.getElementById("editMin").value = p.minStock ?? 3;
+      document.getElementById("editModal").classList.remove("hidden");
+    };
+    document.getElementById("closeEditModalBtn").addEventListener("click", () => document.getElementById("editModal").classList.add("hidden"));
+    document.getElementById("saveEditProdBtn").addEventListener("click", async () => {
+      const id = document.getElementById("editId").value; const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      const patch = {
+        name: document.getElementById("editName").value.trim() || p.name,
+        price: clampNum(document.getElementById("editPrice").value, 0, 0),
+        cost: clampNum(document.getElementById("editCost").value, 0, 0),
+        stock: clampNum(document.getElementById("editStock").value, 0, 0),
+        minStock: clampNum(document.getElementById("editMin").value, 0, 3)
+      };
+      Object.assign(p, patch); localStore.products = window.appState.products; saveLocal();
+      if (window.fbUpdateDoc && navigator.onLine) { try { await window.fbUpdateDoc("products", id, patch); } catch (e) {} }
+      pushAudit(`Modification produit : ${patch.name}`); document.getElementById("editModal").classList.add("hidden"); window.renderApp(); window.showToast("Produit modifié");
+    });
+
+    window.renderShopUI = () => {
+      const { shopId, ownShopId, shopData, user } = window.appState;
+      const badge = document.getElementById("activeShopBadge"), codeEl = document.getElementById("currentShopCode");
+      const rotateBtn = document.getElementById("rotateShopCodeBtn"), backBtn = document.getElementById("backToMyShopBtn"), membersEl = document.getElementById("shopMembersList");
+      if (!user || !shopId) { badge.textContent = "Boutique locale"; codeEl.textContent = "Non connecté"; rotateBtn.classList.add("hidden"); backBtn.classList.add("hidden"); membersEl.textContent = "Connectez-vous avec Google."; return; }
+      const isOwner = shopData && shopData.ownerUid === user.uid, isJoined = ownShopId && shopId !== ownShopId;
+      badge.textContent = `${(shopData && shopData.name) || "Ma Boutique"} (${isJoined ? "Employé" : "Patron"})`;
+      codeEl.textContent = (shopData && shopData.inviteCode) || shopId;
+      rotateBtn.classList.toggle("hidden", !isOwner); backBtn.classList.toggle("hidden", !isJoined);
+      const map = (shopData && shopData.memberMap) || {}, members = (shopData && Array.isArray(shopData.members)) ? shopData.members : [user.uid];
+      membersEl.innerHTML = members.map(uid => `<div class="row"><div><strong>${escapeHtml(map[uid] || uid)}</strong></div>${isOwner && uid !== user.uid ? `<button class="btn btn-red btn-sm" type="button" onclick="window.removeShopMember('${escapeHtml(uid)}')">Retirer</button>` : ""}</div>`).join("");
+    };
+
+    window.renderApp = () => {
+      const { products, sales, credits, creditPayments, repairs, clients, expenses, shifts, audit, cart, isPro, license, stockFilter, catFilter, lowOnly, outOnly } = window.appState;
+      renderSyncBar(); document.getElementById("prodCountBadge").textContent = String(products.length);
+
+      const cartBox = document.getElementById("cartBox");
+      if (cart.length) {
+        cartBox.classList.remove("hidden"); document.getElementById("cartCount").textContent = String(cart.length);
+        document.getElementById("cartItems").innerHTML = cart.map((c, i) => `<div class="row" style="padding:6px 0;"><span>${escapeHtml(c.name)} ×${c.qty}</span><strong>${fmt(Math.max(0, c.price * c.qty - c.discount))}</strong><button class="btn btn-sm" type="button" onclick="window.removeCartItem(${i})">✕</button></div>`).join("");
+        document.getElementById("cartTotalText").textContent = "Total : " + fmt(cart.reduce((a, c) => a + Math.max(0, c.price * c.qty - c.discount), 0));
+      } else cartBox.classList.add("hidden");
+
+      const lowMap = new Map();
+      products.filter(p => clampNum(p.stock, 0, 0) <= clampNum(p.minStock, 0, 3)).forEach(p => {
+        const key = String(p.name || p.id).trim().toLowerCase();
+        if (!lowMap.has(key)) lowMap.set(key, p);
+      });
+      const low = Array.from(lowMap.values());
+
+      const bell = document.getElementById("bellCount");
+      if (low.length) {
+        bell.textContent = String(low.length); bell.classList.remove("hidden");
+        document.getElementById("notifList").innerHTML = low.map(p => `<div>🚨 ${escapeHtml(p.name)} : ${p.stock} restant</div>`).join("");
+        document.getElementById("lowStockText").textContent = "🚨 STOCK BAS : " + low.map(p => `${p.name} (${p.stock})`).join(" • ");
+        document.getElementById("lowStockBanner").classList.remove("hidden");
+      } else { bell.classList.add("hidden"); document.getElementById("notifList").textContent = "Aucune alerte."; document.getElementById("lowStockBanner").classList.add("hidden"); }
+
+      const sel = document.getElementById("saleProduct"), prev = sel.value;
+      sel.innerHTML = products.length ? products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${fmt(p.price)} (${p.stock})</option>`).join("") : `<option value="">⚠️ Ajoutez un produit dans Stock</option>`;
+      if (prev && products.some(p => p.id === prev)) sel.value = prev;
+      updateSalePreview();
+
+      const filtered = products.filter(p => {
+        const stk = clampNum(p.stock, 0, 0), isLow = stk <= clampNum(p.minStock, 0, 3);
+        if (outOnly && stk > 0) return false; if (lowOnly && !isLow) return false;
+        if (catFilter !== "all" && (p.category || "Boutique") !== catFilter) return false;
+        if (stockFilter && !`${p.name || ""} ${p.sku || ""} ${p.category || ""}`.toLowerCase().includes(stockFilter)) return false;
+        return true;
+      });
+      document.getElementById("stockList").innerHTML = filtered.slice(0, 200).map(p => {
+        const stk = clampNum(p.stock, 0, 0), isLow = stk <= clampNum(p.minStock, 0, 3);
+        return `<div class="row"><div><div style="font-weight:800;">${escapeHtml(p.name)} <span class="badge badge-info">${escapeHtml(p.category || "Boutique")}</span> ${p.sku ? `<span class="badge badge-warn">${escapeHtml(p.sku)}</span>` : ""}</div><div style="font-size:12px;color:#475569;">${fmt(p.price)} / achat ${fmt(p.cost)}</div><span class="badge ${stk === 0 ? "badge-low" : isLow ? "badge-warn" : "badge-ok"}">${stk === 0 ? "Rupture" : isLow ? "Stock bas" : "En stock"}</span></div><div class="qty-box"><button class="qty-btn" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',-1)">-</button><strong style="min-width:26px;text-align:center;">${stk}</strong><button class="qty-btn" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',1)">+</button><button class="btn btn-sm" type="button" onclick="window.openEditProd('${escapeHtml(p.id)}')">✏️</button><button class="btn btn-sm" type="button" onclick="window.handleDelete('${escapeHtml(p.id)}')">🗑️</button></div></div>`;
+      }).join("") || `<p style="color:#475569;">Aucun produit correspondant.</p>`;
+
+      const sortedSales = [...sales].sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0));
+      document.getElementById("recentSales").innerHTML = sortedSales.slice(0, RECENT_SALES_LIMIT).map(s => `<div class="row"><div><strong>${escapeHtml(s.productName)}</strong> ×${s.qty}<div style="font-size:12px;color:#475569;">${escapeHtml(s.payment)} • 🕒 ${escapeHtml(formatDateTime(s.createdAt))}${s.soldByEmail ? " • " + escapeHtml(s.soldByEmail) : ""}</div></div><div style="text-align:right;"><strong>${fmt(s.total)}</strong><div style="font-size:12px;color:#15803d;">+${fmt(s.profit)}</div><div style="display:flex;gap:4px;justify-content:flex-end;margin-top:4px;"><button class="btn btn-sm" type="button" onclick="window.printSaleReceipt('${escapeHtml(s.id)}')">🖨️</button><button class="btn btn-sm" type="button" onclick="window.shareSaleReceipt('${escapeHtml(s.id)}')">💬</button><button class="btn btn-sm btn-red" type="button" onclick="window.cancelSale('${escapeHtml(s.id)}')">↩️</button></div></div></div>`).join("");
+
+      const totalCredit = (credits || []).reduce((a, c) => a + clampNum(c.remaining, 0, 0), 0);
+      document.getElementById("creditTotalBadge").textContent = "Reste dû : " + fmt(totalCredit);
+      document.getElementById("creditList").innerHTML = (credits || []).map(c => {
+        const msg = encodeURIComponent(`Bonjour ${c.client}, rappel LAFIA BOUTIQUE : reste ${fmt(c.remaining)} (${c.note || "crédit"}).`);
+        return `<div class="row"><div><strong>${escapeHtml(c.client)}</strong> ${c.phone ? "• " + escapeHtml(c.phone) : ""}<div style="font-size:12px;color:#475569;">${escapeHtml(c.note || "Crédit")} • 🕒 ${escapeHtml(formatDateTime(c.createdAt))}</div><span class="badge ${clampNum(c.remaining, 0, 0) > 0 ? "badge-warn" : "badge-ok"}">${clampNum(c.remaining, 0, 0) > 0 ? "Reste : " + fmt(c.remaining) : "Soldé"}</span></div><div class="qty-box">${clampNum(c.remaining, 0, 0) > 0 ? `<button class="btn btn-green btn-sm" type="button" onclick="window.payCredit('${escapeHtml(c.id)}')">Encaisser</button>` : ""}${c.phone ? `<a class="btn btn-sm" target="_blank" rel="noopener noreferrer" href="https://wa.me/${String(c.phone).replace(/\D/g, "")}?text=${msg}">💬</a>` : ""}<button class="btn btn-sm" type="button" onclick="window.deleteCredit('${escapeHtml(c.id)}')">🗑️</button></div></div>`;
+      }).join("") || `<p style="color:#475569;">Aucun crédit enregistré.</p>`;
+
+      document.getElementById("savCountBadge").textContent = String((repairs || []).length);
+      document.getElementById("savList").innerHTML = (repairs || []).map(r => {
+        const reste = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0));
+        return `<div class="row"><div><strong>${escapeHtml(r.model)}</strong> — ${escapeHtml(r.client)} ${r.imei ? `<span class="badge badge-warn">IMEI ${escapeHtml(r.imei)}</span>` : ""}<div style="font-size:12px;color:#475569;">${escapeHtml(r.issue)} • Tech: ${escapeHtml(r.tech || "Atelier")} • Garantie ${clampNum(r.warranty, 0, 15)}j • Reste ${fmt(reste)}</div><span class="badge badge-info">${escapeHtml(r.status)}</span></div><div class="qty-box"><select style="width:auto;margin:0;padding:6px 8px;font-size:12px;" onchange="window.setSavStatus('${escapeHtml(r.id)}', this.value)">${["Diagnostic", "En cours", "Prêt", "Livré"].map(st => `<option value="${st}" ${r.status === st ? "selected" : ""}>${st}</option>`).join("")}</select>${reste > 0 ? `<button class="btn btn-green btn-sm" type="button" onclick="window.collectSavBalance('${escapeHtml(r.id)}')">Solde + pièce</button>` : ""}<button class="btn btn-sm" type="button" onclick="window.shareSavReceipt('${escapeHtml(r.id)}')">💬</button><button class="btn btn-sm btn-red" type="button" onclick="window.deleteSav('${escapeHtml(r.id)}')">🗑️</button></div></div>`;
+      }).join("") || `<p style="color:#475569;">Aucun dossier SAV.</p>`;
+
+      document.getElementById("clientsCountBadge").textContent = String((clients || []).length);
+      document.getElementById("clientsList").innerHTML = (clients || []).map(cl => `<div class="row"><div><strong>${escapeHtml(cl.name)}</strong> ${cl.phone ? "• " + escapeHtml(cl.phone) : ""}<div style="font-size:12px;color:#475569;">${escapeHtml(cl.note || "")}</div></div><button class="btn btn-sm" type="button" onclick="window.deleteClient('${escapeHtml(cl.id)}')">🗑️</button></div>`).join("") || `<p style="color:#475569;">Aucun client enregistré.</p>`;
+      document.getElementById("reorderList").innerHTML = low.length ? low.map(p => `<div class="row"><div><strong>${escapeHtml(p.name)}</strong> <span class="badge badge-low">Stock ${p.stock} / Min ${p.minStock ?? 3}</span></div><button class="btn btn-primary btn-sm" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',5)">+5</button></div>`).join("") : `<p style="color:#15803d;font-weight:800;">✅ Tous les stocks sont au-dessus du seuil d'alerte.</p>`;
+
+      const totalExpAll = (expenses || []).reduce((a, x) => a + clampNum(x.amount, 0, 0), 0);
+      document.getElementById("expTotalBadge").textContent = "Total : " + fmt(totalExpAll);
+      document.getElementById("expList").innerHTML = (expenses || []).map(x => `<div class="row"><div><strong>${escapeHtml(x.label)}</strong><div style="font-size:12px;color:#475569;">${escapeHtml(x.payment)} • 🕒 ${escapeHtml(formatDateTime(x.createdAt))}</div></div><div class="qty-box"><strong style="color:#dc2626;">-${fmt(x.amount)}</strong><button class="btn btn-sm" type="button" onclick="window.deleteExp('${escapeHtml(x.id)}')">🗑️</button></div></div>`).join("") || `<p style="color:#475569;">Aucune charge enregistrée.</p>`;
+
+      const days = window.appState.periodDays, cutoff = days === "all" ? 0 : Date.now() - clampNum(days, 0, 0) * 86400000;
+      const pSales = sales.filter(s => clampNum(s.createdAt, 0, 0) >= cutoff), pPay = (creditPayments || []).filter(p => clampNum(p.createdAt, 0, 0) >= cutoff), pExp = (expenses || []).filter(x => clampNum(x.createdAt, 0, 0) >= cutoff);
+      const salesRev = pSales.reduce((a, s) => a + clampNum(s.total, 0, 0), 0), payRev = pPay.reduce((a, p) => a + clampNum(p.amount, 0, 0), 0);
+      const grossProf = pSales.reduce((a, s) => a + clampNum(s.profit, 0, 0), 0), expSum = pExp.reduce((a, x) => a + clampNum(x.amount, 0, 0), 0);
+
+      document.getElementById("kpiRev").textContent = fmt(salesRev + payRev);
+      document.getElementById("kpiNet").textContent = fmt(grossProf + payRev - expSum);
+      document.getElementById("kpiExp").textContent = fmt(expSum);
+      document.getElementById("kpiCredit").textContent = fmt(totalCredit);
+      document.getElementById("kpiCount").textContent = String(pSales.length);
+      document.getElementById("kpiItems").textContent = String(products.reduce((a, p) => a + clampNum(p.stock, 0, 0), 0));
+
+      const byPay = {};
+      pSales.forEach(s => { const k = s.payment || "Espèces"; byPay[k] = (byPay[k] || 0) + clampNum(s.total, 0, 0); });
+      pPay.forEach(p => { const k = p.payment || "Espèces"; byPay[k] = (byPay[k] || 0) + clampNum(p.amount, 0, 0); });
+      const entries = Object.entries(byPay);
+      document.getElementById("paymentBreakdown").innerHTML = entries.length ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:3px 0;"><span>${escapeHtml(k)}</span><strong>${fmt(v)}</strong></div>`).join("") : `<span style="color:#64748b;">Aucun encaissement sur cette période.</span>`;
+
+      document.getElementById("shiftHistoryList").innerHTML = (shifts || []).slice(0, 10).map(sh => `<div class="row"><span>${escapeHtml(sh.date)}</span><strong>Compté ${fmt(sh.counted)} • Écart ${fmt(sh.diff)}</strong></div>`).join("") || `<span style="color:#64748b;">Aucune clôture.</span>`;
+      document.getElementById("auditLog").innerHTML = (audit || []).slice(0, 15).map(a => `<div style="padding:3px 0;border-bottom:1px solid #e2e8f0;"><strong>${escapeHtml(formatDateTime(a.at))}</strong> — ${escapeHtml(a.text)}</div>`).join("") || `<span style="color:#64748b;">Aucune activité enregistrée.</span>`;
+
+      const proInfo = document.getElementById("proInfo");
+      const srcLabel = license.source === "shop_owner" ? " (héritée du patron — retirée si vous quittez)" : "";
+      if (isPro && license.kind === "lifetime") proInfo.textContent = "✅ Licence PRO À VIE" + srcLabel + ".";
+      else if (isPro && license.kind === "timed") proInfo.textContent = `✅ PRO jusqu'au ${new Date(license.expiresAt).toLocaleDateString("fr-FR")} (${license.daysLeft} j)` + srcLabel + ".";
+      else if (license.kind === "expired") proInfo.textContent = `⏳ Licence expirée le ${new Date(license.expiresAt).toLocaleDateString("fr-FR")}.`;
+      else proInfo.textContent = `Essai gratuit : ${sales.length}/10 ventes.`;
+      window.renderShopUI();
+    };
+
+    document.getElementById("copyReorderBtn").addEventListener("click", async () => {
+      const low = window.appState.products.filter(p => clampNum(p.stock, 0, 0) <= clampNum(p.minStock, 0, 3));
+      if (!low.length) return window.showToast("Rien à commander");
+      try { await navigator.clipboard.writeText("📦 *Bon de commande LAFIA BOUTIQUE*\n" + low.map(p => `- ${p.name} (stock: ${p.stock})`).join("\n")); window.showToast("Bon de commande copié"); } catch (e) {}
+    });
+
+    document.getElementById("closeShiftBtn").addEventListener("click", async () => {
+      const counted = prompt("Espèces comptées en caisse (FCFA) :"); if (counted === null) return;
+      const cVal = clampNum(counted, 0, 0);
+      const expected = window.appState.sales.filter(s => s.payment === "Espèces").reduce((a, s) => a + clampNum(s.total, 0, 0), 0) + (window.appState.creditPayments || []).reduce((a, p) => a + clampNum(p.amount, 0, 0), 0) - (window.appState.expenses || []).filter(x => x.payment === "Espèces").reduce((a, x) => a + clampNum(x.amount, 0, 0), 0);
+      const sh = { id: "sh_" + Date.now(), date: new Date().toLocaleString("fr-FR"), counted: cVal, expected, diff: cVal - expected, createdAt: Date.now() };
+      window.appState.shifts.unshift(sh); localStore.shifts = window.appState.shifts; saveLocal();
+      try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("shifts", sh); else throw new Error("offline"); } catch (e) { if (window.fbSaveDoc) enqueueOp({ col: "shifts", item: sh }); }
+      pushAudit(`Clôture caisse : compté ${fmt(cVal)}, écart ${fmt(sh.diff)}`); window.renderApp(); window.showToast("Clôture enregistrée");
+    });
+
+    document.getElementById("prodForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runWithLock("add_prod", async () => {
+        const btn = document.getElementById("saveProdBtn"); btn.disabled = true;
+        const item = {
+          id: "p_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+          name: document.getElementById("pName").value.trim(),
+          category: document.getElementById("pCat").value,
+          sku: document.getElementById("pSku").value.trim().toUpperCase(),
+          price: clampNum(document.getElementById("pPrice").value, 0, 0),
+          cost: clampNum(document.getElementById("pCost").value, 0, 0),
+          stock: clampNum(document.getElementById("pStock").value, 0, 0),
+          minStock: clampNum(document.getElementById("pMin").value, 0, 3),
+          createdAt: Date.now()
+        };
+        try {
+          if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("products", item);
+          else throw new Error("offline");
+        } catch (err) {
+          window.appState.products.push(item); localStore.products = window.appState.products; saveLocal();
+          if (window.fbSaveDoc) enqueueOp({ col: "products", item });
+        } finally { btn.disabled = false; }
+        pushAudit(`Ajout produit : ${item.name} (${item.stock})`);
+        window.appState.stockListOpen = true; syncListWrap(); e.target.reset(); window.renderApp(); window.showToast("Produit enregistré");
+      });
+    });
+
+    document.getElementById("saleForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runWithLock("add_sale", async () => {
+        const btn = document.getElementById("saveSaleBtn");
+        if (!window.appState.isPro && window.appState.sales.length >= 10) return alert("Limite essai 10 ventes atteinte.");
+        const prodId = document.getElementById("saleProduct").value;
+        const qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1));
+        const disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+        const payment = document.getElementById("salePayment").value;
+        const p = window.appState.products.find(x => x.id === prodId);
+        if (!p) return alert("Choisissez un produit valide.");
+        if (qty > clampNum(p.stock, 0, 0)) return alert(`Stock insuffisant (${p.stock} restant).`);
+        btn.disabled = true;
+        const clientOpId = "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        try {
+          if (window.fbCreateSaleTx && navigator.onLine) await window.fbCreateSaleTx(prodId, qty, payment, disc, clientOpId);
+          else throw new Error("offline");
+        } catch (err) {
+          p.stock = Math.max(0, clampNum(p.stock, 0, 0) - qty);
+          const total = Math.max(0, clampNum(p.price, 0, 0) * qty - disc);
+          window.appState.sales.push({ id: clientOpId, clientOpId, productId: p.id, productName: p.name, qty, payment, total, profit: total - clampNum(p.cost, 0, 0) * qty, soldByEmail: (window.appState.user && window.appState.user.email) || "", createdAt: Date.now() });
+          localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+          if (window.fbCreateSaleTx) enqueueOp({ col: "sales", clientOpId, prodId, qty, payment, discount: disc });
+        } finally { btn.disabled = false; }
+        pushAudit(`Vente : ${p.name} ×${qty} (${payment})`);
+        document.getElementById("saleQty").value = "1"; document.getElementById("saleDiscount").value = "0";
+        window.renderApp(); window.showToast("Vente enregistrée");
+      });
+    });
+
+    document.getElementById("creditForm").addEventListener("submit", async e => {
+      e.preventDefault(); const amount = Math.max(100, clampNum(document.getElementById("cAmount").value, 100, 100));
+      const item = { id: "cr_" + Date.now(), client: document.getElementById("cName").value.trim(), phone: document.getElementById("cPhone").value.trim(), note: document.getElementById("cNote").value.trim(), total: amount, remaining: amount, createdAt: Date.now() };
+      window.appState.credits.unshift(item); localStore.credits = window.appState.credits; saveLocal();
+      try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("credits", item); else throw new Error("offline"); } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "credits", item }); }
+      pushAudit(`Crédit : ${item.client} (${fmt(amount)})`); e.target.reset(); window.renderApp(); window.showToast("Crédit ajouté");
+    });
+
+    window.payCredit = async id => {
+      const c = window.appState.credits.find(x => x.id === id); if (!c) return;
+      const input = prompt(`Montant encaissé (reste ${fmt(c.remaining)}) :`, String(c.remaining)); if (input === null) return;
+      const paid = Math.max(0, Math.min(clampNum(c.remaining, 0, 0), clampNum(input, 0, 0))); if (!paid) return;
+      c.remaining = clampNum(c.remaining, 0, 0) - paid;
+      const pay = { id: "cp_" + Date.now(), creditId: c.id, client: c.client, amount: paid, payment: "Espèces", createdAt: Date.now() };
+      window.appState.creditPayments.push(pay); localStore.credits = window.appState.credits; localStore.creditPayments = window.appState.creditPayments; saveLocal();
+      try {
+        if (window.fbUpdateDoc && window.fbSaveDoc && navigator.onLine) { await window.fbUpdateDoc("credits", c.id, { remaining: c.remaining }); await window.fbSaveDoc("creditPayments", pay); }
+        else throw new Error("offline");
+      } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "creditPayments", creditId: c.id, remaining: c.remaining, item: pay }); }
+      pushAudit(`Encaissement crédit : ${c.client} (${fmt(paid)})`); window.renderApp(); window.showToast("Règlement enregistré");
+    };
+    window.deleteCredit = async id => { if (!confirm("Supprimer ce crédit ?")) return; window.appState.credits = window.appState.credits.filter(x => x.id !== id); localStore.credits = window.appState.credits; saveLocal(); if (window.fbDeleteDoc && navigator.onLine) { try { await window.fbDeleteDoc("credits", id); } catch (e) {} } window.renderApp(); };
+
+    document.getElementById("savForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const item = {
+        id: "sav_" + Date.now(),
+        client: document.getElementById("rClient").value.trim(),
+        model: document.getElementById("rModel").value.trim(),
+        imei: document.getElementById("rImei").value.trim(),
+        issue: document.getElementById("rIssue").value.trim(),
+        price: clampNum(document.getElementById("rPrice").value, 0, 0),
+        deposit: clampNum(document.getElementById("rDeposit").value, 0, 0),
+        tech: document.getElementById("rTech").value.trim(),
+        warranty: clampNum(document.getElementById("rWarranty").value, 0, 15),
+        status: "Diagnostic", createdAt: Date.now()
+      };
+      window.appState.repairs.unshift(item); localStore.repairs = window.appState.repairs; saveLocal();
+      try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("repairs", item); else throw new Error("offline"); } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "repairs", item }); }
+      pushAudit(`SAV ouvert : ${item.model} (${item.client})`); e.target.reset(); window.renderApp(); window.showToast("Dossier SAV créé");
+    });
+    window.setSavStatus = async (id, status) => { const r = window.appState.repairs.find(x => x.id === id); if (!r) return; r.status = status; localStore.repairs = window.appState.repairs; saveLocal(); if (window.fbUpdateDoc && navigator.onLine) { try { await window.fbUpdateDoc("repairs", id, { status }); } catch (e) {} } pushAudit(`SAV ${r.model} → ${status}`); window.renderApp(); };
+    window.collectSavBalance = async id => {
+      const r = window.appState.repairs.find(x => x.id === id); if (!r) return;
+      const reste = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0)); if (!reste) return;
+      const partName = prompt("Nom exact de la pièce à déduire du stock (ou vide) :") || "";
+      const part = partName ? window.appState.products.find(p => p.name.toLowerCase().includes(partName.toLowerCase())) : null;
+      if (part && part.stock > 0) part.stock = clampNum(part.stock, 0, 0) - 1;
+      const fullDeposit = clampNum(r.price, 0, 0);
+      r.deposit = fullDeposit; r.status = "Livré";
+      const pay = { id: "cp_" + Date.now(), creditId: r.id, client: r.client, amount: reste, payment: "Espèces", createdAt: Date.now() };
+      window.appState.creditPayments.push(pay); localStore.repairs = window.appState.repairs; localStore.creditPayments = window.appState.creditPayments; localStore.products = window.appState.products; saveLocal();
+      try {
+        if (window.fbUpdateDoc && window.fbSaveDoc && navigator.onLine) { await window.fbUpdateDoc("repairs", id, { deposit: fullDeposit, status: "Livré" }); await window.fbSaveDoc("creditPayments", pay); if (part && window.fbAdjustStock) await window.fbAdjustStock(part.id, -1); }
+        else throw new Error("offline");
+      } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "sav_close", id, deposit: fullDeposit, pay, partId: part ? part.id : null }); }
+      pushAudit(`Solde SAV encaissé : ${r.model} (${fmt(reste)})`); window.renderApp(); window.showToast("Solde encaissé");
+    };
+    window.deleteSav = async id => { if (!confirm("Supprimer ce dossier SAV ?")) return; window.appState.repairs = window.appState.repairs.filter(x => x.id !== id); localStore.repairs = window.appState.repairs; saveLocal(); if (window.fbDeleteDoc && navigator.onLine) { try { await window.fbDeleteDoc("repairs", id); } catch (e) {} } window.renderApp(); };
+
+    document.getElementById("clientForm").addEventListener("submit", async e => {
+      e.preventDefault(); const item = { id: "cl_" + Date.now(), name: document.getElementById("clName").value.trim(), phone: document.getElementById("clPhone").value.trim(), note: document.getElementById("clNote").value.trim(), createdAt: Date.now() };
+      window.appState.clients.unshift(item); localStore.clients = window.appState.clients; saveLocal();
+      try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("clients", item); else throw new Error("offline"); } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "clients", item }); }
+      e.target.reset(); window.renderApp(); window.showToast("Client ajouté");
+    });
+    window.deleteClient = async id => { if (!confirm("Supprimer ce client ?")) return; window.appState.clients = window.appState.clients.filter(x => x.id !== id); localStore.clients = window.appState.clients; saveLocal(); if (window.fbDeleteDoc && navigator.onLine) { try { await window.fbDeleteDoc("clients", id); } catch (e) {} } window.renderApp(); };
+
+    document.getElementById("expForm").addEventListener("submit", async e => {
+      e.preventDefault(); const item = { id: "exp_" + Date.now(), label: document.getElementById("eLabel").value.trim(), amount: Math.max(50, clampNum(document.getElementById("eAmount").value, 50, 50)), payment: document.getElementById("ePayment").value, createdAt: Date.now() };
+      window.appState.expenses.unshift(item); localStore.expenses = window.appState.expenses; saveLocal();
+      try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("expenses", item); else throw new Error("offline"); } catch (err) { if (window.fbSaveDoc) enqueueOp({ col: "expenses", item }); }
+      pushAudit(`Charge : ${item.label} (-${fmt(item.amount)})`); e.target.reset(); window.renderApp(); window.showToast("Dépense enregistrée");
+    });
+    window.deleteExp = async id => { if (!confirm("Supprimer cette dépense ?")) return; window.appState.expenses = window.appState.expenses.filter(x => x.id !== id); localStore.expenses = window.appState.expenses; saveLocal(); if (window.fbDeleteDoc && navigator.onLine) { try { await window.fbDeleteDoc("expenses", id); } catch (e) {} } window.renderApp(); };
+
+    window.handleStock = (id, delta) => runWithLock("stk_" + id, async () => {
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      p.stock = Math.max(0, clampNum(p.stock, 0, 0) + delta);
+      localStore.products = window.appState.products; saveLocal(); window.renderApp();
+      try { if (window.fbAdjustStock && navigator.onLine) await window.fbAdjustStock(id, delta); else throw new Error("offline"); } catch (err) { if (window.fbAdjustStock) enqueueOp({ col: "stock_delta", id, delta }); }
+      pushAudit(`Stock ${delta > 0 ? "+" : ""}${delta} : ${p.name}`);
+    });
+    window.handleDelete = id => runWithLock("del_" + id, async () => {
+      const p = window.appState.products.find(x => x.id === id); if (!confirm("Supprimer ce produit ?")) return;
+      window.appState.products = window.appState.products.filter(x => x.id !== id); localStore.products = window.appState.products; saveLocal();
+      if (window.fbDeleteProd && navigator.onLine) { try { await window.fbDeleteProd(id); } catch (e) {} }
+      pushAudit(`Suppression produit : ${(p && p.name) || id}`); window.renderApp();
+    });
+    window.cancelSale = saleId => runWithLock("cancel_" + saleId, async () => {
+      const s = window.appState.sales.find(x => x.id === saleId); if (!s || !confirm("Annuler cette vente ?")) return;
+      try {
+        if (window.fbCancelSale && navigator.onLine) await window.fbCancelSale(saleId, s.productId, clampNum(s.qty, 0, 0));
+        else throw new Error("offline");
+      } catch (err) {
+        const p = window.appState.products.find(x => x.id === s.productId);
+        window.appState.sales = window.appState.sales.filter(x => x.id !== saleId);
+        if (p) p.stock = clampNum(p.stock, 0, 0) + clampNum(s.qty, 0, 0);
+        localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal(); window.renderApp();
+      }
+      pushAudit(`Annulation vente : ${s.productName} ×${s.qty}`);
+    });
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      const lines = [["Type", "Date", "Heure", "Libelle", "Quantite", "Paiement", "Montant_FCFA", "Benefice_FCFA", "Vendeur"]];
+      window.appState.sales.forEach(s => { const d = new Date(clampNum(s.createdAt, 0, Date.now())); lines.push(["VENTE", d.toLocaleDateString("fr-FR"), d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), `"${String(s.productName || "").replace(/"/g, '""')}"`, s.qty, s.payment, s.total, s.profit, `"${String(s.soldByEmail || "").replace(/"/g, '""')}"`]); });
+      (window.appState.expenses || []).forEach(x => { const d = new Date(clampNum(x.createdAt, 0, Date.now())); lines.push(["CHARGE", d.toLocaleDateString("fr-FR"), d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), `"${String(x.label || "").replace(/"/g, '""')}"`, 1, x.payment, -clampNum(x.amount, 0, 0), -clampNum(x.amount, 0, 0), ""]); });
+      const blob = new Blob([lines.map(r => r.join(",")).join("\n")], { type: "text/csv;charset=utf-8;" }); const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "lafia-boutique.csv"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("backupJsonBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), products: window.appState.products, sales: window.appState.sales, credits: window.appState.credits, creditPayments: window.appState.creditPayments, repairs: window.appState.repairs, clients: window.appState.clients, expenses: window.appState.expenses, shifts: window.appState.shifts, audit: window.appState.audit }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob); const a = document.createElement("a"); a.href = url; a.download = "lafia-sauvegarde-v11.1.json"; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    document.getElementById("restoreJsonInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const reader = new FileReader(); reader.onload = () => {
+        try {
+          const data = JSON.parse(String(reader.result || "{}"));
+          if (!Array.isArray(data.products) || !Array.isArray(data.sales)) return alert("Fichier JSON invalide.");
+          const mergeMode = confirm("OK = Fusionner sans doublons | Annuler = Remplacer tout");
+          const mergeById = (base, inc) => { const m = new Map((base || []).map(x => [x.id, x])); (inc || []).forEach(x => { if (x && x.id && !m.has(x.id)) m.set(x.id, x); }); return Array.from(m.values()); };
+          ["products", "sales", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts"].forEach(k => {
+            localStore[k] = mergeMode ? mergeById(localStore[k], data[k]) : (Array.isArray(data[k]) ? data[k] : []);
+          });
+          Object.assign(window.appState, localStore); sanitizeDataSilently(); saveLocal(); pushAudit(`Restauration JSON (${mergeMode ? "fusion" : "remplacement"})`); window.renderApp(); window.showToast("Sauvegarde restaurée");
+        } catch (err) { alert("Lecture JSON impossible."); }
+        e.target.value = "";
+      }; reader.readAsText(file);
+    });
+
+    document.getElementById("adminLogoInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      const r = new FileReader();
+      r.onload = () => {
+        localStorage.setItem(LOGO_KEY, r.result);
+        window.applyLogoView(r.result);
+        if (window.fbSaveLogo) window.fbSaveLogo(r.result);
+        e.target.value = "";
+      };
+      r.readAsDataURL(file);
+    });
+    document.getElementById("resetLogoBtn").addEventListener("click", () => {
+      localStorage.removeItem(LOGO_KEY);
+      window.applyLogoView(DEFAULT_LOGO);
+      if (window.fbSaveLogo) window.fbSaveLogo("");
+    });
+
+    syncListWrap(); window.applyLogoView(window.appState.logoDataUrl); refreshLicenseVerdict(); applyLang(); sanitizeDataSilently(); window.renderApp();
+  </script>
+
+  <script type="module">
+    const statusEl = document.getElementById("userStatus"),
+          loginBtn = document.getElementById("loginBtn"),
+          switchAccountBtn = document.getElementById("switchAccountBtn"),
+          logoutBtn = document.getElementById("logoutBtn"),
+          drawerConnectBtn = document.getElementById("drawerConnectBtn"),
+          drawerAccountEmail = document.getElementById("drawerAccountEmail"),
+          drawerAdminJumpBtn = document.getElementById("drawerAdminJumpBtn");
+    const adminTabBtn = document.getElementById("adminTabBtn"), mainTabs = document.getElementById("mainTabs"), adminUsersList = document.getElementById("adminUsersList");
+    const CDN = "https://www.gstatic.com/firebasejs/11.0.2";
+    let auth, db, provider, authMod, dbMod;
+    try {
+      const appMod = await import(`${CDN}/firebase-app.js`); authMod = await import(`${CDN}/firebase-auth.js`); dbMod = await import(`${CDN}/firebase-firestore.js`);
+      const app = appMod.initializeApp({ apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4", authDomain: "lafia-boutique.firebaseapp.com", projectId: "lafia-boutique", storageBucket: "lafia-boutique.firebasestorage.app", messagingSenderId: "710848828421", appId: "1:710848828421:web:d4c9f8c808344991d3786c" });
+      auth = authMod.getAuth(app); db = dbMod.getFirestore(app); provider = new authMod.GoogleAuthProvider();
+    } catch (e) { statusEl.textContent = "Mode local"; }
+
+    let unsubs = [], unsubUser = null, unsubUsers = null, unsubOwner = null, flushingQueue = false;
+    const makeCode = uid => "LAFIA-" + String(uid || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
+
+    function recomputeEffectiveLicense() {
+      const base = window.appState.ownLicense || { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" };
+      const shopData = window.appState.shopData;
+      const user = window.appState.user;
+      const isJoinedEmployee = Boolean(user && shopData && shopData.ownerUid && shopData.ownerUid !== user.uid);
+      if (isJoinedEmployee && window.appState.ownerLicense && window.appState.ownerLicense.active) {
+        window.appState.license = { ...window.appState.ownerLicense, source: "shop_owner" };
+        window.appState.isPro = true;
+      } else {
+        window.appState.license = { ...base, source: "self" };
+        window.appState.isPro = Boolean(base.active);
+      }
+    }
+
+    window.flushOfflineQueue = async (silent = false) => {
+      if (flushingQueue) return;
+      if (!offlineQueue.length) { if (!silent) window.showToast("File d'attente vide"); return; }
+      if (!window.appState.user || !window.appState.shopId || !window.fbSaveDoc) {
+        if (!silent) window.showToast("Connecte-toi avec Google pour synchroniser");
+        return;
+      }
+      flushingQueue = true;
+      const rest = [];
+      let synced = 0;
+      try {
+        for (const op of [...offlineQueue]) {
+          if (op.shopId && op.shopId !== window.appState.shopId) { rest.push(op); continue; }
+          try {
+            if (op.col === "stock_delta" && window.fbAdjustStock) await window.fbAdjustStock(op.id, op.delta);
+            else if (op.col === "creditPayments") { await window.fbUpdateDoc("credits", op.creditId, { remaining: op.remaining }); await window.fbSaveDoc("creditPayments", op.item); }
+            else if (op.col === "sav_close") { await window.fbUpdateDoc("repairs", op.id, { deposit: Number(op.deposit || 0), status: "Livré" }); if (op.pay) await window.fbSaveDoc("creditPayments", op.pay); if (op.partId && window.fbAdjustStock) await window.fbAdjustStock(op.partId, -1); }
+            else if (op.col === "sales" && window.fbCreateSaleTx) await window.fbCreateSaleTx(op.prodId, op.qty, op.payment, op.discount || 0, op.clientOpId);
+            else if (op.item) await window.fbSaveDoc(op.col, op.item);
+            synced++;
+          } catch (e) { rest.push(op); }
+        }
+        offlineQueue = rest; saveQueue(); renderSyncBar();
+        if (!silent) window.showToast(rest.length ? `${synced} synchro(s), ${rest.length} en attente` : "Synchronisation terminée");
+      } finally { flushingQueue = false; }
+    };
+    document.getElementById("flushQueueBtn").addEventListener("click", () => window.flushOfflineQueue && window.flushOfflineQueue(false));
+
+    async function bindShop(user, shopId) {
+      unsubs.forEach(fn => { try { fn && fn(); } catch (e) {} }); unsubs = [];
+      if (unsubOwner) { try { unsubOwner(); } catch (e) {} unsubOwner = null; }
+      window.appState.ownerLicense = null;
+      window.switchStoreShop(shopId);
+
+      const shopRef = dbMod.doc(db, "shops", shopId);
+      const snap = await dbMod.getDoc(shopRef);
+      if (!snap.exists() && shopId === window.appState.ownShopId) {
+        await dbMod.setDoc(shopRef, { name: "LAFIA BOUTIQUE", ownerUid: user.uid, ownerEmail: user.email || "", inviteCode: shopId, members: [user.uid], memberMap: { [user.uid]: user.email || user.uid } });
+      }
+      window.fbSaveDoc = (col, item) => dbMod.setDoc(dbMod.doc(db, col, item.id), { ...item, shopId, userId: user.uid });
+      window.fbUpdateDoc = (col, id, patch) => dbMod.updateDoc(dbMod.doc(db, col, id), patch);
+      window.fbDeleteProd = id => dbMod.deleteDoc(dbMod.doc(db, "products", id));
+      window.fbDeleteDoc = (col, id) => dbMod.deleteDoc(dbMod.doc(db, col, id));
+      window.fbAdjustStock = (id, delta) => dbMod.runTransaction(db, async tx => { const ref = dbMod.doc(db, "products", id); const s = await tx.get(ref); if (s.exists()) tx.update(ref, { stock: Math.max(0, Number(s.data().stock || 0) + delta) }); });
+      window.fbCreateSaleTx = (prodId, qty, payment, disc = 0, clientOpId = null) => dbMod.runTransaction(db, async tx => {
+        const pRef = dbMod.doc(db, "products", prodId);
+        const sRef = clientOpId ? dbMod.doc(db, "sales", clientOpId) : dbMod.doc(dbMod.collection(db, "sales"));
+        const existing = await tx.get(sRef);
+        if (existing.exists()) return;
+        const pSnap = await tx.get(pRef);
+        if (!pSnap.exists()) throw new Error("Produit introuvable"); const p = pSnap.data(); if (qty > Number(p.stock || 0)) throw new Error("Stock insuffisant");
+        const total = Math.max(0, Number(p.price || 0) * qty - Number(disc || 0));
+        tx.update(pRef, { stock: Number(p.stock || 0) - qty });
+        tx.set(sRef, { shopId, userId: user.uid, clientOpId: clientOpId || sRef.id, productId: prodId, productName: p.name, qty, payment, total, profit: total - Number(p.cost || 0) * qty, soldByEmail: user.email || "", createdAt: Date.now() });
+      });
+      window.fbCancelSale = (saleId, prodId, qty) => dbMod.runTransaction(db, async tx => {
+        tx.delete(dbMod.doc(db, "sales", saleId));
+        if (prodId) { const pRef = dbMod.doc(db, "products", prodId); const pSnap = await tx.get(pRef); if (pSnap.exists()) tx.update(pRef, { stock: Number(p.stock || 0) + qty }); }
+      });
+
+      unsubs.push(dbMod.onSnapshot(shopRef, async d => {
+        const data = d.exists() ? d.data() : null;
+        window.appState.shopData = data;
+
+        // Si l'employé a été retiré de la boutique par le patron, retour immédiat à sa boutique
+        const members = (data && Array.isArray(data.members)) ? data.members : [];
+        if (data && shopId !== window.appState.ownShopId && !members.includes(user.uid)) {
+          window.showToast("Vous avez été retiré de la boutique — licence patron retirée");
+          await dbMod.setDoc(dbMod.doc(db, "users", user.uid), { activeShopId: window.appState.ownShopId }, { merge: true });
+          return;
+        }
+
+        // Écoute de la licence du patron pour héritage employé
+        if (unsubOwner) { try { unsubOwner(); } catch (e) {} unsubOwner = null; }
+        if (data && data.ownerUid && data.ownerUid !== user.uid) {
+          unsubOwner = dbMod.onSnapshot(dbMod.doc(db, "users", data.ownerUid), ownerSnap => {
+            const ownerData = ownerSnap.exists() ? ownerSnap.data() : null;
+            window.appState.ownerLicense = window.evaluateLicense(ownerData, false);
+            recomputeEffectiveLicense();
+            window.renderApp();
+          }, () => {
+            window.appState.ownerLicense = { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "shop_owner" };
+            recomputeEffectiveLicense();
+            window.renderApp();
+          });
+        } else {
+          window.appState.ownerLicense = null;
+          recomputeEffectiveLicense();
+        }
+
+        window.renderShopUI();
+        window.renderApp();
+      }, () => {}));
+
+      ["products", "sales", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts"].forEach(col => {
+        unsubs.push(dbMod.onSnapshot(
+          dbMod.query(dbMod.collection(db, col), dbMod.where("shopId", "==", shopId), dbMod.limit(300)),
+          snap => {
+            window.appState[col] = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+            localStore[col] = window.appState[col]; saveLocal(); window.renderApp();
+          },
+          () => { statusEl.textContent = (user.email || user.uid) + " (accès limité)"; }
+        ));
+      });
+      if (offlineQueue.length) window.flushOfflineQueue(true);
+    }
+
+    if (auth) {
+      const openGooglePicker = () => {
+        provider.setCustomParameters({ prompt: "select_account" });
+        return authMod.signInWithPopup(auth, provider).catch(() => authMod.signInWithRedirect(auth, provider));
+      };
+      authMod.getRedirectResult(auth).catch(() => {});
+      loginBtn.addEventListener("click", openGooglePicker);
+      drawerConnectBtn.addEventListener("click", () => { closeDrawer(); openGooglePicker(); });
+      switchAccountBtn.addEventListener("click", async () => {
+        closeDrawer();
+        try { await openGooglePicker(); window.showToast("Compte Google changé"); }
+        catch (e) { window.showToast("Changement annulé"); }
+      });
+      logoutBtn.addEventListener("click", () => { closeDrawer(); authMod.signOut(auth); });
+
+      authMod.onAuthStateChanged(auth, async user => {
+        unsubs.forEach(fn => { try { fn && fn(); } catch (e) {} }); unsubs = [];
+        if (unsubUser) { try { unsubUser(); } catch (e) {} unsubUser = null; }
+        if (unsubUsers) { try { unsubUsers(); } catch (e) {} unsubUsers = null; }
+        if (unsubOwner) { try { unsubOwner(); } catch (e) {} unsubOwner = null; }
+        window.appState.user = user;
+        if (!user) {
+          statusEl.textContent = "Hors ligne (local)";
+          drawerAccountEmail.textContent = "Hors ligne (local)";
+          loginBtn.classList.remove("hidden");
+          drawerConnectBtn.classList.remove("hidden");
+          switchAccountBtn.classList.add("hidden");
+          logoutBtn.classList.add("hidden");
+          drawerAdminJumpBtn.classList.add("hidden");
+          adminTabBtn.classList.add("hidden"); mainTabs.classList.remove("has-admin");
+          window.appState.ownerLicense = null;
+          window.switchStoreShop(null);
+          window.appState.shopData = null;
+          recomputeEffectiveLicense();
+          window.renderApp(); return;
+        }
+        statusEl.textContent = user.email || user.uid;
+        drawerAccountEmail.textContent = user.email || user.uid;
+        loginBtn.classList.add("hidden");
+        drawerConnectBtn.classList.add("hidden");
+        switchAccountBtn.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+
+        window.fbSaveLogo = logoDataUrl => dbMod.setDoc(dbMod.doc(db, "config", "branding"), { logoDataUrl, updatedAt: Date.now() }, { merge: true });
+        try {
+          const adminSnap = await dbMod.getDoc(dbMod.doc(db, "config", "admin"));
+          window.appState.isAdmin = !adminSnap.exists() || adminSnap.data().uid === user.uid || user.email === "ousdic211@gmail.com";
+          if (!adminSnap.exists()) await dbMod.setDoc(dbMod.doc(db, "config", "admin"), { uid: user.uid, email: user.email });
+          adminTabBtn.classList.toggle("hidden", !window.appState.isAdmin);
+          drawerAdminJumpBtn.classList.toggle("hidden", !window.appState.isAdmin);
+          mainTabs.classList.toggle("has-admin", window.appState.isAdmin);
+
+          const brandSnap = await dbMod.getDoc(dbMod.doc(db, "config", "branding"));
+          if (brandSnap.exists() && brandSnap.data().logoDataUrl) window.applyLogoView(brandSnap.data().logoDataUrl);
+
+          const paySnap = await dbMod.getDoc(dbMod.doc(db, "config", "payment"));
+          if (paySnap.exists()) {
+            const pd = paySnap.data();
+            document.getElementById("adminPrice1m").value = pd.price1m ?? 5000;
+            document.getElementById("adminPrice6m").value = pd.price6m ?? 25000;
+            document.getElementById("adminPriceVie").value = pd.priceVie ?? 50000;
+            document.getElementById("adminOrangeNum").value = pd.orangeNum || "";
+            document.getElementById("adminMoovNum").value = pd.moovNum || "";
+            document.getElementById("adminWaveNum").value = pd.waveNum || "";
+            document.getElementById("adminWhatsapp").value = pd.whatsapp || "";
+            document.getElementById("adminPayText").value = pd.instructions || "";
+            window.applyPaymentView(pd);
+          }
+
+          const ownShopId = makeCode(user.uid); window.appState.ownShopId = ownShopId;
+          const userRef = dbMod.doc(db, "users", user.uid);
+          if (!(await dbMod.getDoc(userRef)).exists()) await dbMod.setDoc(userRef, { email: user.email, isPro: false, proExpiresAt: null, activeShopId: ownShopId });
+
+          let bound = null;
+          unsubUser = dbMod.onSnapshot(userRef, async snap => {
+            if (!snap.exists()) return; const u = snap.data();
+            window.appState.ownLicense = window.evaluateLicense(u, window.appState.isAdmin);
+            recomputeEffectiveLicense();
+            const nextShop = u.activeShopId || ownShopId;
+            if (nextShop !== bound) {
+              bound = nextShop;
+              await bindShop(user, nextShop);
+            }
+            window.renderApp();
+          });
+
+          if (window.appState.isAdmin) {
+            unsubUsers = dbMod.onSnapshot(dbMod.collection(db, "users"), snap => {
+              adminUsersList.innerHTML = snap.docs.map(d => { const u = d.data(); const lic = window.evaluateLicense(u, false); return `<div class="row"><div><strong>${escapeHtml(u.email || d.id)}</strong> <span class="badge ${lic.active ? "badge-ok" : "badge-low"}">${lic.kind}</span></div><div style="display:flex;gap:4px;"><button class="btn btn-sm" onclick="window.setLicensePlan('${d.id}',30)">+1m</button><button class="btn btn-green btn-sm" onclick="window.setLicensePlan('${d.id}',180)">+6m</button><button class="btn btn-primary btn-sm" onclick="window.setLicensePlan('${d.id}','lifetime')">À vie</button><button class="btn btn-red btn-sm" onclick="window.setLicensePlan('${d.id}',0)">Off</button></div></div>`; }).join("");
+            });
+          }
+        } catch (err) { statusEl.textContent = (user.email || user.uid) + " (local)"; }
+      });
+
+      window.setLicensePlan = async (uid, plan) => {
+        const ref = dbMod.doc(db, "users", uid); const snap = await dbMod.getDoc(ref);
+        const base = Math.max(Date.now(), Number(snap.exists() && snap.data().proExpiresAt || 0));
+        if (plan === 0) await dbMod.updateDoc(ref, { isPro: false, proExpiresAt: null });
+        else if (plan === "lifetime") await dbMod.updateDoc(ref, { isPro: true, proExpiresAt: null });
+        else await dbMod.updateDoc(ref, { isPro: true, proExpiresAt: base + Number(plan) * 86400000 });
+        window.showToast("Licence mise à jour");
+      };
+      document.getElementById("saveShopNameBtn").addEventListener("click", async () => { const name = document.getElementById("shopNameInput").value.trim(); if (name && window.appState.shopId) { await dbMod.setDoc(dbMod.doc(db, "shops", window.appState.shopId), { name }, { merge: true }); window.showToast("Nom enregistré"); } });
+      document.getElementById("rotateShopCodeBtn").addEventListener("click", async () => { const code = "LAFIA-" + Math.random().toString(36).slice(2, 8).toUpperCase(); await dbMod.setDoc(dbMod.doc(db, "shops", window.appState.shopId), { inviteCode: code }, { merge: true }); window.showToast("Nouveau code : " + code); });
+      document.getElementById("joinShopBtn").addEventListener("click", async () => {
+        const code = document.getElementById("joinShopCodeInput").value.trim().toUpperCase();
+        if (!code || !window.appState.user) return;
+        const ref = dbMod.doc(db, "shops", code);
+        if (!(await dbMod.getDoc(ref)).exists()) return window.showToast("Code introuvable");
+        const email = window.appState.user.email || window.appState.user.uid;
+        await dbMod.setDoc(ref, { members: dbMod.arrayUnion(window.appState.user.uid), memberMap: { [window.appState.user.uid]: email } }, { merge: true });
+        await dbMod.setDoc(dbMod.doc(db, "users", window.appState.user.uid), { activeShopId: code }, { merge: true });
+        window.showToast("Boutique rejointe");
+      });
+      window.removeShopMember = async uid => {
+        const ref = dbMod.doc(db, "shops", window.appState.shopId);
+        await dbMod.runTransaction(db, async tx => {
+          const s = await tx.get(ref); if (!s.exists()) return;
+          const d = s.data(); const map = { ...(d.memberMap || {}) }; delete map[uid];
+          tx.update(ref, { members: (d.members || []).filter(x => x !== uid), memberMap: map });
+        });
+        window.showToast("Employé retiré");
+      };
+      document.getElementById("backToMyShopBtn").addEventListener("click", async () => {
+        if (!window.appState.user || !window.appState.shopId) return;
+        const uid = window.appState.user.uid;
+        const ref = dbMod.doc(db, "shops", window.appState.shopId);
+        try {
+          await dbMod.runTransaction(db, async tx => {
+            const s = await tx.get(ref); if (!s.exists()) return;
+            const d = s.data(); const map = { ...(d.memberMap || {}) }; delete map[uid];
+            tx.update(ref, { members: (d.members || []).filter(x => x !== uid), memberMap: map });
+          });
+        } catch (e) {}
+        await dbMod.setDoc(dbMod.doc(db, "users", uid), { activeShopId: window.appState.ownShopId }, { merge: true });
+        window.showToast("Boutique quittée — licence patron retirée");
+      });
+      document.getElementById("savePayConfigBtn").addEventListener("click", async () => {
+        const payload = {
+          price1m: clampNum(document.getElementById("adminPrice1m").value, 0, 5000),
+          price6m: clampNum(document.getElementById("adminPrice6m").value, 0, 25000),
+          priceVie: clampNum(document.getElementById("adminPriceVie").value, 0, 50000),
+          orangeNum: document.getElementById("adminOrangeNum").value.trim(),
+          moovNum: document.getElementById("adminMoovNum").value.trim(),
+          waveNum: document.getElementById("adminWaveNum").value.trim(),
+          whatsapp: document.getElementById("adminWhatsapp").value.replace(/\D/g, ""),
+          instructions: document.getElementById("adminPayText").value.trim()
+        };
+        await dbMod.setDoc(dbMod.doc(db, "config", "payment"), payload, { merge: true }); window.applyPaymentView(payload); window.showToast("Config enregistrée");
+      });
+    }
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
