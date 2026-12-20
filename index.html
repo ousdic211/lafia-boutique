@@ -1,0 +1,2403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b3fd6" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
+  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preload" as="image" href="./IMG_7129.png" />
+  <title>LAFIA BOUTIQUE — v11.20</title>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      overscroll-behavior: none;
+      overscroll-behavior-y: none;
+      overflow-x: clip;
+      width: 100%;
+      max-width: 100%;
+      touch-action: manipulation;
+      -webkit-text-size-adjust: 100%;
+    }
+    body {
+      margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9; color: #0f172a; padding-bottom: 96px;
+    }
+    button, a, input, select, textarea, .tab-btn, .chip, .plan-card, .cal-day, .qty-btn {
+      touch-action: manipulation;
+    }
+    .hidden { display: none !important; }
+
+    .splash {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh; z-index: 100;
+      background: #0b3fd6; overflow: hidden; pointer-events: none; transition: opacity 0.35s ease;
+    }
+    .splash img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .splash-caption {
+      position: fixed; left: 0; right: 0; bottom: calc(28px + env(safe-area-inset-bottom));
+      text-align: center; color: #ffffff; font-weight: 900; font-size: clamp(20px, 5.5vw, 30px);
+      letter-spacing: 0.08em; text-transform: uppercase; text-shadow: 0 3px 14px rgba(2, 6, 23, 0.72);
+      padding: 0 16px;
+    }
+    .splash.fade-out { opacity: 0; }
+
+    .topbar { position: sticky; top: 0; z-index: 30; background: #fff; border-bottom: 1px solid #cbd5e1; padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px; max-width: 100%; overflow-x: clip; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .logo { width: 42px; height: 42px; border-radius: 12px; flex-shrink: 0; background: linear-gradient(135deg, #0f4c81, #0284c7); color: #fff; font-weight: 900; font-size: 16px; display: grid; place-items: center; overflow: hidden; cursor: pointer; border: none; padding: 0; }
+    .logo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bell-btn, .menu-btn { position: relative; border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; width: 38px; height: 38px; border-radius: 10px; font-size: 18px; font-weight: 900; cursor: pointer; display: grid; place-items: center; }
+    .bell-count { position: absolute; top: -5px; right: -5px; background: #dc2626; color: #fff; font-size: 11px; font-weight: 900; padding: 2px 6px; border-radius: 999px; }
+    .lang-bar { background: #e2e8f0; padding: 4px 10px; display: flex; align-items: center; justify-content: space-between; gap: 4px; flex-wrap: wrap; max-width: 100%; overflow-x: clip; }
+    .lang-group { display: flex; gap: 4px; flex-wrap: wrap; }
+    .lang-btn { border: 1px solid #94a3b8; background: #fff; color: #0f172a; padding: 3px 7px; border-radius: 999px; font-weight: 700; font-size: 10.5px; cursor: pointer; }
+    .lang-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .speak-btn { border: none; background: #0284c7; color: #fff; padding: 4px 8px; border-radius: 999px; font-weight: 700; font-size: 10.5px; cursor: pointer; }
+    .container { max-width: 1040px; width: 100%; margin: 0 auto; padding: 14px; overflow-x: clip; }
+    .tabs { display: grid; grid-template-columns: repeat(11, 1fr); gap: 5px; margin-bottom: 14px; width: 100%; max-width: 100%; }
+    .tabs.has-admin { grid-template-columns: repeat(12, 1fr); }
+    .tab-btn { border: 2px solid #cbd5e1; background: #fff; color: #0f172a; padding: 8px 2px; border-radius: 13px; font-weight: 800; cursor: pointer; font-size: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 0; }
+    .tab-btn span.ico { font-size: 16px; }
+    .tab-btn.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .btn { border: 1px solid #cbd5e1; background: #fff; color: #0f172a; padding: 11px 14px; border-radius: 12px; font-weight: 800; cursor: pointer; font-size: 14px; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .btn-green { background: #15803d; color: #fff; border-color: #15803d; }
+    .btn-red { background: #dc2626; color: #fff; border-color: #dc2626; }
+    .btn-amber { background: #b45309; color: #fff; border-color: #b45309; }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 18px; padding: 16px; margin-bottom: 14px; max-width: 100%; overflow-x: clip; }
+    .card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; gap: 8px; flex-wrap: wrap; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    label.field-lbl { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 4px; }
+    input, select, textarea { width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 16px; margin-bottom: 11px; background: #fff; font-weight: 600; }
+    .total-preview { background: #f0fdf4; border: 1px solid #86efac; color: #166534; border-radius: 12px; padding: 10px 12px; font-weight: 900; font-size: 15px; margin-bottom: 11px; display: flex; justify-content: space-between; }
+    .plan-card { border: 2px solid #cbd5e1; background: #f8fafc; border-radius: 14px; padding: 12px 10px; text-align: center; cursor: pointer; font-weight: 800; }
+    .plan-card.active { border-color: #0f4c81; background: #e0f2fe; color: #0f4c81; }
+    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+    .kpi { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; }
+    .kpi-val { font-size: 18px; font-weight: 900; margin-top: 4px; }
+    .breakdown-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 13px; margin-bottom: 10px; }
+    .alert-low { background: #fef2f2; color: #991b1b; border: 1.5px solid #ef4444; padding: 7px 10px; border-radius: 12px; font-weight: 800; margin-bottom: 10px; font-size: 12px; line-height: 1.25; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .alert-cancel { background: #fff1f2; color: #881337; border: 1.5px solid #e11d48; padding: 8px 11px; border-radius: 12px; font-weight: 800; margin-bottom: 10px; font-size: 12px; line-height: 1.3; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sync-bar { background: #eff6ff; border: 1px solid #93c5fd; color: #1e3a8a; padding: 8px 12px; border-radius: 12px; font-size: 12px; font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .sync-bar.offline { background: #fef2f2; border-color: #fca5a5; color: #991b1b; }
+    .notif-drawer { background: #fffbeb; border: 2px solid #f59e0b; border-radius: 16px; padding: 14px; margin-bottom: 14px; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid #e2e8f0; flex-wrap: wrap; }
+    .row:last-child { border-bottom: none; }
+    .qty-box { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .qty-btn { width: 36px; height: 36px; border-radius: 10px; border: 2px solid #94a3b8; background: #f8fafc; font-weight: 900; font-size: 20px; cursor: pointer; }
+    .badge { display: inline-block; padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 800; }
+    .badge-ok { background: #dcfce7; color: #15803d; }
+    .badge-low { background: #fee2e2; color: #dc2626; }
+    .badge-info { background: #e0f2fe; color: #0369a1; }
+    .badge-warn { background: #fef3c7; color: #92400e; }
+    .emp-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9.5px; font-weight: 900; background: #e0f2fe; color: #0f4c81; border: 1px solid #bae6fd; white-space: nowrap; }
+    .src-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; font-size: 9px; font-weight: 800; background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; white-space: nowrap; }
+    .src-badge.imported { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .evt-row { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 7px 9px; margin-bottom: 5px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 12px; }
+    .evt-row.cancel { border-color: #fda4af; background: #fff1f2; }
+    .evt-row.sale { border-color: #86efac; background: #f0fdf4; }
+    .pay-box { background: #f8fafc; border: 2px dashed #0284c7; border-radius: 12px; padding: 12px; margin-top: 10px; font-size: 14px; white-space: pre-line; }
+    .pay-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .chip-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .chip { border: 1px solid #cbd5e1; background: #f8fafc; color: #0f172a; padding: 6px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .chip.active { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .code-box { background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 12px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 15px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; max-width: 100%; }
+    .drawer-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(15, 23, 42, 0.5); }
+    .side-drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 96; width: min(340px, 88vw); background: #fff; border-left: 1px solid #cbd5e1; padding: 16px; overflow-y: auto; box-shadow: -12px 0 36px rgba(15, 23, 42, 0.22); display: flex; flex-direction: column; gap: 12px; }
+    .drawer-section { border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px; background: #f8fafc; }
+    .drawer-title { font-size: 12px; font-weight: 900; color: #475569; text-transform: uppercase; margin-bottom: 8px; }
+    .modal-backdrop { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.65); display: flex; align-items: center; justify-content: center; padding: 14px; }
+    .modal-card { background: #fff; border-radius: 18px; padding: 18px; width: 100%; max-width: 460px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); max-height: 90dvh; overflow-y: auto; }
+    .photo-modal-card { background: #0f172a; color: #fff; border-radius: 18px; padding: 16px; width: 100%; max-width: 560px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55); }
+    .photo-stage { position: relative; width: 100%; height: 320px; border-radius: 14px; overflow: hidden; background: #020617; border: 1px solid #334155; display: grid; place-items: center; margin: 10px 0; }
+    .photo-stage img { width: 100%; height: 100%; object-fit: contain; transition: transform 0.2s ease; }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .compare-box { background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 8px; text-align: center; cursor: pointer; }
+    .compare-box img { width: 100%; height: 110px; object-fit: cover; border-radius: 8px; display: block; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #0f172a; color: #fff; padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; z-index: 120; }
+
+    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-bottom: 10px; }
+    .cal-dow { text-align: center; font-size: 10.5px; font-weight: 900; color: #64748b; padding: 2px 0; }
+    .cal-day { border: 1.5px solid #cbd5e1; background: #f8fafc; color: #0f172a; border-radius: 9px; padding: 5px 2px; min-height: 46px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; font-weight: 800; font-size: 11.5px; }
+    .cal-day.has-sales { background: #eff6ff; border-color: #0284c7; }
+    .cal-day.selected { background: #0f4c81; color: #fff; border-color: #0f4c81; }
+    .cal-day-amt { font-size: 9px; line-height: 1; text-align: center; opacity: 0.92; word-break: break-word; }
+    .cal-detail-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; }
+    .cal-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .cal-filters input, .cal-filters select { margin-bottom: 0; padding: 7px 9px; font-size: 13px; }
+
+    .admin-users-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; margin-top: 6px; }
+    .admin-users-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .admin-users-toolbar input, .admin-users-toolbar select { margin-bottom: 0; padding: 6px 8px; font-size: 12px; }
+    .admin-users-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
+    .admin-user-row { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
+    .admin-user-row.expired { border-color: #ef4444; background: #fef2f2; }
+    .admin-user-meta { min-width: 0; flex: 1; overflow: hidden; }
+    .admin-user-email { font-weight: 800; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .admin-user-status { font-size: 10px; color: #64748b; line-height: 1.2; }
+    .admin-user-actions { display: flex; gap: 3px; flex-shrink: 0; flex-wrap: wrap; }
+    .admin-user-actions .btn-sm { padding: 3px 6px; font-size: 10px; border-radius: 6px; line-height: 1.1; }
+
+    .member-row { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 6px; }
+    .member-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .member-edit-row { display: flex; gap: 6px; align-items: center; }
+    .member-edit-row input { margin-bottom: 0; padding: 6px 8px; font-size: 13px; flex: 1; }
+
+    .sale-item-card {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
+      padding: 4px 7px; margin-bottom: 3px; min-height: 34px;
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .sale-item-card:last-child { margin-bottom: 0; }
+    .sale-meta { min-width: 0; flex: 1; display: flex; align-items: center; gap: 5px; overflow: hidden; }
+    .sale-title { font-weight: 800; font-size: 11.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sale-sub { font-size: 10px; color: #64748b; white-space: nowrap; flex-shrink: 0; }
+    .sale-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+    .sale-total { font-weight: 900; font-size: 11.5px; white-space: nowrap; }
+    .sale-actions-row { display: flex; gap: 2px; flex-wrap: nowrap; align-items: center; }
+    .sale-actions-row .btn-sm { padding: 2px 5px; font-size: 10px; border-radius: 6px; line-height: 1.1; }
+
+    .story-box { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 12px; font-size: 13px; line-height: 1.5; margin-bottom: 10px; }
+    .story-box p { margin: 0 0 8px; }
+    .story-box p:last-child { margin-bottom: 0; }
+    .sav-card { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 14px; padding: 10px 12px; margin-bottom: 8px; }
+    .sav-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; align-items: center; }
+    .scanner-video { width: 100%; max-height: 260px; border-radius: 12px; background: #020617; object-fit: cover; }
+
+    @media (max-width: 820px) {
+      .tabs, .tabs.has-admin { grid-template-columns: repeat(5, 1fr); }
+      .grid-2, .grid-3, .kpi-grid, .compare-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #printArea, #printArea * { visibility: visible; }
+      #printArea { position: fixed; inset: 0; background: #fff; padding: 20px; font-size: 13px; }
+      .pdf-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+      .pdf-table th, .pdf-table td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <div id="splashScreen" class="splash" aria-hidden="true">
+    <img id="splashImg" src="./IMG_7129.png" alt="LAFIA BOUTIQUE" decoding="async" />
+    <div class="splash-caption">LAFIA BOUTIQUE</div>
+  </div>
+
+  <header class="topbar">
+    <div class="brand">
+      <button id="brandLogo" class="logo" type="button" title="Agrandir et comparer le logo">LB</button>
+      <div style="min-width:0;">
+        <div style="font-weight:900;font-size:15px;">LAFIA BOUTIQUE</div>
+        <div id="userStatus" style="font-size:11px;color:#475569;overflow:hidden;text-overflow:ellipsis;">Non connecté</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+      <button id="bellBtn" class="bell-btn" type="button" title="Alertes">🔔<span id="bellCount" class="bell-count hidden">0</span></button>
+      <button id="loginBtn" class="btn btn-primary btn-sm" type="button">Google</button>
+      <button id="sideMenuBtn" class="menu-btn" type="button" title="Menu & Paramètres">☰</button>
+    </div>
+  </header>
+
+  <div class="lang-bar">
+    <div class="lang-group">
+      <button class="lang-btn" data-lang="bm" type="button">🇲🇱 Bamanankan</button>
+      <button class="lang-btn active" data-lang="fr" type="button">🇫🇷 Français</button>
+      <button class="lang-btn" data-lang="en" type="button">🇬🇧 English</button>
+    </div>
+    <div style="display:flex;gap:4px;">
+      <button id="enableNotifBtn" class="speak-btn" style="background:#b45309;" type="button">🔔</button>
+      <button id="speakGuideBtn" class="speak-btn" type="button">🔊 Choriste</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div id="syncBar" class="sync-bar">
+      <span id="syncStatusText">🟢 En ligne • File d'attente : 0</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="flushQueueBtn" class="btn btn-sm" type="button">🔄 Synchroniser</button>
+        <button id="clearQueueBtn" class="btn btn-sm" type="button">🧹 Vider file</button>
+      </div>
+    </div>
+
+    <div id="saleCancelBanner" class="alert-cancel hidden">
+      <span id="saleCancelBannerText"></span>
+      <div style="display:flex;gap:6px;">
+        <button id="viewSaleEventsBtn" class="btn btn-red btn-sm" type="button">Voir journal</button>
+        <button id="ackSaleEventsBtn" class="btn btn-sm" type="button">Vu</button>
+      </div>
+    </div>
+
+    <div id="notifPanel" class="notif-drawer hidden">
+      <div class="card-head" style="margin-bottom:8px;">
+        <strong style="color:#92400e;">🔔 Alertes & Signalements temps réel</strong>
+        <button id="testAlarmBtn" class="btn btn-sm" type="button">🔊 Chœur test</button>
+      </div>
+      <div id="notifList" style="font-size:13px;color:#78350f;"></div>
+    </div>
+
+    <div id="licenseExpiryBanner" class="alert-low hidden" style="background:#fffbeb;color:#92400e;border-color:#f59e0b;">
+      <span id="licenseExpiryText"></span>
+      <button id="renewLicenseBannerBtn" class="btn btn-amber btn-sm" type="button">Renouveler</button>
+    </div>
+
+    <div id="lowStockBanner" class="alert-low hidden">
+      <span id="lowStockText"></span>
+      <button id="alarmBeepBtn" class="btn btn-red btn-sm" type="button">🔊</button>
+    </div>
+
+    <nav id="mainTabs" class="tabs">
+      <button class="tab-btn active" data-tab="vente" type="button"><span class="ico">🛒</span><span>Vente</span></button>
+      <button class="tab-btn" data-tab="calendrier" type="button"><span class="ico">📅</span><span>Calendrier</span></button>
+      <button class="tab-btn" data-tab="stock" type="button"><span class="ico">📦</span><span>Stock</span></button>
+      <button class="tab-btn" data-tab="credit" type="button"><span class="ico">📒</span><span>Crédit</span></button>
+      <button class="tab-btn" data-tab="sav" type="button"><span class="ico">🔧</span><span>SAV</span></button>
+      <button class="tab-btn" data-tab="clients" type="button"><span class="ico">🪪</span><span>Clients</span></button>
+      <button class="tab-btn" data-tab="reappro" type="button"><span class="ico">🚚</span><span>Réappro</span></button>
+      <button class="tab-btn" data-tab="depenses" type="button"><span class="ico">🧾</span><span>Charges</span></button>
+      <button class="tab-btn" data-tab="bilan" type="button"><span class="ico">💰</span><span>Bilan</span></button>
+      <button class="tab-btn" data-tab="team" type="button"><span class="ico">👥</span><span>Équipe</span></button>
+      <button class="tab-btn" data-tab="pro" type="button"><span class="ico">⭐</span><span>Licence</span></button>
+      <button id="adminTabBtn" class="tab-btn hidden" data-tab="admin" type="button"><span class="ico">⚙️</span><span>Admin</span></button>
+    </nav>
+
+    <section id="tab-vente" class="card">
+      <div class="card-head">
+        <h3 style="margin:0;">🛒 Nouvelle vente & panier rapide</h3>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button id="scanBarcodeBtn" class="btn btn-sm" type="button">📷 Scanner SKU</button>
+          <span id="activeSellerBadge" class="emp-badge">Vendeur : —</span>
+          <span id="activeShopBadge" class="badge badge-info">Boutique locale</span>
+        </div>
+      </div>
+      <form id="saleForm">
+        <label class="field-lbl">1. Choisir le produit</label>
+        <select id="saleProduct" required></select>
+        <div class="grid-3">
+          <div><label class="field-lbl">2. Quantité</label><input id="saleQty" type="number" min="1" value="1" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Remise (FCFA)</label><input id="saleDiscount" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+          <div>
+            <label class="field-lbl">3. Paiement</label>
+            <select id="salePayment" style="margin-bottom:8px;">
+              <option value="Espèces">💵 Espèces / Wari</option>
+              <option value="Orange Money">🟠 Orange Money</option>
+              <option value="Wave">🔵 Wave</option>
+              <option value="Moov Money">🟢 Moov Money</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div><label class="field-lbl">Client (opt. fidélité / crédit)</label><input id="saleClientName" placeholder="Ex: Moussa Diarra" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Téléphone client (opt.)</label><input id="saleClientPhone" type="tel" placeholder="Ex: 76000000" style="margin-bottom:8px;" /></div>
+        </div>
+        <div class="total-preview">
+          <span id="saleTotalLabel">Total à encaisser</span>
+          <span id="saleTotalPreview">0 FCFA</span>
+        </div>
+        <div class="grid-3" style="margin-bottom:8px;">
+          <button id="addToCartBtn" class="btn btn-primary" type="button">🧺 Ajouter au panier</button>
+          <button id="saveSaleBtn" class="btn btn-green" type="submit">✅ Vente directe</button>
+          <button id="creditSaleBtn" class="btn btn-amber" type="button">📒 Mettre en crédit</button>
+        </div>
+      </form>
+
+      <div id="cartBox" class="breakdown-box hidden">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong>🧺 Panier (<span id="cartCount">0</span>)</strong>
+          <button id="clearCartBtn" class="btn btn-sm btn-red" type="button">Vider</button>
+        </div>
+        <div id="cartItems"></div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px;">
+          <strong id="cartTotalText">Total : 0 FCFA</strong>
+          <button id="checkoutCartBtn" class="btn btn-green btn-sm" type="button">💳 Encaisser le panier</button>
+        </div>
+      </div>
+
+      <div id="recentSales" style="margin-top:10px;"></div>
+    </section>
+
+    <section id="tab-calendrier" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">📅 Calendrier des ventes</h3>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button id="calExportPdfBtn" class="btn btn-sm btn-primary" type="button">📄 PDF du jour</button>
+          <span id="calMonthTotalBadge" class="badge badge-info">0 FCFA</span>
+        </div>
+      </div>
+      <div class="cal-head">
+        <button id="calPrevMonthBtn" class="btn btn-sm" type="button">◀ Préc.</button>
+        <strong id="calMonthLabel" style="font-size:14px;">Mois</strong>
+        <button id="calNextMonthBtn" class="btn btn-sm" type="button">Suiv. ▶</button>
+      </div>
+      <div class="cal-grid" id="calDowRow">
+        <div class="cal-dow">Lun</div><div class="cal-dow">Mar</div><div class="cal-dow">Mer</div>
+        <div class="cal-dow">Jeu</div><div class="cal-dow">Ven</div><div class="cal-dow">Sam</div><div class="cal-dow">Dim</div>
+      </div>
+      <div class="cal-grid" id="calDaysGrid"></div>
+      <div class="cal-detail-box">
+        <div class="card-head" style="margin-bottom:6px;">
+          <div>
+            <strong id="calSelectedTitle">Ventes du jour</strong>
+            <div id="calSelectedSummary" style="font-size:11.5px;color:#475569;">Touchez un jour.</div>
+          </div>
+          <button id="calTodayBtn" class="btn btn-sm btn-primary" type="button">Aujourd'hui</button>
+        </div>
+        <div class="cal-filters">
+          <input id="calSearchInput" type="search" placeholder="🔍 Produit / employé..." style="flex:1;min-width:120px;" />
+          <select id="calEmpFilter" style="width:auto;max-width:150px;">
+            <option value="all">Tous employés</option>
+          </select>
+          <select id="calPayFilter" style="width:auto;">
+            <option value="all">Tous</option>
+            <option value="Espèces">Espèces</option>
+            <option value="Orange Money">Orange</option>
+            <option value="Wave">Wave</option>
+            <option value="Moov Money">Moov</option>
+          </select>
+        </div>
+        <div id="calDaySalesList"></div>
+      </div>
+    </section>
+
+    <section id="tab-stock" class="hidden">
+      <div class="card">
+        <h3 style="margin-top:0;">📦 Ajouter un produit / accessoire</h3>
+        <form id="prodForm">
+          <div class="grid-3">
+            <div><label class="field-lbl">Nom / Modèle</label><input id="pName" placeholder="Ex: Écran iPhone 14 Pro" required style="margin-bottom:8px;" /></div>
+            <div>
+              <label class="field-lbl">Catégorie</label>
+              <select id="pCat" style="margin-bottom:8px;">
+                <option value="Accessoires">🛡️ Coque / Verre</option>
+                <option value="Pièces SAV">🔧 Écran / Batterie / FPC</option>
+                <option value="Charge & Audio">🔌 Chargeur / Écouteurs</option>
+                <option value="Boutique">🛍️ Autre produit</option>
+              </select>
+            </div>
+            <div><label class="field-lbl">SKU / Réf (opt.)</label><input id="pSku" placeholder="Ex: IP14P-LCD" style="margin-bottom:8px;" /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field-lbl">Prix vente (FCFA)</label><input id="pPrice" type="number" min="0" placeholder="1000" required /></div>
+            <div id="pCostField"><label class="field-lbl">Prix achat (FCFA)</label><input id="pCost" type="number" min="0" placeholder="800" required /></div>
+          </div>
+          <div class="grid-2">
+            <div><label class="field-lbl">Quantité en stock</label><input id="pStock" type="number" min="0" placeholder="10" required /></div>
+            <div><label class="field-lbl">Alerte si stock ≤</label><input id="pMin" type="number" min="0" value="3" /></div>
+          </div>
+          <button id="saveProdBtn" class="btn btn-primary" style="width:100%;font-size:16px;" type="submit">➕ Enregistrer le produit</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-head" style="margin-bottom:8px;">
+          <h3 style="margin:0;">📋 Produits ajoutés (+/-) <span id="prodCountBadge" class="badge badge-info">0</span></h3>
+          <button id="toggleStockListBtn" class="btn btn-sm" type="button">Masquer</button>
+        </div>
+        <div id="stockListWrap">
+          <div class="chip-row" id="catChips">
+            <button class="chip active" data-cat="all" type="button">Tout</button>
+            <button class="chip" data-cat="Accessoires" type="button">🛡️ Coque / Verre</button>
+            <button class="chip" data-cat="Pièces SAV" type="button">🔧 Pièces SAV</button>
+            <button class="chip" data-cat="Charge & Audio" type="button">🔌 Charge & Audio</button>
+            <button class="chip" data-cat="Boutique" type="button">🛍️ Boutique</button>
+          </div>
+          <div class="grid-2" style="margin-bottom:4px;">
+            <input id="stockSearch" type="search" placeholder="🔍 Rechercher nom, modèle ou SKU..." style="margin-bottom:8px;padding:10px;font-size:14px;" />
+            <div style="display:flex;gap:6px;margin-bottom:8px;">
+              <button id="lowOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">🚨 Stock bas</button>
+              <button id="outOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">⛔ Rupture</button>
+            </div>
+          </div>
+          <div id="stockList"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-credit" class="card hidden">
+      <div class="card-head"><h3 style="margin:0;">📒 Carnet crédit client</h3><span id="creditTotalBadge" class="badge badge-warn">Reste dû : 0 FCFA</span></div>
+      <form id="creditForm">
+        <div class="grid-2">
+          <div><label class="field-lbl">Nom du client</label><input id="cName" required /></div>
+          <div><label class="field-lbl">Téléphone / WhatsApp</label><input id="cPhone" type="tel" /></div>
+        </div>
+        <div class="grid-2">
+          <div><label class="field-lbl">Montant dû (FCFA)</label><input id="cAmount" type="number" min="100" required /></div>
+          <div><label class="field-lbl">Article / Motif</label><input id="cNote" /></div>
+        </div>
+        <button class="btn btn-amber" style="width:100%;" type="submit">➕ Ajouter au carnet crédit</button>
+      </form>
+      <div id="creditList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-sav" class="card hidden">
+      <div class="card-head"><h3 style="margin:0;">🔧 Dossiers réparation / SAV</h3><span id="savCountBadge" class="badge badge-info">0</span></div>
+      <form id="savForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Client</label><input id="rClient" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Téléphone / WhatsApp</label><input id="rPhone" type="tel" placeholder="Ex: 76000000" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Modèle téléphone</label><input id="rModel" required style="margin-bottom:8px;" /></div>
+        </div>
+        <div class="grid-3">
+          <div><label class="field-lbl">IMEI / Série (opt.)</label><input id="rImei" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Panne / Diagnostic</label><input id="rIssue" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Devis (FCFA)</label><input id="rPrice" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+        </div>
+        <div class="grid-3">
+          <div><label class="field-lbl">Acompte reçu</label><input id="rDeposit" type="number" min="0" value="0" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Technicien</label><input id="rTech" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Garantie (jours)</label><input id="rWarranty" type="number" min="0" value="15" style="margin-bottom:8px;" /></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">➕ Ouvrir le dossier SAV</button>
+      </form>
+      <div id="savList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-clients" class="card hidden">
+      <div class="card-head"><h3 style="margin:0;">🪪 Clients & fidélité</h3><span id="clientsCountBadge" class="badge badge-info">0</span></div>
+      <form id="clientForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Nom complet</label><input id="clName" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Téléphone</label><input id="clPhone" type="tel" style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Note / Modèle habituel</label><input id="clNote" style="margin-bottom:8px;" /></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;" type="submit">➕ Ajouter le client</button>
+      </form>
+      <div id="clientsList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-reappro" class="card hidden">
+      <div class="card-head"><h3 style="margin:0;">🚚 Réapprovisionnement fournisseurs</h3><button id="copyReorderBtn" class="btn btn-sm btn-green" type="button">📋 Copier bon de commande</button></div>
+      <div id="reorderList"></div>
+    </section>
+
+    <section id="tab-depenses" class="card hidden">
+      <div class="card-head"><h3 style="margin:0;">🧾 Dépenses & charges boutique</h3><span id="expTotalBadge" class="badge badge-low">Total : 0 FCFA</span></div>
+      <form id="expForm">
+        <div class="grid-3">
+          <div><label class="field-lbl">Motif</label><input id="eLabel" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Montant (FCFA)</label><input id="eAmount" type="number" min="50" required style="margin-bottom:8px;" /></div>
+          <div><label class="field-lbl">Paiement</label><select id="ePayment" style="margin-bottom:8px;"><option value="Espèces">💵 Espèces</option><option value="Orange Money">🟠 Orange Money</option><option value="Wave">🔵 Wave</option><option value="Moov Money">🟢 Moov Money</option></select></div>
+        </div>
+        <button class="btn btn-red" style="width:100%;" type="submit">➕ Enregistrer la dépense</button>
+      </form>
+      <div id="expList" style="margin-top:12px;"></div>
+    </section>
+
+    <section id="tab-bilan" class="card hidden">
+      <div class="card-head">
+        <h3 style="margin:0;">💰 Bilan FCFA & clôture caisse</h3>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button id="exportDayPdfBtn" class="btn btn-sm btn-primary" type="button">📄 PDF ventes du jour</button>
+          <button id="closeShiftBtn" class="btn btn-sm btn-amber" type="button">🔒 Clôturer caisse</button>
+          <button id="csvBtn" class="btn btn-sm" type="button">📥 CSV</button>
+          <button id="backupJsonBtn" class="btn btn-sm" type="button">💾 Export JSON</button>
+          <label class="btn btn-sm" style="margin:0;cursor:pointer;">📂 Restaurer <input id="restoreJsonInput" type="file" accept="application/json" class="hidden" /></label>
+        </div>
+      </div>
+      <div class="chip-row" id="periodChips">
+        <button class="chip" data-days="1" type="button">Aujourd'hui</button>
+        <button class="chip" data-days="7" type="button">7 jours</button>
+        <button class="chip" data-days="30" type="button">30 jours</button>
+        <button class="chip active" data-days="all" type="button">Tout</button>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Encaissements totaux</div><div id="kpiRev" class="kpi-val">0 FCFA</div></div>
+        <div id="kpiNetCard" class="kpi"><div style="font-size:12px;color:#475569;">Bénéfice net réel</div><div id="kpiNet" class="kpi-val" style="color:#15803d;">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Charges / Dépenses</div><div id="kpiExp" class="kpi-val" style="color:#dc2626;">0 FCFA</div></div>
+        <div class="kpi"><div style="font-size:12px;color:#475569;">Créances clients</div><div id="kpiCredit" class="kpi-val" style="color:#b45309;">0 FCFA</div></div>
+      </div>
+      <div class="breakdown-box">
+        <div style="font-weight:800;margin-bottom:6px;">📖 Lecture claire de la période (résumé commerçant)</div>
+        <div id="bilanStory" class="story-box"></div>
+      </div>
+      <div class="grid-2">
+        <div class="breakdown-box"><div style="font-weight:800;margin-bottom:6px;">🏆 Top 5 produits vendus</div><div id="topProductsBox"></div></div>
+        <div class="breakdown-box"><div style="font-weight:800;margin-bottom:6px;">👥 Classement vendeurs</div><div id="topSellersBox"></div></div>
+      </div>
+      <div class="breakdown-box">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong>📂 Fichiers importés & origine des ventes</strong>
+          <span id="importsCountBadge" class="badge badge-info">0</span>
+        </div>
+        <div id="importsHistoryList"></div>
+      </div>
+      <div class="breakdown-box">
+        <div class="card-head" style="margin-bottom:6px;">
+          <strong>🚨 Signalements ventes & annulations (temps réel)</strong>
+          <div style="display:flex;gap:4px;flex-wrap:wrap;" id="saleEventFilterChips">
+            <button class="chip active" data-evt-filter="all" type="button">Tout</button>
+            <button class="chip" data-evt-filter="cancel" type="button">Annulations</button>
+            <button class="chip" data-evt-filter="sale" type="button">Ventes</button>
+          </div>
+        </div>
+        <div id="saleEventsList"></div>
+      </div>
+      <div class="breakdown-box"><div style="font-weight:800;margin-bottom:6px;">💳 Répartition par paiement (<span id="kpiCount">0</span> ventes • Stock : <span id="kpiItems">0</span>)</div><div id="paymentBreakdown"></div></div>
+      <div class="breakdown-box"><div style="font-weight:800;margin-bottom:6px;">📋 Historique des clôtures</div><div id="shiftHistoryList"></div></div>
+      <div class="breakdown-box"><div style="font-weight:800;margin-bottom:6px;">🧾 Journal récent (audit & diagnostics)</div><div id="auditLog"></div></div>
+    </section>
+
+    <section id="tab-team" class="card hidden">
+      <h3 style="margin-top:0;">👥 Boutique partagée & employés</h3>
+      <label class="field-lbl">Nom de la boutique</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="shopNameInput" type="text" style="margin-bottom:0;" /><button id="saveShopNameBtn" class="btn btn-primary btn-sm" type="button">OK</button></div>
+      <label class="field-lbl">Code d'invitation de la boutique active</label>
+      <div class="code-box"><span id="currentShopCode">Non connecté</span><div style="display:flex;gap:6px;"><button id="copyShopCodeBtn" class="btn btn-sm" type="button">Copier</button><button id="rotateShopCodeBtn" class="btn btn-red btn-sm hidden" type="button">🔄 Nouveau code</button></div></div>
+      <label class="field-lbl">Rejoindre une boutique (code patron)</label>
+      <div style="display:flex;gap:8px;margin-bottom:12px;"><input id="joinShopCodeInput" type="text" style="margin-bottom:0;text-transform:uppercase;" /><button id="joinShopBtn" class="btn btn-green btn-sm" type="button">Rejoindre</button></div>
+      <button id="backToMyShopBtn" class="btn btn-sm hidden" type="button" style="margin-bottom:12px;">↩️ Quitter la boutique & revenir à la mienne</button>
+      <div class="card-head" style="margin-bottom:6px;">
+        <h4 style="margin:0;">Membres & noms attribués par le patron</h4>
+        <span id="memberRoleHint" class="badge badge-info">Lecture</span>
+      </div>
+      <div id="shopMembersList" style="font-size:13px;color:#475569;">Connectez-vous avec Google.</div>
+    </section>
+
+    <section id="tab-pro" class="card hidden">
+      <h3 style="margin-top:0;">⭐ Compte LAFIA BOUTIQUE</h3>
+      <p id="proInfo" style="font-weight:800;">Essai gratuit : 10 ventes maximum.</p>
+      <div class="grid-3" id="planSelector">
+        <button type="button" class="plan-card active" data-plan="1m"><div>1 mois</div><div id="planPrice1m" style="font-size:12px;color:#475569;">5 000 FCFA</div></button>
+        <button type="button" class="plan-card" data-plan="6m"><div>6 mois</div><div id="planPrice6m" style="font-size:12px;color:#475569;">25 000 FCFA</div></button>
+        <button type="button" class="plan-card" data-plan="vie"><div>À vie</div><div id="planPriceVie" style="font-size:12px;color:#475569;">50 000 FCFA</div></button>
+      </div>
+      <input id="selectedLicenseAmount" type="number" min="500" step="500" value="5000" />
+      <div id="licenseVerdict" class="badge badge-ok" style="margin-bottom:10px;">Avis : Montant bon pour 1 mois (renouvelable)</div>
+      <div id="paymentInstructions" class="pay-box">Connectez-vous avec Google pour voir les numéros de paiement.</div>
+      <div class="pay-actions">
+        <button id="copyPayBtn" class="btn btn-sm" type="button">📋 Copier demande</button>
+        <a id="whatsappPayLink" class="btn btn-green btn-sm hidden" target="_blank" rel="noopener noreferrer">💬 Envoyer sur WhatsApp</a>
+      </div>
+    </section>
+
+    <section id="tab-admin" class="card hidden">
+      <h3 style="margin-top:0;">⚙️ Panneau Administrateur</h3>
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <button id="adminLogoPreview" class="logo" type="button" style="width:56px;height:56px;">LB</button>
+        <div style="flex:1;">
+          <input id="adminLogoInput" type="file" accept="image/png,image/jpeg,image/webp" style="margin-bottom:6px;padding:8px;font-size:13px;" />
+          <button id="resetLogoBtn" class="btn btn-sm" type="button">Réinitialiser (IMG_7129.png)</button>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div><label class="field-lbl">Prix 1 mois</label><input id="adminPrice1m" type="number" min="0" value="5000" style="margin-bottom:8px;" /></div>
+        <div><label class="field-lbl">Prix 6 mois</label><input id="adminPrice6m" type="number" min="0" value="25000" style="margin-bottom:8px;" /></div>
+        <div><label class="field-lbl">Prix À vie</label><input id="adminPriceVie" type="number" min="0" value="50000" style="margin-bottom:8px;" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-lbl">🟠 Orange Money</label><input id="adminOrangeNum" type="tel" /></div>
+        <div><label class="field-lbl">🟢 Moov Money</label><input id="adminMoovNum" type="tel" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-lbl">🔵 Wave</label><input id="adminWaveNum" type="tel" /></div>
+        <div><label class="field-lbl">WhatsApp</label><input id="adminWhatsapp" type="tel" /></div>
+      </div>
+      <textarea id="adminPayText" rows="2" placeholder="Instructions..."></textarea>
+      <button id="savePayConfigBtn" class="btn btn-primary btn-sm" type="button">Enregistrer</button>
+
+      <div id="adminUsersSection" class="hidden">
+        <div class="card-head" style="margin-top:14px;margin-bottom:6px;">
+          <h4 style="margin:0;">Utilisateurs &amp; licences</h4>
+          <span id="adminUsersCountBadge" class="badge badge-info">0</span>
+        </div>
+        <div class="admin-users-box">
+          <div class="admin-users-toolbar">
+            <input id="adminUserSearch" type="search" placeholder="🔍 Rechercher email..." style="flex:1;min-width:130px;" />
+            <select id="adminUserFilter" style="width:auto;">
+              <option value="all">Tous</option>
+              <option value="pro">PRO actifs</option>
+              <option value="trial">Essai / Expiré</option>
+              <option value="expired">Expirées</option>
+            </select>
+          </div>
+          <div id="adminUsersList" class="admin-users-list"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="sideDrawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="sideDrawer" class="side-drawer hidden">
+    <div class="card-head" style="margin-bottom:0;">
+      <div><div style="font-weight:900;font-size:16px;">⚙️ Menu & Paramètres</div><div id="drawerAccountEmail" style="font-size:12px;color:#475569;">Non connecté</div></div>
+      <button id="closeSideDrawerBtn" class="btn btn-sm" type="button">✕</button>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-title">Compte Google</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">
+        <button id="drawerConnectBtn" class="btn btn-primary btn-sm" style="flex:1;" type="button">Connexion Google</button>
+        <button id="switchAccountBtn" class="btn btn-sm hidden" style="flex:1;" type="button">⇄ Changer</button>
+        <button id="logoutBtn" class="btn btn-red btn-sm hidden" type="button">Quitter</button>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-title">Accès rapide</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+        <button class="btn btn-sm" type="button" data-jump-tab="calendrier">📅 Calendrier</button>
+        <button class="btn btn-sm" type="button" data-jump-tab="team">👥 Équipe</button>
+        <button class="btn btn-sm" type="button" data-jump-tab="pro">⭐ Licence</button>
+        <button class="btn btn-sm" type="button" data-jump-tab="bilan">💰 Bilan</button>
+        <button id="drawerAdminJumpBtn" class="btn btn-sm hidden" type="button" data-jump-tab="admin">⚙️ Admin</button>
+      </div>
+    </div>
+  </aside>
+
+  <div id="editModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">✏️ Modifier le produit</h3>
+      <input id="editId" type="hidden" />
+      <label class="field-lbl">Nom / Modèle</label><input id="editName" type="text" />
+      <div class="grid-2">
+        <div><label class="field-lbl">Prix vente</label><input id="editPrice" type="number" min="0" /></div>
+        <div id="editCostWrap"><label class="field-lbl">Prix achat</label><input id="editCost" type="number" min="0" /></div>
+      </div>
+      <div class="grid-2">
+        <div><label class="field-lbl">Stock</label><input id="editStock" type="number" min="0" /></div>
+        <div><label class="field-lbl">Alerte ≤</label><input id="editMin" type="number" min="0" /></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="closeEditModalBtn" class="btn btn-sm" type="button">Annuler</button>
+        <button id="saveEditProdBtn" class="btn btn-primary btn-sm" type="button">Enregistrer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="shiftModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">🔒 Clôture de caisse</h3>
+      <div class="breakdown-box" id="shiftExpectedBox">Total ventes du jour : 0 FCFA</div>
+      <label class="field-lbl">Montant compté en caisse (FCFA)</label>
+      <input id="shiftCountedInput" type="number" min="0" value="0" />
+      <div id="shiftDiffBox" class="breakdown-box" style="font-weight:800;">Écart : 0 FCFA</div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="closeShiftModalBtn" class="btn btn-sm" type="button">Annuler</button>
+        <button id="confirmShiftBtn" class="btn btn-amber btn-sm" type="button">Valider la clôture</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 id="confirmTitle" style="margin-top:0;">Confirmation</h3>
+      <p id="confirmText" style="color:#475569;font-size:14px;"></p>
+      <div id="confirmReasonWrap" class="hidden">
+        <label class="field-lbl">Motif obligatoire</label>
+        <input id="confirmReasonInput" type="text" placeholder="Ex: Erreur de saisie, client désisté..." />
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="confirmCancelBtn" class="btn btn-sm" type="button">Annuler</button>
+        <button id="confirmOkBtn" class="btn btn-red btn-sm" type="button">Confirmer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="scannerModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="card-head" style="margin-bottom:6px;">
+        <strong>📷 Scanner SKU / Code-barres</strong>
+        <button id="closeScannerBtn" class="btn btn-sm btn-red" type="button">✕</button>
+      </div>
+      <video id="scannerVideo" class="scanner-video" playsinline autoplay muted></video>
+      <label class="field-lbl" style="margin-top:8px;">Ou saisir / coller un SKU</label>
+      <div style="display:flex;gap:6px;">
+        <input id="manualSkuInput" type="text" placeholder="Ex: IP14P-LCD" style="margin-bottom:0;" />
+        <button id="applyManualSkuBtn" class="btn btn-primary btn-sm" type="button">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="saleDetailModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin-top:0;">🧾 Détail de la vente</h3>
+      <div id="saleDetailBody" class="breakdown-box"></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button id="closeSaleDetailBtn" class="btn btn-primary btn-sm" type="button">Fermer</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="photoCompareModal" class="modal-backdrop hidden">
+    <div class="photo-modal-card">
+      <div class="card-head" style="margin-bottom:4px;">
+        <strong id="photoCompareTitle">🖼️ Comparaison logo</strong>
+        <div style="display:flex;gap:6px;">
+          <button id="photoZoomBtn" class="btn btn-sm" type="button">🔍 Zoom 1.6x</button>
+          <button id="closePhotoModalBtn" class="btn btn-sm btn-red" type="button">✕</button>
+        </div>
+      </div>
+      <div class="photo-stage"><img id="photoCompareMain" src="./IMG_7129.png" alt="Aperçu logo" /></div>
+      <div class="compare-grid">
+        <div id="pickCurrentLogo" class="compare-box"><img id="thumbCurrentLogo" src="./IMG_7129.png" alt="Actuel" /><div style="font-size:12px;font-weight:800;margin-top:6px;">Actuel</div></div>
+        <div id="pickRefLogo" class="compare-box"><img id="thumbRefLogo" src="./IMG_7129.png" alt="Exemple" /><div style="font-size:12px;font-weight:800;margin-top:6px;">Exemple</div></div>
+      </div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+        <button id="useRefAsLogoBtn" class="btn btn-green btn-sm" type="button">✅ Utiliser l'exemple</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="printArea" class="hidden"></div>
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function lockZoom() {
+      let lastTouchEnd = 0;
+      document.addEventListener("touchend", e => {
+        const now = Date.now();
+        if (now - lastTouchEnd <= 320 && e.touches.length === 0) e.preventDefault();
+        lastTouchEnd = now;
+      }, { passive: false });
+      document.addEventListener("dblclick", e => { e.preventDefault(); }, { passive: false });
+      document.addEventListener("gesturestart", e => { e.preventDefault(); }, { passive: false });
+    })();
+
+    const APP_VERSION = "v11_20";
+    const LOCAL_PREFIX = `lafia_local_${APP_VERSION}_`;
+    const QUEUE_KEY = `lafia_queue_${APP_VERSION}`;
+    const LIC_CACHE_KEY = `lafia_lic_cache_${APP_VERSION}`;
+    const ACCOUNT_CACHE_KEY = `lafia_google_account_${APP_VERSION}`;
+    const ACTIVE_SHOP_PREFIX = "lafia_active_shop_v1_";
+    const LOGO_KEY = "lafia_logo_v1";
+    const DEFAULT_LOGO = "./IMG_7129.png";
+    const RECENT_SALES_LIMIT = 4;
+    const CAL_SALES_LIMIT = 4;
+    const ALLOWED_STORE_KEYS = ["products", "sales", "saleEvents", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts", "audit", "imports"];
+    const MAX_LOGO_BYTES = 600 * 1024;
+    const ALLOWED_LOGO_MIME = new Set(["image/png", "image/jpeg", "image/webp"]);
+
+    const safeParse = (raw, fallback) => { try { const v = JSON.parse(raw); return v ?? fallback; } catch (e) { return fallback; } };
+    const emptyStore = () => ({ products: [], sales: [], saleEvents: [], credits: [], creditPayments: [], repairs: [], clients: [], expenses: [], shifts: [], audit: [], imports: [] });
+    const getStoreKey = shopId => LOCAL_PREFIX + (shopId || "local");
+    const isSafeImageSrc = src => typeof src === "string" && (src.startsWith("data:image/png;base64,") || src.startsWith("data:image/jpeg;base64,") || src.startsWith("data:image/webp;base64,") || src.startsWith("./") || src.startsWith("/"));
+
+    function getSavedActiveShop(uid) {
+      if (!uid) return null;
+      try { return localStorage.getItem(ACTIVE_SHOP_PREFIX + uid) || null; } catch (e) { return null; }
+    }
+    function setSavedActiveShop(uid, shopId) {
+      if (!uid) return;
+      try {
+        if (shopId) localStorage.setItem(ACTIVE_SHOP_PREFIX + uid, shopId);
+        else localStorage.removeItem(ACTIVE_SHOP_PREFIX + uid);
+      } catch (e) {}
+    }
+
+    function loadStoreForShop(shopId) {
+      const key = getStoreKey(shopId);
+      const raw = localStorage.getItem(key) || localStorage.getItem("lafia_local_v11_19_" + (shopId || "local")) || localStorage.getItem("lafia_local_v11_18_" + (shopId || "local")) || localStorage.getItem("lafia_local_v11_17_" + (shopId || "local"));
+      const st = safeParse(raw, null) || emptyStore();
+      ALLOWED_STORE_KEYS.forEach(k => { if (!Array.isArray(st[k])) st[k] = []; });
+      return st;
+    }
+
+    let localStore = loadStoreForShop(null);
+    const rawQueue = localStorage.getItem(QUEUE_KEY) || localStorage.getItem("lafia_queue_v11_19") || localStorage.getItem("lafia_queue_v11_18");
+    let offlineQueue = safeParse(rawQueue, []); if (!Array.isArray(offlineQueue)) offlineQueue = [];
+
+    const saveLocal = () => { try { localStorage.setItem(getStoreKey(window.appState.shopId), JSON.stringify(localStore)); } catch (e) {} };
+    const saveQueue = () => { try { localStorage.setItem(QUEUE_KEY, JSON.stringify(offlineQueue.slice(-300))); } catch (e) {} };
+    const escapeHtml = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    const clampNum = (v, min = 0, fallback = 0) => { const n = Number(v); return Number.isFinite(n) ? Math.max(min, n) : fallback; };
+    window.fmt = n => clampNum(n, 0, 0).toLocaleString("fr-FR") + " FCFA";
+
+    function isOwnerOrAdmin() {
+      const st = window.appState || {};
+      if (st.isAdmin) return true;
+      const u = st.user, sd = st.shopData;
+      if (!u || !sd || !sd.ownerUid) return true;
+      return sd.ownerUid === u.uid;
+    }
+
+    function normalizePhoneWa(phone) {
+      const digits = String(phone || "").replace(/\D/g, "");
+      if (!digits) return "";
+      if (digits.startsWith("223")) return digits;
+      if (digits.length === 8) return "223" + digits;
+      return digits;
+    }
+
+    function getSaleProfit(s, products = []) {
+      const total = clampNum(s && s.total, 0, 0);
+      const qty = Math.max(1, clampNum(s && s.qty, 1, 1));
+      const rawProfit = Number(s && s.profit);
+      if (Number.isFinite(rawProfit) && rawProfit !== 0) return rawProfit;
+      const prod = (products || []).find(p => (s && s.productId && p.id === s.productId) || (s && s.productName && String(p.name || "").toLowerCase() === String(s.productName || "").toLowerCase()));
+      const cost = prod ? clampNum(prod.cost, 0, 0) : 0;
+      if (cost > 0) return total - cost * qty;
+      return Number.isFinite(rawProfit) ? rawProfit : 0;
+    }
+
+    function getActorRoleLabel(uid) {
+      const sd = window.appState.shopData || {};
+      if (uid && sd.ownerUid && sd.ownerUid === uid) return "Patron";
+      return uid ? "Employé" : "Local";
+    }
+
+    function getSaleOriginLabel(s) {
+      if (s && s.source === "import") return s.importFileName ? `Import : ${String(s.importFileName)}` : "Importé";
+      if (s && s.source === "sav") return "SAV";
+      if (s && s.source === "credit") return "Crédit";
+      return "Direct";
+    }
+
+    function buildSaleEvent(action, saleLike = {}, actor = null, reason = "") {
+      const u = actor || window.appState.user || {};
+      const actorUid = String(u.uid || "");
+      const actorEmail = String(u.email || "");
+      const actorName = window.getMemberDisplayName(actorUid, actorEmail);
+      const actorRole = getActorRoleLabel(actorUid);
+      return {
+        id: "evt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+        action: action === "cancel" ? "cancel" : "sale",
+        reason: String(reason || "").slice(0, 140),
+        saleId: String(saleLike.id || saleLike.clientOpId || ""),
+        productId: String(saleLike.productId || ""),
+        productName: String(saleLike.productName || "Produit").slice(0, 120),
+        qty: Math.max(1, clampNum(saleLike.qty, 1, 1)),
+        payment: String(saleLike.payment || "Espèces").slice(0, 30),
+        total: clampNum(saleLike.total, 0, 0),
+        profit: Number.isFinite(Number(saleLike.profit)) ? Number(saleLike.profit) : 0,
+        actorUid,
+        actorEmail,
+        actorName,
+        actorRole,
+        createdAt: Date.now()
+      };
+    }
+
+    async function recordSaleEvent(action, saleLike = {}, reason = "") {
+      const evt = buildSaleEvent(action, saleLike, null, reason);
+      const exists = (window.appState.saleEvents || []).some(x => x.id === evt.id);
+      if (!exists) {
+        window.appState.saleEvents = [evt, ...(window.appState.saleEvents || [])].slice(0, 300);
+        localStore.saleEvents = window.appState.saleEvents;
+        saveLocal();
+      }
+      const verb = evt.action === "cancel" ? "ANNULATION" : "VENTE";
+      const reasonTxt = evt.reason ? ` — Motif : ${evt.reason}` : "";
+      pushAudit(`${verb} (${evt.actorRole} • ${evt.actorName}) : ${evt.productName} ×${evt.qty} = ${fmt(evt.total)}${reasonTxt}`);
+      if (evt.action === "cancel") {
+        window.appState.unseenCancelCount = clampNum(window.appState.unseenCancelCount, 0, 0) + 1;
+        playChorus("siren");
+      }
+      if (window.fbSaveDoc && navigator.onLine && window.appState.shopId) {
+        try { await window.fbSaveDoc("saleEvents", evt); }
+        catch (e) { enqueueOp({ col: "saleEvents", item: evt }); }
+      } else if (window.fbSaveDoc && window.appState.shopId) {
+        enqueueOp({ col: "saleEvents", item: evt });
+      }
+      window.renderApp();
+    }
+
+    function upsertClientFromSale(name, phone, note = "") {
+      const cleanName = String(name || "").trim();
+      const cleanPhone = String(phone || "").trim();
+      if (!cleanName) return;
+      const existing = (window.appState.clients || []).find(c => String(c.name || "").toLowerCase() === cleanName.toLowerCase());
+      if (existing) {
+        if (cleanPhone && !existing.phone) existing.phone = cleanPhone;
+        if (note) existing.note = note;
+        localStore.clients = window.appState.clients; saveLocal();
+        if (window.fbSaveDoc && navigator.onLine && window.appState.shopId) window.fbSaveDoc("clients", existing).catch(() => {});
+        return;
+      }
+      const item = { id: "cl_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), name: cleanName, phone: cleanPhone, note, createdAt: Date.now() };
+      window.appState.clients.unshift(item); localStore.clients = window.appState.clients; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine && window.appState.shopId) window.fbSaveDoc("clients", item).catch(() => enqueueOp({ col: "clients", item }));
+    }
+
+    function formatDateTime(ts) {
+      const d = new Date(clampNum(ts, 0, Date.now()));
+      if (Number.isNaN(d.getTime())) return "";
+      return `${d.toLocaleDateString("fr-FR")} ${d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}`;
+    }
+
+    function pushAudit(text) {
+      localStore.audit = [{ id: "a_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), text: String(text || ""), at: Date.now() }, ...(localStore.audit || [])].slice(0, 120);
+      window.appState.audit = localStore.audit; saveLocal();
+    }
+
+    let toastTimer = null;
+    window.showToast = msg => { const el = document.getElementById("toast"); if (!el) return; el.textContent = String(msg || ""); el.classList.remove("hidden"); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.add("hidden"), 2200); };
+
+    function recordDiagnostic(scope, err) {
+      const msg = err && err.message ? err.message : String(err || "Erreur inconnue");
+      pushAudit(`[${scope}] ${msg}`);
+      window.showToast(`${scope} : ${msg.slice(0, 60)}`);
+    }
+
+    let confirmResolver = null;
+    function askConfirm(title, text, opts = {}) {
+      const needReason = Boolean(opts.requireReason);
+      const wrap = document.getElementById("confirmReasonWrap");
+      const inp = document.getElementById("confirmReasonInput");
+      wrap.classList.toggle("hidden", !needReason);
+      inp.value = opts.defaultReason || "";
+      return new Promise(resolve => {
+        confirmResolver = resolve;
+        document.getElementById("confirmTitle").textContent = title || "Confirmation";
+        document.getElementById("confirmText").textContent = text || "";
+        document.getElementById("confirmModal").classList.remove("hidden");
+        if (needReason) setTimeout(() => inp.focus(), 50);
+      });
+    }
+    function closeConfirm(val) {
+      const wrap = document.getElementById("confirmReasonWrap");
+      const inp = document.getElementById("confirmReasonInput");
+      const reason = inp.value.trim();
+      if (val && !wrap.classList.contains("hidden") && !reason) {
+        window.showToast("Veuillez saisir un motif");
+        return;
+      }
+      document.getElementById("confirmModal").classList.add("hidden");
+      if (confirmResolver) { const fn = confirmResolver; confirmResolver = null; fn(val ? { ok: true, reason } : { ok: false, reason: "" }); }
+    }
+    document.getElementById("confirmCancelBtn").addEventListener("click", () => closeConfirm(false));
+    document.getElementById("confirmOkBtn").addEventListener("click", () => closeConfirm(true));
+
+    function sanitizeImportedStore(rawObj, fileName = "") {
+      if (!rawObj || typeof rawObj !== "object" || Array.isArray(rawObj)) return null;
+      const clean = emptyStore();
+      for (const key of ALLOWED_STORE_KEYS) {
+        const arr = Array.isArray(rawObj[key]) ? rawObj[key] : [];
+        clean[key] = arr.filter(item => item && typeof item === "object" && !Array.isArray(item)).slice(0, 5000);
+      }
+      clean.products = clean.products.map(p => ({
+        id: String(p.id || "p_" + Math.random().toString(36).slice(2, 9)),
+        name: String(p.name || "").slice(0, 120),
+        category: String(p.category || "Boutique").slice(0, 40),
+        sku: String(p.sku || "").slice(0, 40),
+        price: clampNum(p.price, 0, 0),
+        cost: clampNum(p.cost, 0, 0),
+        stock: clampNum(p.stock, 0, 0),
+        minStock: clampNum(p.minStock, 0, 3),
+        createdAt: clampNum(p.createdAt, 0, Date.now())
+      }));
+      const importTag = String(fileName || "backup.json").slice(0, 100);
+      clean.sales = clean.sales.map(s => ({
+        id: String(s.id || "s_" + Math.random().toString(36).slice(2, 9)),
+        clientOpId: String(s.clientOpId || s.id || ""),
+        productId: String(s.productId || ""),
+        productName: String(s.productName || "").slice(0, 120),
+        qty: Math.max(1, clampNum(s.qty, 1, 1)),
+        payment: String(s.payment || "Espèces").slice(0, 30),
+        total: clampNum(s.total, 0, 0),
+        profit: Number.isFinite(Number(s.profit)) ? Number(s.profit) : 0,
+        soldByUid: String(s.soldByUid || ""),
+        soldByEmail: String(s.soldByEmail || "").slice(0, 120),
+        soldByName: String(s.soldByName || "").slice(0, 60),
+        source: "import",
+        importFileName: String(s.importFileName || importTag).slice(0, 100),
+        createdAt: clampNum(s.createdAt, 0, Date.now())
+      }));
+      clean.saleEvents = clean.saleEvents.map(e => ({
+        id: String(e.id || "evt_" + Math.random().toString(36).slice(2, 9)),
+        action: e.action === "cancel" ? "cancel" : "sale",
+        reason: String(e.reason || "").slice(0, 140),
+        saleId: String(e.saleId || ""),
+        productId: String(e.productId || ""),
+        productName: String(e.productName || "Produit").slice(0, 120),
+        qty: Math.max(1, clampNum(e.qty, 1, 1)),
+        payment: String(e.payment || "Espèces").slice(0, 30),
+        total: clampNum(e.total, 0, 0),
+        profit: Number.isFinite(Number(e.profit)) ? Number(e.profit) : 0,
+        actorUid: String(e.actorUid || ""),
+        actorEmail: String(e.actorEmail || "").slice(0, 120),
+        actorName: String(e.actorName || "Boutique").slice(0, 60),
+        actorRole: String(e.actorRole || "Employé").slice(0, 20),
+        createdAt: clampNum(e.createdAt, 0, Date.now())
+      }));
+      return clean;
+    }
+
+    function validateLogoFile(file) {
+      if (!file) return "Aucun fichier";
+      if (!ALLOWED_LOGO_MIME.has(file.type)) return "Format autorisé : PNG, JPG ou WEBP";
+      if (file.size > MAX_LOGO_BYTES) return "Logo trop lourd (max 600 Ko)";
+      return null;
+    }
+
+    const saveGoogleAccountCache = u => { if (u && u.uid) { try { localStorage.setItem(ACCOUNT_CACHE_KEY, JSON.stringify({ uid: u.uid, email: u.email || "", displayName: u.displayName || "", updatedAt: Date.now() })); } catch (e) { recordDiagnostic("CACHE_ACC", e); } } };
+    const loadGoogleAccountCache = () => { const a = safeParse(localStorage.getItem(ACCOUNT_CACHE_KEY), null); return a && a.uid ? a : null; };
+    const clearGoogleAccountCache = () => { try { localStorage.removeItem(ACCOUNT_CACHE_KEY); } catch (e) { recordDiagnostic("CLEAR_ACC", e); } };
+
+    window.evaluateLicense = (u = {}, isAdmin = false) => {
+      if (isAdmin) return { active: true, kind: "lifetime", expiresAt: null, daysLeft: null, source: "admin" };
+      if (!u || !u.isPro) return { active: false, kind: u && u.proExpiresAt ? "expired" : "trial", expiresAt: u && u.proExpiresAt || null, daysLeft: 0, source: "self" };
+      const exp = clampNum(u.proExpiresAt, 0, 0);
+      if (!exp) return { active: true, kind: "lifetime", expiresAt: null, daysLeft: null, source: "self" };
+      const diff = exp - Date.now();
+      if (diff <= 0) return { active: false, kind: "expired", expiresAt: exp, daysLeft: 0, source: "self" };
+      return { active: true, kind: "timed", expiresAt: exp, daysLeft: Math.max(1, Math.ceil(diff / 86400000)), source: "self" };
+    };
+
+    function loadCachedLicense(uid, shopId) {
+      if (!uid) return null;
+      const all = safeParse(localStorage.getItem(LIC_CACHE_KEY), {});
+      const entry = all && all[`${uid}__${shopId || "local"}`];
+      if (!entry || !entry.license) return null;
+      const lic = entry.license;
+      if (lic.kind === "timed" && lic.expiresAt && Date.now() > Number(lic.expiresAt)) return null;
+      return { ...lic, cachedOffline: true };
+    }
+    function saveCachedLicense(uid, shopId, license) {
+      if (!uid || !license) return;
+      const all = safeParse(localStorage.getItem(LIC_CACHE_KEY), {});
+      all[`${uid}__${shopId || "local"}`] = { license, savedAt: Date.now() };
+      try { localStorage.setItem(LIC_CACHE_KEY, JSON.stringify(all)); } catch (e) { recordDiagnostic("CACHE_LIC", e); }
+    }
+
+    const cachedAcc = loadGoogleAccountCache();
+    const savedLogo = localStorage.getItem(LOGO_KEY);
+    window.appState = {
+      lang: localStorage.getItem("lafia_lang") || "fr", user: cachedAcc, cachedAccount: cachedAcc,
+      shopId: null, ownShopId: null, shopData: null,
+      isPro: false, ownLicense: { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" },
+      ownerLicense: null, license: { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" },
+      isAdmin: false, logoDataUrl: isSafeImageSrc(savedLogo) ? savedLogo : DEFAULT_LOGO,
+      products: localStore.products, sales: localStore.sales, saleEvents: localStore.saleEvents, credits: localStore.credits, creditPayments: localStore.creditPayments,
+      repairs: localStore.repairs, clients: localStore.clients, expenses: localStore.expenses, shifts: localStore.shifts, audit: localStore.audit, imports: localStore.imports,
+      cart: [], stockFilter: "", catFilter: "all", lowOnly: false, outOnly: false, stockListOpen: true, periodDays: "all",
+      evtFilter: "all", unseenCancelCount: 0, seenEventIds: new Set(),
+      selectedPlan: "1m", pricing: { price1m: 5000, price6m: 25000, priceVie: 50000 }, paymentMeta: {}, busyKeys: new Set()
+    };
+
+    window.getMemberDisplayName = (uid, fallbackEmail = "") => {
+      const sd = window.appState.shopData || {};
+      const names = sd.memberNames || {};
+      const map = sd.memberMap || {};
+      const custom = uid && names[uid] ? String(names[uid]).trim() : "";
+      if (custom) return custom;
+      if (uid && sd.ownerUid === uid) return "Patron";
+      if (uid && map[uid]) return String(map[uid]).split("@")[0];
+      if (fallbackEmail) return String(fallbackEmail).split("@")[0];
+      return uid ? String(uid).slice(0, 6) : "Boutique";
+    };
+
+    window.getSaleSellerLabel = s => {
+      const sd = window.appState.shopData || {};
+      const names = sd.memberNames || {};
+      if (s && s.soldByUid && names[s.soldByUid]) return String(names[s.soldByUid]).trim();
+      if (s && s.soldByName) return String(s.soldByName).trim();
+      if (s && s.soldByEmail) return String(s.soldByEmail).split("@")[0];
+      return "Boutique";
+    };
+
+    window.switchStoreShop = shopId => { localStore = loadStoreForShop(shopId); window.appState.shopId = shopId; ALLOWED_STORE_KEYS.forEach(k => { window.appState[k] = localStore[k]; }); };
+    window.addEventListener("error", e => { e.preventDefault(); recordDiagnostic("ERR", e.error || e.message); });
+    window.addEventListener("unhandledrejection", e => { e.preventDefault(); recordDiagnostic("PROMISE", e.reason); });
+
+    function sanitizeDataSilently() {
+      const activeShop = window.appState.shopId;
+      (window.appState.products || []).forEach(p => { if (p && typeof p === "object") { p.stock = clampNum(p.stock, 0, 0); p.price = clampNum(p.price, 0, 0); p.cost = clampNum(p.cost, 0, 0); p.minStock = clampNum(p.minStock, 0, 3); } });
+      const seen = new Set();
+      offlineQueue = offlineQueue.filter(op => {
+        if (!op || typeof op !== "object" || !op.col) return false;
+        if (activeShop && op.shopId && op.shopId !== activeShop) return true;
+        const key = op.clientOpId || `${op.col}_${op.id || ""}_${op.at || 0}`;
+        if (seen.has(key)) return false; seen.add(key); return true;
+      });
+      saveQueue();
+    }
+
+    const I18N = {
+      fr: {
+        speakMsg: "Lafia Boutique 11.20.", online: "🟢 En ligne", offline: "🔴 Hors ligne", queuePrefix: "File d'attente",
+        tabs: { vente: "Vente", calendrier: "Calendrier", stock: "Stock", credit: "Crédit", sav: "SAV", clients: "Clients", reappro: "Réappro", depenses: "Charges", bilan: "Bilan", team: "Équipe", pro: "Licence", admin: "Admin" },
+        annexe: { shopLocal: "Boutique locale", noUser: "Non connecté", trialLimit: "Limite essai 10 ventes", synced: "Synchro OK", queueCleared: "File vidée", lowStock: "STOCK BAS" }
+      },
+      en: {
+        speakMsg: "Lafia Boutique 11.20.", online: "🟢 Online", offline: "🔴 Offline", queuePrefix: "Queue",
+        tabs: { vente: "Sales", calendrier: "Calendar", stock: "Stock", credit: "Credit", sav: "Repair", clients: "Clients", reappro: "Restock", depenses: "Expenses", bilan: "Report", team: "Team", pro: "License", admin: "Admin" },
+        annexe: { shopLocal: "Local shop", noUser: "Signed out", trialLimit: "10-sale trial limit", synced: "Synced", queueCleared: "Queue cleared", lowStock: "LOW STOCK" }
+      },
+      bm: {
+        speakMsg: "Lafia Boutique 11.20.", online: "🟢 A bɛ baara la", offline: "🔴 A tɛ baara la", queuePrefix: "Makɔnɔ",
+        tabs: { vente: "Feere", calendrier: "Tile", stock: "Jirafɛ", credit: "Juru", sav: "Dilanni", clients: "Sancɛw", reappro: "Dafali", depenses: "Musaka", bilan: "Jate", team: "Jɛkulu", pro: "Yamaruya", admin: "Kuntigi" },
+        annexe: { shopLocal: "Butiki kɔnɔ", noUser: "Ma don", trialLimit: "Feere 10 dɔrɔn", synced: "A ladonna", queueCleared: "Makɔnɔ bɔra", lowStock: "JIRAFƐ DƆGƆYARA" }
+      }
+    };
+    const getI18n = () => I18N[window.appState.lang] || I18N.fr;
+
+    function applyLang() {
+      const lang = I18N[window.appState.lang] ? window.appState.lang : "fr", d = getI18n();
+      document.documentElement.lang = lang === "bm" ? "fr" : lang;
+      document.querySelectorAll(".lang-btn").forEach(b => b.classList.toggle("active", b.dataset.lang === lang));
+      document.querySelectorAll("#mainTabs .tab-btn").forEach(btn => { const lbl = btn.querySelectorAll("span")[1]; if (lbl && d.tabs[btn.dataset.tab]) lbl.textContent = d.tabs[btn.dataset.tab]; });
+      renderSyncBar();
+    }
+
+    const splashImg = document.getElementById("splashImg");
+    const splashCandidates = [isSafeImageSrc(savedLogo) ? savedLogo : null, "./IMG_7129.png"].filter(Boolean);
+    let splashIdx = 0;
+    function setSplashSource() {
+      if (!splashImg) return;
+      while (splashIdx < splashCandidates.length) {
+        const cand = splashCandidates[splashIdx++];
+        if (cand) { splashImg.src = cand; return; }
+      }
+      splashImg.style.display = "none";
+    }
+    splashImg?.addEventListener("error", setSplashSource);
+
+    let splashTimer = null;
+    function triggerSplash() {
+      const sp = document.getElementById("splashScreen");
+      if (!sp) return;
+      splashIdx = 0;
+      if (splashImg) splashImg.style.display = "block";
+      setSplashSource();
+      clearTimeout(splashTimer);
+      sp.classList.remove("fade-out", "hidden");
+      splashTimer = setTimeout(() => { sp.classList.add("fade-out"); splashTimer = setTimeout(() => sp.classList.add("hidden"), 350); }, 1600);
+    }
+    triggerSplash();
+    window.addEventListener("pageshow", triggerSplash);
+
+    const sideDrawer = document.getElementById("sideDrawer"), sideBackdrop = document.getElementById("sideDrawerBackdrop");
+    const openDrawer = () => { sideDrawer.classList.remove("hidden"); sideBackdrop.classList.remove("hidden"); };
+    const closeDrawer = () => { sideDrawer.classList.add("hidden"); sideBackdrop.classList.add("hidden"); };
+    document.getElementById("sideMenuBtn").addEventListener("click", openDrawer);
+    document.getElementById("closeSideDrawerBtn").addEventListener("click", closeDrawer);
+    sideBackdrop.addEventListener("click", closeDrawer);
+
+    const photoModal = document.getElementById("photoCompareModal"), photoMain = document.getElementById("photoCompareMain");
+    let photoZoomed = false;
+    function openPhotoCompare(initialSrc) {
+      const current = isSafeImageSrc(window.appState.logoDataUrl) ? window.appState.logoDataUrl : DEFAULT_LOGO;
+      document.getElementById("thumbCurrentLogo").src = current; document.getElementById("thumbRefLogo").src = DEFAULT_LOGO;
+      photoMain.src = isSafeImageSrc(initialSrc) ? initialSrc : current; photoZoomed = false; photoMain.style.transform = "scale(1)";
+      photoModal.classList.remove("hidden");
+    }
+    document.getElementById("brandLogo").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("adminLogoPreview").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("closePhotoModalBtn").addEventListener("click", () => photoModal.classList.add("hidden"));
+    photoModal.addEventListener("click", e => { if (e.target === photoModal) photoModal.classList.add("hidden"); });
+    document.getElementById("photoZoomBtn").addEventListener("click", () => { photoZoomed = !photoZoomed; photoMain.style.transform = photoZoomed ? "scale(1.6)" : "scale(1)"; });
+    document.getElementById("pickCurrentLogo").addEventListener("click", () => openPhotoCompare(window.appState.logoDataUrl || DEFAULT_LOGO));
+    document.getElementById("pickRefLogo").addEventListener("click", () => openPhotoCompare(DEFAULT_LOGO));
+    document.getElementById("useRefAsLogoBtn").addEventListener("click", () => { localStorage.removeItem(LOGO_KEY); window.applyLogoView(DEFAULT_LOGO); if (window.fbSaveConfig) window.fbSaveConfig({ logoDataUrl: "" }); photoModal.classList.add("hidden"); window.showToast("Exemple appliqué"); });
+    document.getElementById("resetLogoBtn").addEventListener("click", () => { localStorage.removeItem(LOGO_KEY); window.applyLogoView(DEFAULT_LOGO); if (window.fbSaveConfig) window.fbSaveConfig({ logoDataUrl: "" }); window.showToast("Logo réinitialisé"); });
+
+    document.getElementById("adminLogoInput").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      const err = validateLogoFile(file);
+      if (err) return window.showToast(err);
+      const reader = new FileReader();
+      reader.onload = () => {
+        const res = String(reader.result || "");
+        if (!isSafeImageSrc(res)) return window.showToast("Image invalide");
+        try { localStorage.setItem(LOGO_KEY, res); } catch (ex) { return recordDiagnostic("LOGO", ex); }
+        window.applyLogoView(res);
+        if (window.fbSaveConfig) window.fbSaveConfig({ logoDataUrl: res });
+        window.showToast("Logo mis à jour");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.querySelectorAll("[data-jump-tab]").forEach(btn => btn.addEventListener("click", () => { document.querySelector(`#mainTabs .tab-btn[data-tab="${btn.dataset.jumpTab}"]`)?.click(); closeDrawer(); }));
+
+    function enqueueOp(op) {
+      const clientOpId = op.clientOpId || ("op_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7));
+      if (offlineQueue.some(x => x.clientOpId === clientOpId)) return;
+      offlineQueue.push({ ...op, clientOpId, shopId: window.appState.shopId || null, at: Date.now() }); saveQueue(); renderSyncBar();
+    }
+    function renderSyncBar() {
+      const bar = document.getElementById("syncBar"), d = getI18n();
+      bar.classList.toggle("offline", !navigator.onLine);
+      document.getElementById("syncStatusText").textContent = `${navigator.onLine ? d.online : d.offline} • ${d.queuePrefix} : ${offlineQueue.length}`;
+    }
+    window.addEventListener("online", () => { renderSyncBar(); if (window.flushOfflineQueue) window.flushOfflineQueue(true); });
+    window.addEventListener("offline", () => { renderSyncBar(); if (window.recomputeEffectiveLicense) window.recomputeEffectiveLicense(); if (window.renderApp) window.renderApp(); });
+    document.getElementById("clearQueueBtn").addEventListener("click", async () => {
+      if (!offlineQueue.length) return;
+      const res = await askConfirm("Vider la file", "Supprimer les opérations en attente sur cet appareil ?");
+      if (!res.ok) return;
+      offlineQueue = []; saveQueue(); renderSyncBar(); window.showToast(getI18n().annexe.queueCleared);
+    });
+
+    async function runWithLock(key, fn) { if (window.appState.busyKeys.has(key)) return; window.appState.busyKeys.add(key); try { return await fn(); } finally { window.appState.busyKeys.delete(key); } }
+    function playChorus(mode = "chime") {
+      if (navigator.vibrate) navigator.vibrate(mode === "siren" ? [180, 70, 180] : [40]);
+      try { const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return; const ctx = new Ctx(); const osc = ctx.createOscillator(); const gain = ctx.createGain(); osc.frequency.value = mode === "siren" ? 659 : 440; gain.gain.value = 0.02; osc.connect(gain); gain.connect(ctx.destination); osc.start(); osc.stop(ctx.currentTime + 0.14); setTimeout(() => ctx.close().catch(() => {}), 300); } catch (e) { recordDiagnostic("AUDIO", e); }
+    }
+    window.playChorus = playChorus;
+
+    const renderLogo = (el, src) => {
+      if (!el) return;
+      if (!isSafeImageSrc(src)) { el.textContent = "LB"; return; }
+      el.innerHTML = `<img src="${escapeHtml(src)}" alt="Logo" decoding="async" onerror="this.parentElement.textContent='LB';" />`;
+    };
+    window.applyLogoView = src => {
+      window.appState.logoDataUrl = isSafeImageSrc(src) ? src : DEFAULT_LOGO;
+      ["brandLogo", "adminLogoPreview"].forEach(id => renderLogo(document.getElementById(id), window.appState.logoDataUrl));
+      if (splashImg && isSafeImageSrc(window.appState.logoDataUrl)) splashImg.src = window.appState.logoDataUrl;
+    };
+
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active")); btn.classList.add("active");
+      document.querySelectorAll("main section").forEach(s => s.classList.add("hidden"));
+      const t = document.getElementById("tab-" + btn.dataset.tab); if (t) t.classList.remove("hidden");
+    }));
+
+    // Scanner SKU (BarcodeDetector + saisie manuelle)
+    let scannerStream = null, scannerTimer = null;
+    function stopScanner() {
+      clearInterval(scannerTimer); scannerTimer = null;
+      if (scannerStream) { scannerStream.getTracks().forEach(t => t.stop()); scannerStream = null; }
+      document.getElementById("scannerModal").classList.add("hidden");
+    }
+    function applyScannedSku(code) {
+      const clean = String(code || "").trim().toLowerCase();
+      if (!clean) return;
+      const found = (window.appState.products || []).find(p => String(p.sku || "").toLowerCase() === clean || String(p.name || "").toLowerCase().includes(clean));
+      if (found) {
+        document.getElementById("saleProduct").value = found.id;
+        updateSalePreview();
+        window.showToast(`Sélectionné : ${found.name}`);
+      } else {
+        window.showToast(`SKU introuvable : ${code}`);
+      }
+      stopScanner();
+    }
+    document.getElementById("scanBarcodeBtn").addEventListener("click", async () => {
+      document.getElementById("scannerModal").classList.remove("hidden");
+      document.getElementById("manualSkuInput").value = "";
+      const video = document.getElementById("scannerVideo");
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        try {
+          scannerStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } });
+          video.srcObject = scannerStream;
+          if ("BarcodeDetector" in window) {
+            const detector = new BarcodeDetector({ formats: ["qr_code", "ean_13", "code_128", "upc_a"] });
+            scannerTimer = setInterval(async () => {
+              try {
+                const codes = await detector.detect(video);
+                if (codes && codes.length && codes[0].rawValue) applyScannedSku(codes[0].rawValue);
+              } catch (e) {}
+            }, 400);
+          }
+        } catch (e) { window.showToast("Caméra indisponible, utilisez le SKU manuel"); }
+      }
+    });
+    document.getElementById("closeScannerBtn").addEventListener("click", stopScanner);
+    document.getElementById("applyManualSkuBtn").addEventListener("click", () => applyScannedSku(document.getElementById("manualSkuInput").value));
+
+    const toggleBtn = document.getElementById("toggleStockListBtn"), listWrap = document.getElementById("stockListWrap");
+    const syncListWrap = () => { listWrap.classList.toggle("hidden", !window.appState.stockListOpen); toggleBtn.textContent = window.appState.stockListOpen ? "Masquer" : "Afficher"; };
+    toggleBtn.addEventListener("click", () => { window.appState.stockListOpen = !window.appState.stockListOpen; syncListWrap(); });
+    document.querySelectorAll("#catChips .chip").forEach(chip => chip.addEventListener("click", () => { window.appState.catFilter = chip.dataset.cat; document.querySelectorAll("#catChips .chip").forEach(c => c.classList.toggle("active", c === chip)); window.renderApp(); }));
+    let searchTimer = null;
+    document.getElementById("stockSearch").addEventListener("input", e => { clearTimeout(searchTimer); const val = e.target.value.trim().toLowerCase(); searchTimer = setTimeout(() => { window.appState.stockFilter = val; window.renderApp(); }, 100); });
+    document.getElementById("lowOnlyBtn").addEventListener("click", e => { window.appState.lowOnly = !window.appState.lowOnly; e.target.classList.toggle("btn-red", window.appState.lowOnly); window.renderApp(); });
+    document.getElementById("outOnlyBtn").addEventListener("click", e => { window.appState.outOnly = !window.appState.outOnly; e.target.classList.toggle("btn-red", window.appState.outOnly); window.renderApp(); });
+    document.getElementById("bellBtn").addEventListener("click", () => document.getElementById("notifPanel").classList.toggle("hidden"));
+    document.getElementById("testAlarmBtn").addEventListener("click", () => playChorus("chime"));
+    document.getElementById("alarmBeepBtn").addEventListener("click", () => playChorus("siren"));
+    document.getElementById("enableNotifBtn").addEventListener("click", async () => { if ("Notification" in window) { const p = await Notification.requestPermission().catch(() => "denied"); window.showToast(p === "granted" ? "Alertes OK" : "Refusé"); } });
+    document.getElementById("speakGuideBtn").addEventListener("click", () => { try { if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(getI18n().speakMsg); u.lang = "fr-FR"; window.speechSynthesis.speak(u); } } catch (e) { recordDiagnostic("TTS", e); } });
+    document.querySelectorAll("#periodChips .chip").forEach(chip => chip.addEventListener("click", () => { window.appState.periodDays = chip.dataset.days; document.querySelectorAll("#periodChips .chip").forEach(c => c.classList.toggle("active", c === chip)); window.renderApp(); }));
+    document.querySelectorAll("#saleEventFilterChips .chip").forEach(chip => chip.addEventListener("click", () => { window.appState.evtFilter = chip.dataset.evtFilter; document.querySelectorAll("#saleEventFilterChips .chip").forEach(c => c.classList.toggle("active", c === chip)); window.renderApp(); }));
+    document.getElementById("viewSaleEventsBtn").addEventListener("click", () => { window.appState.unseenCancelCount = 0; window.appState.evtFilter = "cancel"; document.querySelectorAll("#saleEventFilterChips .chip").forEach(c => c.classList.toggle("active", c.dataset.evtFilter === "cancel")); document.querySelector('#mainTabs .tab-btn[data-tab="bilan"]')?.click(); window.renderApp(); });
+    document.getElementById("ackSaleEventsBtn").addEventListener("click", () => { window.appState.unseenCancelCount = 0; window.renderApp(); });
+
+    const notifiedUserExpiryKeys = new Set();
+    function syncUserLicenseExpiryWarning() {
+      const banner = document.getElementById("licenseExpiryBanner"), textEl = document.getElementById("licenseExpiryText"), renewBtn = document.getElementById("renewLicenseBannerBtn");
+      const lic = window.appState.license, user = window.appState.user;
+      if (renewBtn && !renewBtn.dataset.bound) { renewBtn.dataset.bound = "1"; renewBtn.addEventListener("click", () => document.querySelector('#mainTabs .tab-btn[data-tab="pro"]')?.click()); }
+      if (!banner || !textEl) return;
+
+      if (lic && lic.active && lic.kind === "timed" && Number(lic.daysLeft) <= 7) {
+        const days = Math.max(1, Number(lic.daysLeft));
+        const expStr = lic.expiresAt ? new Date(Number(lic.expiresAt)).toLocaleDateString("fr-FR") : "";
+        const msg = lic.source === "shop_owner" ? `⏳ La licence PRO de la boutique expire dans ${days} j${expStr ? ` (${expStr})` : ""}.` : `⏳ Votre licence PRO expire dans ${days} j${expStr ? ` (${expStr})` : ""}.`;
+        textEl.textContent = msg;
+        banner.style.background = days <= 2 ? "#fef2f2" : "#fffbeb"; banner.style.color = days <= 2 ? "#991b1b" : "#92400e"; banner.style.borderColor = days <= 2 ? "#ef4444" : "#f59e0b";
+        banner.classList.remove("hidden");
+        const key = `${user?.uid || "local"}_${lic.expiresAt || ""}_${days <= 1 ? "1d" : days <= 3 ? "3d" : "7d"}`;
+        if (!notifiedUserExpiryKeys.has(key)) { notifiedUserExpiryKeys.add(key); window.showToast(msg); playChorus("chime"); }
+        return;
+      }
+      if (lic && lic.kind === "expired") {
+        textEl.textContent = "⛔ Licence PRO expirée : passez sur l'onglet Licence pour renouveler.";
+        banner.style.background = "#fef2f2"; banner.style.color = "#991b1b"; banner.style.borderColor = "#ef4444";
+        banner.classList.remove("hidden"); return;
+      }
+      banner.classList.add("hidden");
+    }
+
+    function updateSalePreview() {
+      const prodId = document.getElementById("saleProduct").value, qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1)), disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+      const p = window.appState.products.find(x => x.id === prodId);
+      document.getElementById("saleTotalPreview").textContent = fmt(Math.max(0, (p ? clampNum(p.price, 0, 0) : 0) * qty - disc));
+    }
+    ["saleProduct", "saleQty", "saleDiscount"].forEach(id => { document.getElementById(id).addEventListener("input", updateSalePreview); document.getElementById(id).addEventListener("change", updateSalePreview); });
+    document.getElementById("addToCartBtn").addEventListener("click", () => {
+      const prodId = document.getElementById("saleProduct").value, qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1)), disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+      const p = window.appState.products.find(x => x.id === prodId); if (!p || qty > clampNum(p.stock, 0, 0)) return window.showToast("Stock insuffisant");
+      window.appState.cart.push({ prodId: p.id, name: p.name, qty, price: clampNum(p.price, 0, 0), cost: clampNum(p.cost, 0, 0), discount: disc }); window.renderApp();
+    });
+    document.getElementById("clearCartBtn").addEventListener("click", () => { window.appState.cart = []; window.renderApp(); });
+    window.removeCartItem = i => { window.appState.cart.splice(i, 1); window.renderApp(); };
+
+    document.getElementById("creditSaleBtn").addEventListener("click", () => runWithLock("credit_sale", async () => {
+      const prodId = document.getElementById("saleProduct").value, qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1)), disc = clampNum(document.getElementById("saleDiscount").value, 0, 0);
+      const clientName = document.getElementById("saleClientName").value.trim(), clientPhone = document.getElementById("saleClientPhone").value.trim();
+      const p = window.appState.products.find(x => x.id === prodId);
+      if (!p || qty > clampNum(p.stock, 0, 0)) return window.showToast("Stock insuffisant");
+      if (!clientName) return window.showToast("Saisissez le nom du client pour le crédit");
+      const total = Math.max(0, clampNum(p.price, 0, 0) * qty - disc);
+      p.stock = Math.max(0, clampNum(p.stock, 0, 0) - qty);
+      localStore.products = window.appState.products;
+      if (window.fbAdjustStock && navigator.onLine) await window.fbAdjustStock(p.id, -qty).catch(() => enqueueOp({ col: "stock_delta", id: p.id, delta: -qty }));
+      const creditItem = { id: "c_" + Date.now(), client: clientName, phone: clientPhone, amount: total, remaining: total, note: `${p.name} ×${qty}`, createdAt: Date.now() };
+      window.appState.credits.unshift(creditItem); localStore.credits = window.appState.credits; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("credits", creditItem).catch(() => enqueueOp({ col: "credits", item: creditItem }));
+      upsertClientFromSale(clientName, clientPhone, `Crédit : ${p.name}`);
+      pushAudit(`Vente crédit : ${clientName} (${p.name} ×${qty} = ${fmt(total)})`);
+      document.getElementById("saleClientName").value = ""; document.getElementById("saleClientPhone").value = "";
+      window.renderApp(); window.showToast("Ajouté au carnet crédit");
+    }));
+
+    document.getElementById("checkoutCartBtn").addEventListener("click", () => runWithLock("checkout_cart", async () => {
+      if (!window.appState.isPro && window.appState.sales.length >= 10) return window.showToast(getI18n().annexe.trialLimit);
+      const cart = [...window.appState.cart]; if (!cart.length) return;
+      const payment = document.getElementById("salePayment").value, u = window.appState.user, sellerName = window.getMemberDisplayName(u && u.uid, u && u.email);
+      const clName = document.getElementById("saleClientName").value.trim(), clPhone = document.getElementById("saleClientPhone").value.trim();
+      for (const item of cart) {
+        const clientOpId = "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const total = Math.max(0, item.price * item.qty - item.discount);
+        const pRef = window.appState.products.find(x => x.id === item.prodId);
+        const cost = pRef ? clampNum(pRef.cost, 0, 0) : clampNum(item.cost, 0, 0);
+        const profit = total - cost * item.qty;
+        try { if (window.fbCreateSaleTx && navigator.onLine) await window.fbCreateSaleTx(item.prodId, item.qty, payment, item.discount, clientOpId); else throw new Error("offline"); }
+        catch (err) {
+          if (pRef) pRef.stock = Math.max(0, clampNum(pRef.stock, 0, 0) - item.qty);
+          window.appState.sales.push({ id: clientOpId, clientOpId, productId: item.prodId, productName: item.name, qty: item.qty, payment, total, profit, soldByUid: (u && u.uid) || "", soldByEmail: (u && u.email) || "", soldByName: sellerName, source: "direct", createdAt: Date.now() });
+          if (window.fbCreateSaleTx) enqueueOp({ col: "sales", clientOpId, prodId: item.prodId, qty: item.qty, payment, discount: item.discount });
+          localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+        }
+        await recordSaleEvent("sale", { id: clientOpId, productId: item.prodId, productName: item.name, qty: item.qty, payment, total, profit });
+      }
+      if (clName) upsertClientFromSale(clName, clPhone, cart[0].name);
+      window.appState.cart = []; window.renderApp(); window.showToast("Panier encaissé");
+    }));
+
+    const getPlanLabel = plan => plan === "6m" ? "6 mois (renouvelable)" : plan === "vie" ? "À vie" : "1 mois (renouvelable)";
+    function refreshLicenseVerdict() {
+      const plan = window.appState.selectedPlan, amt = clampNum(document.getElementById("selectedLicenseAmount").value, 0, 0), { price1m, price6m, priceVie } = window.appState.pricing;
+      const v = document.getElementById("licenseVerdict"), ref = plan === "6m" ? price6m : plan === "vie" ? priceVie : price1m, ok = amt >= ref && amt > 0;
+      v.textContent = ok ? `Avis : Bon (réf. ${fmt(ref)})` : `Avis : En dessous (${fmt(ref)})`;
+      v.className = "badge " + (ok ? "badge-ok" : "badge-low");
+      window.applyPaymentView(window.appState.paymentMeta);
+    }
+    document.querySelectorAll("#planSelector .plan-card").forEach(card => card.addEventListener("click", () => {
+      window.appState.selectedPlan = card.dataset.plan;
+      document.querySelectorAll("#planSelector .plan-card").forEach(c => c.classList.toggle("active", c === card));
+      const { price1m, price6m, priceVie } = window.appState.pricing;
+      document.getElementById("selectedLicenseAmount").value = window.appState.selectedPlan === "6m" ? price6m : window.appState.selectedPlan === "vie" ? priceVie : price1m;
+      refreshLicenseVerdict();
+    }));
+    document.getElementById("selectedLicenseAmount").addEventListener("input", refreshLicenseVerdict);
+
+    window.applyPaymentView = (d = {}) => {
+      window.appState.paymentMeta = { ...window.appState.paymentMeta, ...d };
+      const meta = window.appState.paymentMeta;
+      const p1 = clampNum(meta.price1m, 0, 5000), p6 = clampNum(meta.price6m, 0, 25000), pv = clampNum(meta.priceVie, 0, 50000);
+      window.appState.pricing = { price1m: p1, price6m: p6, priceVie: pv };
+      document.getElementById("planPrice1m").textContent = fmt(p1); document.getElementById("planPrice6m").textContent = fmt(p6); document.getElementById("planPriceVie").textContent = fmt(pv);
+      document.getElementById("adminPrice1m").value = p1; document.getElementById("adminPrice6m").value = p6; document.getElementById("adminPriceVie").value = pv;
+      if (meta.orangeNum !== undefined) document.getElementById("adminOrangeNum").value = meta.orangeNum || "";
+      if (meta.moovNum !== undefined) document.getElementById("adminMoovNum").value = meta.moovNum || "";
+      if (meta.waveNum !== undefined) document.getElementById("adminWaveNum").value = meta.waveNum || "";
+      if (meta.whatsapp !== undefined) document.getElementById("adminWhatsapp").value = meta.whatsapp || "";
+      if (meta.instructions !== undefined) document.getElementById("adminPayText").value = meta.instructions || "";
+      const amt = clampNum(document.getElementById("selectedLicenseAmount").value, 0, p1);
+      const lines = [`Forfait : ${getPlanLabel(window.appState.selectedPlan)}`, `Montant : ${fmt(amt)}`];
+      if (meta.orangeNum) lines.push("🟠 Orange : " + meta.orangeNum);
+      if (meta.moovNum) lines.push("🟢 Moov : " + meta.moovNum);
+      if (meta.waveNum) lines.push("🔵 Wave : " + meta.waveNum);
+      if (meta.instructions) lines.push(meta.instructions);
+      document.getElementById("paymentInstructions").textContent = lines.join("\n");
+      const waBtn = document.getElementById("whatsappPayLink"), digits = String(meta.whatsapp || "").replace(/\D/g, "");
+      if (digits) { waBtn.href = `https://wa.me/${digits}?text=${encodeURIComponent("LAFIA BOUTIQUE — " + lines.join(" | "))}`; waBtn.classList.remove("hidden"); } else waBtn.classList.add("hidden");
+    };
+    document.getElementById("copyPayBtn").addEventListener("click", async () => { try { await navigator.clipboard.writeText(document.getElementById("paymentInstructions").textContent || ""); window.showToast("Copié"); } catch (e) { recordDiagnostic("COPY", e); } });
+    document.getElementById("copyShopCodeBtn").addEventListener("click", async () => { const code = (window.appState.shopData && window.appState.shopData.inviteCode) || window.appState.shopId; if (code) { try { await navigator.clipboard.writeText(code); window.showToast("Code copié"); } catch (e) { recordDiagnostic("COPY_CODE", e); } } });
+
+    document.getElementById("copyReorderBtn").addEventListener("click", async () => {
+      const low = (window.appState.products || []).filter(p => clampNum(p.stock, 0, 0) <= clampNum(p.minStock, 0, 3));
+      if (!low.length) return window.showToast("Aucun réappro nécessaire");
+      const txt = "Bon de commande LAFIA BOUTIQUE:\n" + low.map(p => `- ${p.name} (stock ${p.stock}, suggéré +${Math.max(5, clampNum(p.minStock, 0, 3) * 2)})`).join("\n");
+      try { await navigator.clipboard.writeText(txt); window.showToast("Bon copié"); } catch (e) { recordDiagnostic("COPY_ORDER", e); }
+    });
+
+    function printReceiptHtml(title, rows) {
+      const area = document.getElementById("printArea");
+      area.innerHTML = `<h2 style="margin:0 0 8px;">LAFIA BOUTIQUE — ${escapeHtml(title)}</h2>` + rows.map(r => `<div style="padding:4px 0;border-bottom:1px dashed #cbd5e1;"><strong>${escapeHtml(r[0])}:</strong> ${escapeHtml(r[1])}</div>`).join("");
+      area.classList.remove("hidden"); window.print(); setTimeout(() => area.classList.add("hidden"), 400);
+    }
+
+    function exportSalesPdfForDay(dayKey) {
+      const targetKey = dayKey || calState.toDayKey(Date.now());
+      const daySales = (window.appState.sales || [])
+        .filter(s => calState.toDayKey(s.createdAt) === targetKey)
+        .sort((a, b) => clampNum(a.createdAt, 0, 0) - clampNum(b.createdAt, 0, 0));
+      const shopName = (window.appState.shopData && window.appState.shopData.name) || "LAFIA BOUTIQUE";
+      const totalAmt = daySales.reduce((a, s) => a + clampNum(s.total, 0, 0), 0);
+      const totalQty = daySales.reduce((a, s) => a + Math.max(1, clampNum(s.qty, 1, 1)), 0);
+      const totalProfit = daySales.reduce((a, s) => a + getSaleProfit(s, window.appState.products || []), 0);
+      const byPay = {};
+      daySales.forEach(s => { const k = s.payment || "Espèces"; byPay[k] = (byPay[k] || 0) + clampNum(s.total, 0, 0); });
+      const paySummary = Object.keys(byPay).length ? Object.entries(byPay).map(([k, v]) => `${k}: ${fmt(v)}`).join(" • ") : "Aucune";
+      const rowsHtml = daySales.length
+        ? daySales.map(s => {
+            const d = new Date(clampNum(s.createdAt, 0, Date.now()));
+            const hm = Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+            return `<tr><td>${escapeHtml(hm)}</td><td>${escapeHtml(s.productName)}</td><td>${clampNum(s.qty, 1, 1)}</td><td>${escapeHtml(window.getSaleSellerLabel(s))}</td><td>${escapeHtml(s.payment || "Espèces")}</td><td>${escapeHtml(getSaleOriginLabel(s))}</td><td style="text-align:right;font-weight:700;">${escapeHtml(fmt(s.total))}</td></tr>`;
+          }).join("")
+        : `<tr><td colspan="7" style="text-align:center;color:#64748b;">Aucune vente enregistrée pour cette date.</td></tr>`;
+
+      const area = document.getElementById("printArea");
+      area.innerHTML = `
+        <h2 style="margin:0 0 4px;">${escapeHtml(shopName)} — PDF des ventes du jour</h2>
+        <div style="font-size:12px;color:#475569;margin-bottom:10px;">Date : <strong>${escapeHtml(targetKey)}</strong> • Généré le ${escapeHtml(formatDateTime(Date.now()))}</div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:12px;margin-bottom:8px;">
+          <div><strong>Ventes :</strong> ${daySales.length}</div>
+          <div><strong>Articles :</strong> ${totalQty}</div>
+          <div><strong>Total encaissé :</strong> ${escapeHtml(fmt(totalAmt))}</div>
+          ${isOwnerOrAdmin() ? `<div><strong>Bénéfice estimé :</strong> ${escapeHtml(fmt(totalProfit))}</div>` : ""}
+        </div>
+        <div style="font-size:12px;margin-bottom:10px;"><strong>Paiements :</strong> ${escapeHtml(paySummary)}</div>
+        <table class="pdf-table">
+          <thead><tr><th>Heure</th><th>Produit</th><th>Qté</th><th>Vendeur</th><th>Paiement</th><th>Origine</th><th style="text-align:right;">Total</th></tr></thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+      `;
+      area.classList.remove("hidden");
+      window.print();
+      setTimeout(() => area.classList.add("hidden"), 400);
+      window.showToast(`PDF prêt (${targetKey})`);
+    }
+    document.getElementById("exportDayPdfBtn").addEventListener("click", () => exportSalesPdfForDay(calState.toDayKey(Date.now())));
+    document.getElementById("calExportPdfBtn").addEventListener("click", () => exportSalesPdfForDay(calState.selectedKey || calState.toDayKey(Date.now())));
+
+    window.printSaleReceipt = id => { const s = window.appState.sales.find(x => x.id === id); if (s) printReceiptHtml("Ticket", [["Produit", `${s.productName} ×${s.qty}`], ["Vendeur", window.getSaleSellerLabel(s)], ["Origine", getSaleOriginLabel(s)], ["Total", fmt(s.total)], ["Date", formatDateTime(s.createdAt)]]); };
+    window.shareSaleReceipt = id => { const s = window.appState.sales.find(x => x.id === id); if (s) window.open(`https://wa.me/?text=${encodeURIComponent(`LAFIA BOUTIQUE — ${s.productName} ×${s.qty} = ${fmt(s.total)} (${window.getSaleSellerLabel(s)})`)}`, "_blank", "noopener,noreferrer"); };
+
+    const renderCompactSaleCard = (s, clickable = false) => {
+      const d = new Date(clampNum(s.createdAt, 0, Date.now())), hm = Number.isNaN(d.getTime()) ? "" : d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }), seller = window.getSaleSellerLabel(s);
+      const isImported = s && s.source === "import";
+      const srcBadge = `<span class="src-badge ${isImported ? "imported" : ""}">${escapeHtml(isImported ? "Import" : (s.source === "sav" ? "SAV" : "Direct"))}</span>`;
+      return `<div class="sale-item-card" ${clickable ? `onclick="window.inspectSaleFromCalendar('${escapeHtml(s.id)}')" style="cursor:pointer;"` : ""}><div class="sale-meta"><span class="emp-badge">${escapeHtml(seller)}</span>${srcBadge}<span class="sale-title">${escapeHtml(s.productName)} ×${clampNum(s.qty, 1, 1)}</span><span class="sale-sub">${hm} • ${escapeHtml(s.payment || "Espèces")}</span></div><div class="sale-right"><span class="sale-total">${fmt(s.total)}</span><div class="sale-actions-row" onclick="event.stopPropagation();"><button class="btn btn-sm" type="button" title="Ticket" onclick="window.printSaleReceipt('${escapeHtml(s.id)}')">🖨️</button><button class="btn btn-sm btn-green" type="button" title="WhatsApp" onclick="window.shareSaleReceipt('${escapeHtml(s.id)}')">💬</button><button class="btn btn-sm btn-red" type="button" title="Annuler" onclick="window.cancelSale('${escapeHtml(s.id)}')">↩️</button></div></div></div>`;
+    };
+
+    window.renderShopUI = () => {
+      const { shopId, ownShopId, shopData, user } = window.appState, d = getI18n();
+      const badge = document.getElementById("activeShopBadge"), codeEl = document.getElementById("currentShopCode"), rotateBtn = document.getElementById("rotateShopCodeBtn"), backBtn = document.getElementById("backToMyShopBtn"), membersEl = document.getElementById("shopMembersList"), nameInput = document.getElementById("shopNameInput"), roleHint = document.getElementById("memberRoleHint"), sellerBadge = document.getElementById("activeSellerBadge");
+      if (!user || !shopId) {
+        badge.textContent = d.annexe.shopLocal; codeEl.textContent = d.annexe.noUser; rotateBtn.classList.add("hidden"); backBtn.classList.add("hidden");
+        if (roleHint) roleHint.textContent = "Lecture"; if (sellerBadge) sellerBadge.textContent = "Vendeur : Local"; membersEl.textContent = "Connectez-vous avec Google."; return;
+      }
+      const isOwner = Boolean(shopData && shopData.ownerUid === user.uid), isJoined = Boolean(ownShopId && shopId !== ownShopId);
+      badge.textContent = `${(shopData && shopData.name) || "Ma Boutique"} (${isJoined ? "Employé" : "Patron"})`;
+      if (sellerBadge) sellerBadge.textContent = `Vendeur : ${window.getMemberDisplayName(user.uid, user.email)}`;
+      if (roleHint) { roleHint.textContent = isOwner ? "Patron (modifiable)" : "Employé (verrouillé)"; roleHint.className = "badge " + (isOwner ? "badge-ok" : "badge-warn"); }
+      if (nameInput && document.activeElement !== nameInput) nameInput.value = (shopData && shopData.name) || "Ma Boutique";
+      codeEl.textContent = (shopData && shopData.inviteCode) || shopId; rotateBtn.classList.toggle("hidden", !isOwner); backBtn.classList.toggle("hidden", !isJoined);
+      const map = (shopData && shopData.memberMap) || {}, names = (shopData && shopData.memberNames) || {}, members = (shopData && Array.isArray(shopData.members)) ? shopData.members : [user.uid];
+      membersEl.innerHTML = members.map(uid => {
+        const isMemberOwner = shopData && shopData.ownerUid === uid, emailOrUid = map[uid] || uid, assignedName = names[uid] || "";
+        const editControls = isOwner ? `<div class="member-edit-row"><input id="empName_${escapeHtml(uid)}" type="text" maxlength="40" placeholder="Nom affiché sur les ventes (ex: Moussa)" value="${escapeHtml(assignedName)}" /><button class="btn btn-primary btn-sm" type="button" onclick="window.saveEmployeeName('${escapeHtml(uid)}')">Nommer</button></div>` : `<div style="font-size:11.5px;color:#475569;">Nom attribué par le patron : <strong>${escapeHtml(assignedName || emailOrUid)}</strong> (non modifiable)</div>`;
+        return `<div class="member-row"><div class="member-top"><div><strong>${escapeHtml(assignedName || emailOrUid)}</strong><span class="badge ${isMemberOwner ? "badge-info" : "badge-ok"}" style="margin-left:6px;">${isMemberOwner ? "Patron" : "Employé"}</span><div style="font-size:11px;color:#64748b;">${escapeHtml(emailOrUid)}</div></div>${isOwner && uid !== user.uid ? `<button class="btn btn-red btn-sm" type="button" onclick="window.removeShopMember('${escapeHtml(uid)}')">Retirer</button>` : ""}</div>${editControls}</div>`;
+      }).join("");
+    };
+
+    const calState = {
+      pad2: n => String(n).padStart(2, "0"),
+      toDayKey(ts) { const d = new Date(clampNum(ts, 0, Date.now())); return `${d.getFullYear()}-${this.pad2(d.getMonth() + 1)}-${this.pad2(d.getDate())}`; },
+      fromDayKey(key) { const [y, m, d] = String(key).split("-").map(Number); return new Date(y || 2026, (m || 1) - 1, d || 1); },
+      viewYear: new Date().getFullYear(), viewMonth: new Date().getMonth(),
+      selectedKey: null, showAllDaySales: false, searchQuery: "", payFilter: "all", empFilter: "all"
+    };
+    calState.selectedKey = calState.toDayKey(Date.now());
+
+    window.selectCalendarDay = key => { calState.selectedKey = key; calState.showAllDaySales = false; renderSalesCalendar(); };
+    window.toggleCalendarShowAll = () => { calState.showAllDaySales = !calState.showAllDaySales; renderSalesCalendar(); };
+    window.inspectSaleFromCalendar = id => {
+      const s = (window.appState.sales || []).find(x => x.id === id); if (!s) return;
+      const prof = getSaleProfit(s, window.appState.products || []);
+      const rows = [["Produit", `${s.productName} ×${s.qty}`], ["Employé", window.getSaleSellerLabel(s)], ["Origine", getSaleOriginLabel(s)], ["Paiement", s.payment || "Espèces"], ["Total", fmt(s.total)]];
+      if (isOwnerOrAdmin()) rows.push(["Gain estimé", `+${fmt(prof)}`]);
+      rows.push(["Date", formatDateTime(s.createdAt)]);
+      document.getElementById("saleDetailBody").innerHTML = rows.map(r => `<div class="row" style="padding:5px 0;"><span>${escapeHtml(r[0])}</span><strong>${escapeHtml(r[1])}</strong></div>`).join("");
+      document.getElementById("saleDetailModal").classList.remove("hidden");
+    };
+    document.getElementById("closeSaleDetailBtn").addEventListener("click", () => document.getElementById("saleDetailModal").classList.add("hidden"));
+    document.getElementById("calPrevMonthBtn").addEventListener("click", () => { calState.viewMonth -= 1; if (calState.viewMonth < 0) { calState.viewMonth = 11; calState.viewYear -= 1; } calState.showAllDaySales = false; renderSalesCalendar(); });
+    document.getElementById("calNextMonthBtn").addEventListener("click", () => { calState.viewMonth += 1; if (calState.viewMonth > 11) { calState.viewMonth = 0; calState.viewYear += 1; } calState.showAllDaySales = false; renderSalesCalendar(); });
+    document.getElementById("calTodayBtn").addEventListener("click", () => { const t = new Date(); calState.viewYear = t.getFullYear(); calState.viewMonth = t.getMonth(); calState.selectedKey = calState.toDayKey(t.getTime()); calState.showAllDaySales = false; renderSalesCalendar(); });
+    document.getElementById("calSearchInput").addEventListener("input", e => { calState.searchQuery = e.target.value.trim().toLowerCase(); renderSalesCalendar(); });
+    document.getElementById("calEmpFilter").addEventListener("change", e => { calState.empFilter = e.target.value; renderSalesCalendar(); });
+    document.getElementById("calPayFilter").addEventListener("change", e => { calState.payFilter = e.target.value; renderSalesCalendar(); });
+
+    function renderSalesCalendar() {
+      const grid = document.getElementById("calDaysGrid"), label = document.getElementById("calMonthLabel"), badge = document.getElementById("calMonthTotalBadge"), titleEl = document.getElementById("calSelectedTitle"), summaryEl = document.getElementById("calSelectedSummary"), listEl = document.getElementById("calDaySalesList"), empSelect = document.getElementById("calEmpFilter");
+      if (!grid || !listEl) return;
+      const sales = Array.isArray(window.appState.sales) ? window.appState.sales : [];
+      const sellers = Array.from(new Set(sales.map(s => window.getSaleSellerLabel(s)).filter(Boolean)));
+      if (empSelect) {
+        const prevEmp = empSelect.value;
+        empSelect.innerHTML = `<option value="all">Tous employés</option>` + sellers.map(n => `<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+        if (sellers.includes(prevEmp)) empSelect.value = prevEmp;
+        calState.empFilter = empSelect.value;
+      }
+      const byDay = new Map();
+      sales.forEach(s => { const k = calState.toDayKey(s.createdAt); if (!byDay.has(k)) byDay.set(k, []); byDay.get(k).push(s); });
+      label.textContent = new Date(calState.viewYear, calState.viewMonth, 1).toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      const firstDow = (new Date(calState.viewYear, calState.viewMonth, 1).getDay() + 6) % 7, daysInMonth = new Date(calState.viewYear, calState.viewMonth + 1, 0).getDate();
+      let monthTotal = 0, monthCount = 0;
+      const cells = Array.from({ length: firstDow }, () => `<div></div>`);
+      for (let day = 1; day <= daysInMonth; day++) {
+        const key = `${calState.viewYear}-${calState.pad2(calState.viewMonth + 1)}-${calState.pad2(day)}`, daySales = byDay.get(key) || [], sum = daySales.reduce((a, x) => a + clampNum(x.total, 0, 0), 0);
+        monthTotal += sum; monthCount += daySales.length;
+        const shortAmt = sum >= 1e6 ? (sum / 1e6).toFixed(1).replace(".", ",") + "M" : sum >= 1e3 ? Math.round(sum / 1e3) + "k" : (sum > 0 ? String(sum) : "");
+        cells.push(`<button type="button" class="cal-day ${daySales.length ? "has-sales" : ""} ${key === calState.selectedKey ? "selected" : ""}" onclick="window.selectCalendarDay('${key}')"><span>${day}</span><span class="cal-day-amt">${daySales.length ? `${daySales.length}v•${escapeHtml(shortAmt)}` : "—"}</span></button>`);
+      }
+      grid.innerHTML = cells.join(""); badge.textContent = `${monthCount}v • ${fmt(monthTotal)}`;
+      const selSales = (byDay.get(calState.selectedKey) || []).filter(s => {
+        const seller = window.getSaleSellerLabel(s);
+        if (calState.empFilter !== "all" && seller !== calState.empFilter) return false;
+        if (calState.payFilter !== "all" && (s.payment || "Espèces") !== calState.payFilter) return false;
+        if (calState.searchQuery && !`${s.productName || ""} ${seller} ${s.soldByEmail || ""}`.toLowerCase().includes(calState.searchQuery)) return false;
+        return true;
+      }).sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0));
+      const visible = calState.showAllDaySales ? selSales : selSales.slice(0, CAL_SALES_LIMIT);
+      titleEl.textContent = calState.fromDayKey(calState.selectedKey).toLocaleDateString("fr-FR", { weekday: "short", day: "numeric", month: "short" });
+      summaryEl.textContent = selSales.length ? `${visible.length}/${selSales.length} • ${fmt(selSales.reduce((a, x) => a + clampNum(x.total, 0, 0), 0))}` : "Aucune vente.";
+      const toggleHtml = selSales.length > CAL_SALES_LIMIT ? `<div style="margin-top:6px;text-align:center;"><button class="btn btn-sm" type="button" onclick="window.toggleCalendarShowAll()">${calState.showAllDaySales ? "Réduire" : `Voir tout (${selSales.length})`}</button></div>` : "";
+      listEl.innerHTML = visible.length ? visible.map(s => renderCompactSaleCard(s, true)).join("") + toggleHtml : `<p style="color:#64748b;margin:2px 0;font-size:12px;">Touchez un jour en bleu.</p>`;
+    }
+
+    function renderSaleEventsPanel(events = []) {
+      const box = document.getElementById("saleEventsList"), banner = document.getElementById("saleCancelBanner"), bannerText = document.getElementById("saleCancelBannerText");
+      const sorted = [...(events || [])].sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0));
+      const cancels = sorted.filter(e => e.action === "cancel");
+      const unseen = clampNum(window.appState.unseenCancelCount, 0, 0);
+      if (banner && bannerText) {
+        if (unseen > 0 && cancels.length) {
+          const last = cancels[0];
+          bannerText.textContent = `🚨 ${unseen} annulation(s) signalée(s) — Dernière : ${last.actorRole || "Employé"} (${last.actorName || last.actorEmail || "—"}) a annulé ${last.productName} ×${last.qty} (${fmt(last.total)}) à ${formatDateTime(last.createdAt)}`;
+          banner.classList.remove("hidden");
+        } else {
+          banner.classList.add("hidden");
+        }
+      }
+      if (!box) return;
+      const filter = window.appState.evtFilter || "all";
+      const filtered = sorted.filter(e => filter === "all" ? true : e.action === filter).slice(0, 20);
+      if (!filtered.length) { box.innerHTML = `<div style="color:#64748b;font-size:12px;">Aucun signalement pour ce filtre.</div>`; return; }
+      box.innerHTML = filtered.map(e => {
+        const isCancel = e.action === "cancel";
+        const who = `${e.actorName || e.actorEmail || "Boutique"} (${e.actorRole || "Employé"})`;
+        const emailPart = e.actorEmail ? ` • ${e.actorEmail}` : "";
+        const reasonPart = e.reason ? `<div style="font-size:11px;color:#881337;font-weight:700;">Motif : ${escapeHtml(e.reason)}</div>` : "";
+        return `<div class="evt-row ${isCancel ? "cancel" : "sale"}"><div><span class="badge ${isCancel ? "badge-low" : "badge-ok"}">${isCancel ? "↩️ ANNULÉ" : "✅ VENTE"}</span> <strong>${escapeHtml(who)}</strong> <span style="color:#475569;font-size:11px;">${escapeHtml(emailPart)}</span><div style="margin-top:2px;">${escapeHtml(e.productName)} ×${clampNum(e.qty, 1, 1)} — <strong>${fmt(e.total)}</strong> (${escapeHtml(e.payment || "Espèces")})</div>${reasonPart}</div><span style="font-size:11px;color:#64748b;">${escapeHtml(formatDateTime(e.createdAt))}</span></div>`;
+      }).join("");
+    }
+
+    function renderImportsHistory(imports = []) {
+      const box = document.getElementById("importsHistoryList"), badge = document.getElementById("importsCountBadge");
+      const list = Array.isArray(imports) ? imports : [];
+      if (badge) badge.textContent = String(list.length);
+      if (!box) return;
+      if (!list.length) { box.innerHTML = `<div style="color:#64748b;font-size:12px;">Aucun fichier JSON importé pour l'instant.</div>`; return; }
+      box.innerHTML = list.slice(0, 12).map(imp => `
+        <div class="evt-row">
+          <div>
+            <span class="badge badge-warn">📂 IMPORT</span>
+            <strong>${escapeHtml(imp.fileName || "backup.json")}</strong>
+            <div style="font-size:11.5px;color:#475569;margin-top:2px;">
+              ${clampNum(imp.salesCount, 0, 0)} vente(s) • ${clampNum(imp.productsCount, 0, 0)} produit(s) • Par ${escapeHtml(imp.by || "Boutique")}
+            </div>
+          </div>
+          <span style="font-size:11px;color:#64748b;">${escapeHtml(formatDateTime(imp.importedAt))}</span>
+        </div>
+      `).join("");
+    }
+
+    // SAV actions
+    const SAV_STATUSES = ["En cours", "Pièce commandée", "Prêt", "Livré"];
+    window.setSavStatus = async (id, status) => {
+      const r = (window.appState.repairs || []).find(x => x.id === id); if (!r) return;
+      r.status = SAV_STATUSES.includes(status) ? status : "En cours";
+      localStore.repairs = window.appState.repairs; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("repairs", r).catch(() => enqueueOp({ col: "repairs", item: r }));
+      pushAudit(`SAV ${r.model} → ${r.status}`);
+      window.renderApp(); window.showToast(`Statut : ${r.status}`);
+    };
+    window.collectSavBalance = async id => {
+      const r = (window.appState.repairs || []).find(x => x.id === id); if (!r) return;
+      const due = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0));
+      if (due <= 0) return window.showToast("Solde déjà réglé");
+      r.deposit = clampNum(r.price, 0, 0);
+      r.status = "Livré";
+      const u = window.appState.user, sellerName = window.getMemberDisplayName(u && u.uid, u && u.email);
+      const saleObj = { id: "sav_" + Date.now(), productId: "", productName: `SAV ${r.model} (${r.client})`, qty: 1, payment: "Espèces", total: due, profit: due, soldByUid: (u && u.uid) || "", soldByEmail: (u && u.email) || "", soldByName: sellerName, source: "sav", createdAt: Date.now() };
+      window.appState.sales.push(saleObj);
+      localStore.repairs = window.appState.repairs; localStore.sales = window.appState.sales; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { await window.fbSaveDoc("repairs", r).catch(() => {}); await window.fbSaveDoc("sales", saleObj).catch(() => {}); }
+      await recordSaleEvent("sale", saleObj);
+      window.renderApp(); window.showToast(`Solde encaissé : ${fmt(due)}`);
+    };
+    window.printSavTicket = id => {
+      const r = (window.appState.repairs || []).find(x => x.id === id); if (!r) return;
+      const due = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0));
+      printReceiptHtml("Dépôt SAV", [
+        ["Client", `${r.client} (${r.phone || "—"})`],
+        ["Modèle", r.model],
+        ["IMEI", r.imei || "—"],
+        ["Panne", r.issue],
+        ["Devis", fmt(r.price)],
+        ["Acompte", fmt(r.deposit)],
+        ["Reste dû", fmt(due)],
+        ["Garantie", `${clampNum(r.warranty, 0, 15)} jours`],
+        ["Statut", r.status || "En cours"]
+      ]);
+    };
+    window.notifySavWhatsapp = id => {
+      const r = (window.appState.repairs || []).find(x => x.id === id); if (!r) return;
+      const wa = normalizePhoneWa(r.phone);
+      const due = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0));
+      const msg = `LAFIA BOUTIQUE — Dossier SAV ${r.model} (${r.status || "En cours"}). Devis: ${fmt(r.price)}, Acompte: ${fmt(r.deposit)}, Reste: ${fmt(due)}.`;
+      window.open(wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    };
+
+    // Crédit : remboursement partiel + relance WhatsApp
+    window.payCreditPartial = async id => {
+      const c = (window.appState.credits || []).find(x => x.id === id); if (!c || clampNum(c.remaining, 0, 0) <= 0) return;
+      const raw = prompt(`Montant à encaisser (Reste dû : ${fmt(c.remaining)})`, String(c.remaining));
+      if (raw === null) return;
+      const amt = Math.min(clampNum(c.remaining, 0, 0), clampNum(raw, 0, 0));
+      if (amt <= 0) return window.showToast("Montant invalide");
+      c.remaining = Math.max(0, clampNum(c.remaining, 0, 0) - amt);
+      const pay = { id: "cp_" + Date.now(), creditId: c.id, amount: amt, createdAt: Date.now() };
+      window.appState.creditPayments.unshift(pay);
+      localStore.credits = window.appState.credits; localStore.creditPayments = window.appState.creditPayments; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("credits", c); await window.fbSaveDoc("creditPayments", pay); } catch (err) { recordDiagnostic("PAY_CREDIT", err); } }
+      pushAudit(`Remboursement ${c.client} : ${fmt(amt)} (reste ${fmt(c.remaining)})`);
+      window.renderApp(); window.showToast(`Encaissé : ${fmt(amt)}`);
+    };
+    window.remindCreditWhatsapp = id => {
+      const c = (window.appState.credits || []).find(x => x.id === id); if (!c) return;
+      const wa = normalizePhoneWa(c.phone);
+      const msg = `Bonjour ${c.client}, rappel LAFIA BOUTIQUE : il reste ${fmt(c.remaining)} à régler${c.note ? ` (${c.note})` : ""}. Merci.`;
+      window.open(wa ? `https://wa.me/${wa}?text=${encodeURIComponent(msg)}` : `https://wa.me/?text=${encodeURIComponent(msg)}`, "_blank", "noopener,noreferrer");
+    };
+
+    window.renderApp = () => {
+      const { products, sales, saleEvents, credits, creditPayments, repairs, clients, expenses, shifts, audit, imports, cart, license, stockFilter, catFilter, lowOnly, outOnly } = window.appState, d = getI18n();
+      const ownerView = isOwnerOrAdmin();
+      document.getElementById("pCostField")?.classList.toggle("hidden", !ownerView);
+      document.getElementById("editCostWrap")?.classList.toggle("hidden", !ownerView);
+      document.getElementById("kpiNetCard")?.classList.toggle("hidden", !ownerView);
+
+      renderSyncBar(); document.getElementById("prodCountBadge").textContent = String(products.length);
+
+      const cartBox = document.getElementById("cartBox");
+      if (cart.length) {
+        cartBox.classList.remove("hidden"); document.getElementById("cartCount").textContent = String(cart.length);
+        document.getElementById("cartItems").innerHTML = cart.map((c, i) => `<div class="row" style="padding:6px 0;"><span>${escapeHtml(c.name)} ×${c.qty}</span><strong>${fmt(Math.max(0, c.price * c.qty - c.discount))}</strong><button class="btn btn-sm" type="button" onclick="window.removeCartItem(${i})">✕</button></div>`).join("");
+        document.getElementById("cartTotalText").textContent = "Total : " + fmt(cart.reduce((a, c) => a + Math.max(0, c.price * c.qty - c.discount), 0));
+      } else cartBox.classList.add("hidden");
+
+      const lowMap = new Map();
+      products.filter(p => clampNum(p.stock, 0, 0) <= clampNum(p.minStock, 0, 3)).forEach(p => { const k = String(p.name || p.id).trim().toLowerCase(); if (!lowMap.has(k)) lowMap.set(k, p); });
+      const low = Array.from(lowMap.values()), bell = document.getElementById("bellCount");
+      const cancelAlerts = (saleEvents || []).filter(e => e.action === "cancel").slice(0, 5);
+      if (low.length || cancelAlerts.length) {
+        const badgeNum = low.length + clampNum(window.appState.unseenCancelCount, 0, 0);
+        bell.textContent = String(badgeNum || low.length); bell.classList.toggle("hidden", badgeNum === 0 && !low.length);
+        document.getElementById("notifList").innerHTML = [
+          ...cancelAlerts.map(e => `<div>↩️ <strong>${escapeHtml(e.actorName || "Employé")}</strong> (${escapeHtml(e.actorRole || "")}) a annulé ${escapeHtml(e.productName)} ×${e.qty} (${fmt(e.total)})</div>`),
+          ...low.map(p => `<div>🚨 ${escapeHtml(p.name)} : ${p.stock}</div>`)
+        ].join("");
+        if (low.length) {
+          document.getElementById("lowStockText").textContent = `🚨 ${d.annexe.lowStock} : ` + low.map(p => `${p.name} (${p.stock})`).join(" • ");
+          document.getElementById("lowStockBanner").classList.remove("hidden");
+        } else document.getElementById("lowStockBanner").classList.add("hidden");
+      } else { bell.classList.add("hidden"); document.getElementById("notifList").textContent = "Aucune alerte."; document.getElementById("lowStockBanner").classList.add("hidden"); }
+
+      const sel = document.getElementById("saleProduct"), prev = sel.value;
+      sel.innerHTML = products.length ? products.map(p => `<option value="${escapeHtml(p.id)}">${escapeHtml(p.name)} — ${fmt(p.price)} (${p.stock})</option>`).join("") : `<option value="">⚠️ Ajoutez un produit dans Stock</option>`;
+      if (prev && products.some(p => p.id === prev)) sel.value = prev;
+      updateSalePreview();
+
+      const filtered = products.filter(p => {
+        const stk = clampNum(p.stock, 0, 0), isLow = stk <= clampNum(p.minStock, 0, 3);
+        if (outOnly && stk > 0) return false; if (lowOnly && !isLow) return false;
+        if (catFilter !== "all" && (p.category || "Boutique") !== catFilter) return false;
+        if (stockFilter && !`${p.name || ""} ${p.sku || ""} ${p.category || ""}`.toLowerCase().includes(stockFilter)) return false;
+        return true;
+      });
+      document.getElementById("stockList").innerHTML = filtered.slice(0, 200).map(p => {
+        const stk = clampNum(p.stock, 0, 0), isLow = stk <= clampNum(p.minStock, 0, 3);
+        const priceLine = ownerView ? `${fmt(p.price)} / achat ${fmt(p.cost)}` : `${fmt(p.price)}`;
+        return `<div class="row"><div><div style="font-weight:800;">${escapeHtml(p.name)} ${p.sku ? `<span class="src-badge">${escapeHtml(p.sku)}</span>` : ""}</div><div style="font-size:12px;color:#475569;">${priceLine}</div><span class="badge ${stk === 0 ? "badge-low" : isLow ? "badge-warn" : "badge-ok"}">${stk === 0 ? "Rupture" : isLow ? "Stock bas" : "En stock"}</span></div><div class="qty-box"><button class="qty-btn" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',-1)">-</button><strong style="min-width:26px;text-align:center;">${stk}</strong><button class="qty-btn" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',1)">+</button><button class="btn btn-sm" type="button" onclick="window.openEditProd('${escapeHtml(p.id)}')">✏️</button><button class="btn btn-sm" type="button" onclick="window.handleDelete('${escapeHtml(p.id)}')">🗑️</button></div></div>`;
+      }).join("") || `<p style="color:#475569;">Aucun produit.</p>`;
+
+      const sortedSales = [...sales].sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0));
+      const calLinkBtn = `<div class="card-head" style="margin-bottom:6px;"><strong>🕒 Dernières (${Math.min(sortedSales.length, RECENT_SALES_LIMIT)}/${sortedSales.length})</strong><button class="btn btn-sm" type="button" onclick="document.querySelector('#mainTabs .tab-btn[data-tab=calendrier]')?.click()">📅 Calendrier</button></div>`;
+      document.getElementById("recentSales").innerHTML = sortedSales.length ? calLinkBtn + sortedSales.slice(0, RECENT_SALES_LIMIT).map(s => renderCompactSaleCard(s, false)).join("") : "";
+
+      const totalCredit = (credits || []).reduce((a, c) => a + clampNum(c.remaining, 0, 0), 0);
+      document.getElementById("creditTotalBadge").textContent = "Reste dû : " + fmt(totalCredit);
+      document.getElementById("creditList").innerHTML = (credits || []).map(c => {
+        const rem = clampNum(c.remaining, 0, 0);
+        return `<div class="row"><div><strong>${escapeHtml(c.client)}</strong> ${c.phone ? `• ${escapeHtml(c.phone)}` : ""} • Reste : <strong style="color:#b45309;">${fmt(rem)}</strong>${c.note ? `<div style="font-size:11.5px;color:#64748b;">${escapeHtml(c.note)}</div>` : ""}</div><div style="display:flex;gap:5px;flex-wrap:wrap;">${rem > 0 ? `<button class="btn btn-green btn-sm" type="button" onclick="window.payCreditPartial('${escapeHtml(c.id)}')">Partiel</button><button class="btn btn-primary btn-sm" type="button" onclick="window.payCredit('${escapeHtml(c.id)}')">Solder</button><button class="btn btn-sm" type="button" onclick="window.remindCreditWhatsapp('${escapeHtml(c.id)}')">💬</button>` : `<span class="badge badge-ok">Soldé</span>`}</div></div>`;
+      }).join("") || "";
+
+      document.getElementById("savCountBadge").textContent = String((repairs || []).length);
+      document.getElementById("savList").innerHTML = (repairs || []).map(r => {
+        const due = Math.max(0, clampNum(r.price, 0, 0) - clampNum(r.deposit, 0, 0));
+        const opts = SAV_STATUSES.map(st => `<option value="${st}" ${(r.status || "En cours") === st ? "selected" : ""}>${st}</option>`).join("");
+        return `<div class="sav-card"><div class="row" style="padding:0 0 6px;"><div><strong>${escapeHtml(r.model)}</strong> — ${escapeHtml(r.client)} ${r.phone ? `(${escapeHtml(r.phone)})` : ""}<div style="font-size:12px;color:#475569;">Panne : ${escapeHtml(r.issue)} • Devis : ${fmt(r.price)} • Acompte : ${fmt(r.deposit)} • Reste : <strong>${fmt(due)}</strong></div></div><span class="badge badge-info">${escapeHtml(r.status || "En cours")}</span></div><div class="sav-actions"><select style="width:auto;margin-bottom:0;padding:6px 8px;font-size:12px;" onchange="window.setSavStatus('${escapeHtml(r.id)}',this.value)">${opts}</select>${due > 0 ? `<button class="btn btn-green btn-sm" type="button" onclick="window.collectSavBalance('${escapeHtml(r.id)}')">Encaisser solde</button>` : ""}<button class="btn btn-sm" type="button" onclick="window.printSavTicket('${escapeHtml(r.id)}')">🖨️ Ticket</button><button class="btn btn-sm btn-green" type="button" onclick="window.notifySavWhatsapp('${escapeHtml(r.id)}')">💬 WA</button><button class="btn btn-sm btn-red" type="button" onclick="window.deleteSav('${escapeHtml(r.id)}')">🗑️</button></div></div>`;
+      }).join("") || "";
+
+      document.getElementById("clientsCountBadge").textContent = String((clients || []).length);
+      document.getElementById("clientsList").innerHTML = (clients || []).map(cl => `<div class="row"><div><strong>${escapeHtml(cl.name)}</strong>${cl.note ? `<div style="font-size:11.5px;color:#64748b;">${escapeHtml(cl.note)}</div>` : ""}</div><span>${escapeHtml(cl.phone || "")}</span></div>`).join("") || "";
+      document.getElementById("reorderList").innerHTML = low.length ? low.map(p => `<div class="row"><strong>${escapeHtml(p.name)} (${p.stock})</strong><button class="btn btn-primary btn-sm" type="button" onclick="window.handleStock('${escapeHtml(p.id)}',5)">+5</button></div>`).join("") : "✅ Stocks OK.";
+
+      const totalExpAll = (expenses || []).reduce((a, x) => a + clampNum(x.amount, 0, 0), 0);
+      document.getElementById("expTotalBadge").textContent = "Total : " + fmt(totalExpAll);
+      document.getElementById("expList").innerHTML = (expenses || []).map(x => `<div class="row"><strong>${escapeHtml(x.label)}</strong><strong style="color:#dc2626;">-${fmt(x.amount)}</strong></div>`).join("") || "";
+
+      const days = window.appState.periodDays, cutoff = days === "all" ? 0 : Date.now() - clampNum(days, 0, 0) * 86400000;
+      const pSales = sales.filter(s => clampNum(s.createdAt, 0, 0) >= cutoff), pPay = (creditPayments || []).filter(p => clampNum(p.createdAt, 0, 0) >= cutoff), pExp = (expenses || []).filter(x => clampNum(x.createdAt, 0, 0) >= cutoff);
+      const salesRev = pSales.reduce((a, s) => a + clampNum(s.total, 0, 0), 0), payRev = pPay.reduce((a, p) => a + clampNum(p.amount, 0, 0), 0);
+      const grossProf = pSales.reduce((a, s) => a + getSaleProfit(s, products), 0), expSum = pExp.reduce((a, x) => a + clampNum(x.amount, 0, 0), 0);
+      const netProfit = grossProf + payRev - expSum;
+      const importedSalesCount = pSales.filter(s => s && s.source === "import").length;
+      const directSalesCount = pSales.length - importedSalesCount;
+      document.getElementById("kpiRev").textContent = fmt(salesRev + payRev); document.getElementById("kpiNet").textContent = fmt(netProfit);
+      document.getElementById("kpiExp").textContent = fmt(expSum); document.getElementById("kpiCredit").textContent = fmt(totalCredit);
+      document.getElementById("kpiCount").textContent = String(pSales.length); document.getElementById("kpiItems").textContent = String(products.reduce((a, p) => a + clampNum(p.stock, 0, 0), 0));
+
+      const storyEl = document.getElementById("bilanStory");
+      if (storyEl) {
+        const periodLabel = days === "all" ? "tout l'historique" : days === "1" ? "aujourd'hui" : `les ${days} derniers jours`;
+        const verdict = ownerView
+          ? (netProfit >= 0 ? `Votre boutique dégage un résultat positif de <strong>${fmt(netProfit)}</strong>.` : `Attention : vos charges dépassent votre marge sur cette période (<strong>${fmt(netProfit)}</strong>).`)
+          : "Bénéfice net réservé au patron.";
+        const originNote = pSales.length ? `Origine des ventes : <strong>${directSalesCount}</strong> vente(s) directe(s) et <strong>${importedSalesCount}</strong> issue(s) d'un import.` : "Aucune vente sur cette période.";
+        const creditNote = totalCredit > 0 ? `Il reste <strong>${fmt(totalCredit)}</strong> à récupérer chez vos clients à crédit.` : "Aucun crédit client en attente.";
+        storyEl.innerHTML = `<p>Sur <strong>${escapeHtml(periodLabel)}</strong>, vous avez encaissé <strong>${fmt(salesRev + payRev)}</strong> pour <strong>${pSales.length}</strong> vente(s) et <strong>${fmt(payRev)}</strong> de remboursements.</p><p>${verdict} ${originNote}</p><p>${creditNote} ${low.length ? `<strong>${low.length}</strong> article(s) sont en stock bas.` : "Tous les stocks sont au-dessus du seuil d'alerte."}</p>`;
+      }
+
+      // Top 5 produits & vendeurs
+      const prodMap = new Map(), sellerMap = new Map();
+      pSales.forEach(s => {
+        const pn = s.productName || "Produit";
+        const curP = prodMap.get(pn) || { qty: 0, total: 0 };
+        curP.qty += Math.max(1, clampNum(s.qty, 1, 1)); curP.total += clampNum(s.total, 0, 0);
+        prodMap.set(pn, curP);
+        const sn = window.getSaleSellerLabel(s);
+        const curS = sellerMap.get(sn) || { count: 0, total: 0 };
+        curS.count += 1; curS.total += clampNum(s.total, 0, 0);
+        sellerMap.set(sn, curS);
+      });
+      const topProds = Array.from(prodMap.entries()).sort((a, b) => b[1].total - a[1].total).slice(0, 5);
+      const topSellers = Array.from(sellerMap.entries()).sort((a, b) => b[1].total - a[1].total).slice(0, 5);
+      document.getElementById("topProductsBox").innerHTML = topProds.length ? topProds.map(([k, v], i) => `<div class="row" style="padding:4px 0;"><span>#${i + 1} ${escapeHtml(k)} (×${v.qty})</span><strong>${fmt(v.total)}</strong></div>`).join("") : "Aucune vente.";
+      document.getElementById("topSellersBox").innerHTML = topSellers.length ? topSellers.map(([k, v], i) => `<div class="row" style="padding:4px 0;"><span>#${i + 1} ${escapeHtml(k)} (${v.count}v)</span><strong>${fmt(v.total)}</strong></div>`).join("") : "Aucune vente.";
+
+      renderImportsHistory(imports);
+      renderSaleEventsPanel(saleEvents);
+      const byPay = {}; pSales.forEach(s => { const k = s.payment || "Espèces"; byPay[k] = (byPay[k] || 0) + clampNum(s.total, 0, 0); });
+      document.getElementById("paymentBreakdown").innerHTML = Object.keys(byPay).length ? Object.entries(byPay).map(([k, v]) => `<div class="row" style="padding:4px 0;"><span>${escapeHtml(k)}</span><strong>${fmt(v)}</strong></div>`).join("") : "Aucune vente.";
+      document.getElementById("shiftHistoryList").innerHTML = (shifts || []).slice(0, 5).map(sh => {
+        const diff = Number(sh.diff);
+        const diffTxt = Number.isFinite(diff) ? ` • Écart ${diff >= 0 ? "+" : ""}${fmt(diff)}` : "";
+        return `<div class="row"><span>${escapeHtml(sh.date)}${escapeHtml(diffTxt)}</span><strong>${fmt(sh.counted)}</strong></div>`;
+      }).join("") || "";
+      document.getElementById("auditLog").innerHTML = (audit || []).slice(0, 12).map(a => `<div>${escapeHtml(a.text)}</div>`).join("") || "";
+
+      let proText = `Essai : ${sales.length}/10 ventes.`;
+      if (license && license.active) proText = license.kind === "timed" ? `✅ PRO actif (${license.daysLeft} j restants)` : "✅ PRO actif (à vie)";
+      else if (license && license.kind === "expired") proText = `⚠️ Licence expirée • Essai : ${sales.length}/10 ventes.`;
+      document.getElementById("proInfo").textContent = proText;
+      if (!window.appState.isAdmin) { document.getElementById("adminUsersSection")?.classList.add("hidden"); const uList = document.getElementById("adminUsersList"); if (uList) uList.innerHTML = ""; }
+      syncUserLicenseExpiryWarning();
+      window.renderShopUI();
+      renderSalesCalendar();
+    };
+
+    const editModal = document.getElementById("editModal");
+    window.openEditProd = id => {
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      document.getElementById("editId").value = p.id; document.getElementById("editName").value = p.name; document.getElementById("editPrice").value = p.price;
+      document.getElementById("editCost").value = p.cost; document.getElementById("editStock").value = p.stock; document.getElementById("editMin").value = p.minStock ?? 3;
+      editModal.classList.remove("hidden");
+    };
+    document.getElementById("closeEditModalBtn").addEventListener("click", () => editModal.classList.add("hidden"));
+    document.getElementById("saveEditProdBtn").addEventListener("click", async () => {
+      const id = document.getElementById("editId").value, p = window.appState.products.find(x => x.id === id); if (!p) return;
+      p.name = document.getElementById("editName").value.trim() || p.name; p.price = clampNum(document.getElementById("editPrice").value, 0, p.price);
+      if (isOwnerOrAdmin()) p.cost = clampNum(document.getElementById("editCost").value, 0, p.cost);
+      p.stock = clampNum(document.getElementById("editStock").value, 0, p.stock); p.minStock = clampNum(document.getElementById("editMin").value, 0, 3);
+      localStore.products = window.appState.products; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("products", p); } catch (e) { enqueueOp({ col: "products", item: p }); recordDiagnostic("EDIT_PROD", e); } }
+      pushAudit(`Modif : ${p.name}`); editModal.classList.add("hidden"); window.renderApp(); window.showToast("Produit mis à jour");
+    });
+
+    document.getElementById("prodForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runWithLock("add_prod", async () => {
+        const item = { id: "p_" + Date.now(), name: document.getElementById("pName").value.trim(), category: document.getElementById("pCat").value, sku: document.getElementById("pSku").value.trim().toUpperCase(), price: clampNum(document.getElementById("pPrice").value, 0, 0), cost: isOwnerOrAdmin() ? clampNum(document.getElementById("pCost").value, 0, 0) : 0, stock: clampNum(document.getElementById("pStock").value, 0, 0), minStock: clampNum(document.getElementById("pMin").value, 0, 3), createdAt: Date.now() };
+        try { if (window.fbSaveDoc && navigator.onLine) await window.fbSaveDoc("products", item); else throw new Error("offline"); } catch (err) { window.appState.products.push(item); localStore.products = window.appState.products; saveLocal(); if (window.fbSaveDoc) enqueueOp({ col: "products", item }); }
+        pushAudit(`Ajout : ${item.name}`); e.target.reset(); window.renderApp(); window.showToast("Produit enregistré");
+      });
+    });
+
+    document.getElementById("saleForm").addEventListener("submit", e => {
+      e.preventDefault();
+      runWithLock("add_sale", async () => {
+        if (!window.appState.isPro && window.appState.sales.length >= 10) return window.showToast(getI18n().annexe.trialLimit);
+        const prodId = document.getElementById("saleProduct").value, qty = Math.max(1, clampNum(document.getElementById("saleQty").value, 1, 1)), disc = clampNum(document.getElementById("saleDiscount").value, 0, 0), payment = document.getElementById("salePayment").value;
+        const clName = document.getElementById("saleClientName").value.trim(), clPhone = document.getElementById("saleClientPhone").value.trim();
+        const p = window.appState.products.find(x => x.id === prodId); if (!p || qty > clampNum(p.stock, 0, 0)) return window.showToast("Stock insuffisant");
+        const u = window.appState.user, sellerName = window.getMemberDisplayName(u && u.uid, u && u.email), clientOpId = "sale_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+        const total = Math.max(0, clampNum(p.price, 0, 0) * qty - disc);
+        const profit = total - clampNum(p.cost, 0, 0) * qty;
+        try { if (window.fbCreateSaleTx && navigator.onLine) await window.fbCreateSaleTx(prodId, qty, payment, disc, clientOpId); else throw new Error("offline"); }
+        catch (err) {
+          p.stock = Math.max(0, clampNum(p.stock, 0, 0) - qty);
+          window.appState.sales.push({ id: clientOpId, clientOpId, productId: p.id, productName: p.name, qty, payment, total, profit, soldByUid: (u && u.uid) || "", soldByEmail: (u && u.email) || "", soldByName: sellerName, source: "direct", createdAt: Date.now() });
+          localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+          if (window.fbCreateSaleTx) enqueueOp({ col: "sales", clientOpId, prodId, qty, payment, discount: disc });
+        }
+        if (clName) upsertClientFromSale(clName, clPhone, p.name);
+        await recordSaleEvent("sale", { id: clientOpId, productId: p.id, productName: p.name, qty, payment, total, profit });
+        document.getElementById("saleQty").value = "1"; document.getElementById("saleDiscount").value = "0";
+        document.getElementById("saleClientName").value = ""; document.getElementById("saleClientPhone").value = "";
+        window.renderApp(); window.showToast("Vente enregistrée");
+      });
+    });
+
+    document.getElementById("creditForm").addEventListener("submit", async e => {
+      e.preventDefault(); const amt = clampNum(document.getElementById("cAmount").value, 0, 0);
+      const item = { id: "c_" + Date.now(), client: document.getElementById("cName").value.trim(), phone: document.getElementById("cPhone").value.trim(), amount: amt, remaining: amt, note: document.getElementById("cNote").value.trim(), createdAt: Date.now() };
+      window.appState.credits.unshift(item); localStore.credits = window.appState.credits; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("credits", item); } catch (err) { enqueueOp({ col: "credits", item }); recordDiagnostic("CREDIT", err); } }
+      upsertClientFromSale(item.client, item.phone, item.note);
+      pushAudit(`Crédit : ${item.client} ${fmt(amt)}`); e.target.reset(); window.renderApp(); window.showToast("Crédit ajouté");
+    });
+    window.payCredit = async id => {
+      const c = window.appState.credits.find(x => x.id === id); if (!c || c.remaining <= 0) return;
+      const pay = { id: "cp_" + Date.now(), creditId: c.id, amount: c.remaining, createdAt: Date.now() };
+      c.remaining = 0; window.appState.creditPayments.unshift(pay); localStore.credits = window.appState.credits; localStore.creditPayments = window.appState.creditPayments; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("credits", c); await window.fbSaveDoc("creditPayments", pay); } catch (err) { recordDiagnostic("PAY_CREDIT", err); } }
+      pushAudit(`Remboursement : ${c.client}`); window.renderApp(); window.showToast("Crédit encaissé");
+    };
+
+    document.getElementById("savForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const item = { id: "r_" + Date.now(), client: document.getElementById("rClient").value.trim(), phone: document.getElementById("rPhone").value.trim(), model: document.getElementById("rModel").value.trim(), imei: document.getElementById("rImei").value.trim(), issue: document.getElementById("rIssue").value.trim(), price: clampNum(document.getElementById("rPrice").value, 0, 0), deposit: clampNum(document.getElementById("rDeposit").value, 0, 0), tech: document.getElementById("rTech").value.trim(), warranty: clampNum(document.getElementById("rWarranty").value, 0, 15), status: "En cours", createdAt: Date.now() };
+      window.appState.repairs.unshift(item); localStore.repairs = window.appState.repairs; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("repairs", item); } catch (err) { enqueueOp({ col: "repairs", item }); recordDiagnostic("SAV", err); } }
+      upsertClientFromSale(item.client, item.phone, `SAV ${item.model}`);
+      pushAudit(`SAV : ${item.model}`); e.target.reset(); window.renderApp(); window.showToast("Dossier SAV ouvert");
+    });
+    window.deleteSav = async id => {
+      const res = await askConfirm("Supprimer SAV", "Supprimer ce dossier de réparation ?");
+      if (!res.ok) return;
+      window.appState.repairs = window.appState.repairs.filter(x => x.id !== id); localStore.repairs = window.appState.repairs; saveLocal(); window.renderApp();
+    };
+
+    document.getElementById("clientForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const item = { id: "cl_" + Date.now(), name: document.getElementById("clName").value.trim(), phone: document.getElementById("clPhone").value.trim(), note: document.getElementById("clNote").value.trim(), createdAt: Date.now() };
+      window.appState.clients.unshift(item); localStore.clients = window.appState.clients; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("clients", item); } catch (err) { enqueueOp({ col: "clients", item }); recordDiagnostic("CLIENT", err); } }
+      e.target.reset(); window.renderApp(); window.showToast("Client ajouté");
+    });
+
+    document.getElementById("expForm").addEventListener("submit", async e => {
+      e.preventDefault();
+      const item = { id: "e_" + Date.now(), label: document.getElementById("eLabel").value.trim(), amount: clampNum(document.getElementById("eAmount").value, 0, 0), payment: document.getElementById("ePayment").value, createdAt: Date.now() };
+      window.appState.expenses.unshift(item); localStore.expenses = window.appState.expenses; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("expenses", item); } catch (err) { enqueueOp({ col: "expenses", item }); recordDiagnostic("EXP", err); } }
+      pushAudit(`Charge : ${item.label} -${fmt(item.amount)}`); e.target.reset(); window.renderApp(); window.showToast("Dépense enregistrée");
+    });
+
+    const shiftModal = document.getElementById("shiftModal");
+    let currentShiftExpected = 0;
+    function refreshShiftDiff() {
+      const counted = clampNum(document.getElementById("shiftCountedInput").value, 0, 0);
+      const diff = counted - currentShiftExpected;
+      const box = document.getElementById("shiftDiffBox");
+      box.textContent = `Écart : ${diff >= 0 ? "+" : ""}${fmt(diff)}`;
+      box.style.color = diff === 0 ? "#15803d" : diff > 0 ? "#0369a1" : "#dc2626";
+    }
+    document.getElementById("closeShiftBtn").addEventListener("click", () => {
+      const startOfDay = new Date(); startOfDay.setHours(0, 0, 0, 0);
+      currentShiftExpected = (window.appState.sales || []).filter(s => clampNum(s.createdAt, 0, 0) >= startOfDay.getTime()).reduce((a, s) => a + clampNum(s.total, 0, 0), 0);
+      document.getElementById("shiftExpectedBox").textContent = "Total ventes du jour : " + fmt(currentShiftExpected);
+      document.getElementById("shiftCountedInput").value = String(currentShiftExpected);
+      refreshShiftDiff();
+      shiftModal.classList.remove("hidden");
+    });
+    document.getElementById("shiftCountedInput").addEventListener("input", refreshShiftDiff);
+    document.getElementById("closeShiftModalBtn").addEventListener("click", () => shiftModal.classList.add("hidden"));
+    document.getElementById("confirmShiftBtn").addEventListener("click", async () => {
+      const counted = clampNum(document.getElementById("shiftCountedInput").value, 0, 0);
+      const diff = counted - currentShiftExpected;
+      const sh = { id: "sh_" + Date.now(), date: new Date().toLocaleString("fr-FR"), expected: currentShiftExpected, counted, diff, createdAt: Date.now() };
+      window.appState.shifts.unshift(sh); localStore.shifts = window.appState.shifts; saveLocal();
+      if (window.fbSaveDoc && navigator.onLine) { try { await window.fbSaveDoc("shifts", sh); } catch (err) { recordDiagnostic("SHIFT", err); } }
+      pushAudit(`Clôture : ${fmt(counted)} (écart ${diff >= 0 ? "+" : ""}${fmt(diff)})`); shiftModal.classList.add("hidden"); window.renderApp(); window.showToast("Caisse clôturée");
+    });
+
+    document.getElementById("csvBtn").addEventListener("click", () => {
+      const rows = [["Date", "Employé", "Produit", "Qte", "Paiement", "Origine", "Total", "Gain"], ...window.appState.sales.map(s => [formatDateTime(s.createdAt), window.getSaleSellerLabel(s), s.productName, s.qty, s.payment, getSaleOriginLabel(s), s.total, isOwnerOrAdmin() ? getSaleProfit(s, window.appState.products) : ""])];
+      const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = "lafia-boutique-ventes.csv"; a.click();
+    });
+    document.getElementById("backupJsonBtn").addEventListener("click", () => {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(localStore, null, 2)], { type: "application/json" })); a.download = "lafia-boutique-backup.json"; a.click();
+    });
+    document.getElementById("restoreJsonInput").addEventListener("change", async e => {
+      const file = e.target.files && e.target.files[0]; if (!file) return;
+      try {
+        const clean = sanitizeImportedStore(safeParse(await file.text(), null), file.name);
+        if (!clean) return window.showToast("JSON invalide");
+        const u = window.appState.user;
+        const actorLabel = u ? window.getMemberDisplayName(u.uid, u.email) : "Boutique";
+        const importRecord = {
+          id: "imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          fileName: String(file.name || "backup.json").slice(0, 100),
+          salesCount: clean.sales.length,
+          productsCount: clean.products.length,
+          by: actorLabel,
+          importedAt: Date.now()
+        };
+        clean.imports = [importRecord, ...(localStore.imports || [])].slice(0, 50);
+        localStore = clean; ALLOWED_STORE_KEYS.forEach(k => { window.appState[k] = localStore[k]; });
+        saveLocal(); pushAudit(`Import JSON : ${importRecord.fileName} (${importRecord.salesCount} ventes)`); window.renderApp(); window.showToast(`Restauré : ${importRecord.fileName}`);
+      } catch (err) { recordDiagnostic("RESTORE", err); }
+      e.target.value = "";
+    });
+
+    window.handleStock = (id, delta) => runWithLock("stk_" + id, async () => {
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      p.stock = Math.max(0, clampNum(p.stock, 0, 0) + delta); localStore.products = window.appState.products; saveLocal(); window.renderApp();
+      try { if (window.fbAdjustStock && navigator.onLine) await window.fbAdjustStock(id, delta); else throw new Error("offline"); } catch (err) { if (window.fbAdjustStock) enqueueOp({ col: "stock_delta", id, delta }); }
+    });
+    window.handleDelete = id => runWithLock("del_" + id, async () => {
+      const res = await askConfirm("Supprimer le produit", "Supprimer définitivement ce produit du stock ?");
+      if (!res.ok) return;
+      window.appState.products = window.appState.products.filter(x => x.id !== id); localStore.products = window.appState.products; saveLocal();
+      if (window.fbDeleteProd && navigator.onLine) { try { await window.fbDeleteProd(id); } catch (e) { recordDiagnostic("DEL_PROD", e); } } window.renderApp();
+    });
+    window.cancelSale = id => runWithLock("cancel_" + id, async () => {
+      const s = window.appState.sales.find(x => x.id === id); if (!s) return;
+      const actorRole = getActorRoleLabel(window.appState.user && window.appState.user.uid);
+      const needReason = actorRole !== "Patron";
+      const res = await askConfirm("Annuler la vente", `Annuler ${s.productName} ×${s.qty} (${fmt(s.total)}) ? Ce signalement (${actorRole}) sera enregistré en temps réel.`, { requireReason: needReason, defaultReason: needReason ? "" : "Annulation patron" });
+      if (!res.ok) return;
+      try { if (window.fbCancelSale && navigator.onLine) await window.fbCancelSale(id, s.productId, clampNum(s.qty, 0, 0)); else throw new Error("offline"); }
+      catch (err) {
+        const p = window.appState.products.find(x => x.id === s.productId);
+        window.appState.sales = window.appState.sales.filter(x => x.id !== id); if (p) p.stock = clampNum(p.stock, 0, 0) + clampNum(s.qty, 0, 0);
+        localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+      }
+      await recordSaleEvent("cancel", s, res.reason);
+      window.showToast("Annulation signalée");
+    });
+
+    if (cachedAcc) {
+      document.getElementById("userStatus").textContent = (cachedAcc.email || cachedAcc.uid) + " (hors ligne)";
+      document.getElementById("drawerAccountEmail").textContent = (cachedAcc.email || cachedAcc.uid) + " (hors ligne)";
+      document.getElementById("loginBtn").classList.add("hidden"); document.getElementById("drawerConnectBtn").classList.add("hidden");
+      document.getElementById("switchAccountBtn").classList.remove("hidden"); document.getElementById("logoutBtn").classList.remove("hidden");
+      const ownShop = "LAFIA-" + String(cachedAcc.uid || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
+      window.appState.ownShopId = ownShop;
+      const startShop = getSavedActiveShop(cachedAcc.uid) || ownShop;
+      window.switchStoreShop(startShop);
+      const cachedLic = loadCachedLicense(cachedAcc.uid, startShop) || loadCachedLicense(cachedAcc.uid, ownShop);
+      if (cachedLic) { window.appState.ownLicense = cachedLic; window.appState.license = cachedLic; window.appState.isPro = true; }
+    }
+    syncListWrap(); window.applyLogoView(window.appState.logoDataUrl); refreshLicenseVerdict(); applyLang(); sanitizeDataSilently(); window.renderApp();
+  </script>
+
+  <script type="module">
+    const statusEl = document.getElementById("userStatus"), loginBtn = document.getElementById("loginBtn"), switchAccountBtn = document.getElementById("switchAccountBtn"), logoutBtn = document.getElementById("logoutBtn"), drawerConnectBtn = document.getElementById("drawerConnectBtn"), drawerAccountEmail = document.getElementById("drawerAccountEmail"), drawerAdminJumpBtn = document.getElementById("drawerAdminJumpBtn");
+    const adminTabBtn = document.getElementById("adminTabBtn"), mainTabs = document.getElementById("mainTabs");
+    const CDN = "https://www.gstatic.com/firebasejs/11.0.2";
+    let auth, db, provider, authMod, dbMod;
+    try {
+      const appMod = await import(`${CDN}/firebase-app.js`); authMod = await import(`${CDN}/firebase-auth.js`); dbMod = await import(`${CDN}/firebase-firestore.js`);
+      const app = appMod.initializeApp({ apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4", authDomain: "lafia-boutique.firebaseapp.com", projectId: "lafia-boutique", storageBucket: "lafia-boutique.firebasestorage.app", messagingSenderId: "710848828421", appId: "1:710848828421:web:d4c9f8c808344991d3786c" });
+      auth = authMod.getAuth(app); await authMod.setPersistence(auth, authMod.browserLocalPersistence).catch(() => {}); db = dbMod.getFirestore(app); provider = new authMod.GoogleAuthProvider();
+    } catch (e) { recordDiagnostic("FB_INIT", e); }
+
+    let unsubs = [], flushingQueue = false, boundShopId = null, usersUnsub = null, cachedAdminUsers = [], initialEventsLoaded = false;
+    const notifiedExpiredIds = new Set();
+    const makeCode = uid => "LAFIA-" + String(uid || "").replace(/[^a-zA-Z0-9]/g, "").slice(0, 6).toUpperCase();
+    const randomInvite = () => "LB-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+    function syncAdminLicenseAlerts(usersList) {
+      if (!window.appState.isAdmin) return;
+      const expired = usersList.filter(({ ev }) => ev && ev.kind === "expired"), soon = usersList.filter(({ ev }) => ev && ev.active && ev.kind === "timed" && ev.daysLeft <= 3);
+      const bell = document.getElementById("bellCount"), notifList = document.getElementById("notifList");
+      const lowMap = new Map();
+      (window.appState.products || []).filter(p => clampNum(p.stock, 0, 0) <= clampNum(p.minStock, 0, 3)).forEach(p => { const k = String(p.name || p.id).trim().toLowerCase(); if (!lowMap.has(k)) lowMap.set(k, p); });
+      const low = Array.from(lowMap.values()), cancelAlerts = (window.appState.saleEvents || []).filter(e => e.action === "cancel").slice(0, 5);
+      const totalAlerts = low.length + expired.length + clampNum(window.appState.unseenCancelCount, 0, 0);
+      if (bell) { bell.textContent = String(totalAlerts); bell.classList.toggle("hidden", totalAlerts === 0); }
+      if (notifList) {
+        const lines = [
+          ...cancelAlerts.map(e => `<div>↩️ <strong>${escapeHtml(e.actorName || "Employé")}</strong> (${escapeHtml(e.actorRole || "")}) a annulé ${escapeHtml(e.productName)} ×${e.qty} (${fmt(e.total)})</div>`),
+          ...expired.map(({ id, u }) => `<div>⛔ Licence expirée : <strong>${escapeHtml(u.email || id)}</strong></div>`),
+          ...soon.map(({ id, u, ev }) => `<div>⏳ Expire dans ${ev.daysLeft}j : <strong>${escapeHtml(u.email || id)}</strong></div>`),
+          ...low.map(p => `<div>🚨 ${escapeHtml(p.name)} : ${p.stock}</div>`)
+        ];
+        notifList.innerHTML = lines.join("") || "Aucune alerte.";
+      }
+      const newlyExpired = expired.filter(({ id }) => !notifiedExpiredIds.has(id));
+      if (newlyExpired.length) {
+        newlyExpired.forEach(({ id }) => notifiedExpiredIds.add(id));
+        const names = newlyExpired.map(({ id, u }) => u.email || id).slice(0, 2).join(", ");
+        window.showToast(`⛔ Licence expirée : ${names}${newlyExpired.length > 2 ? "..." : ""}`);
+        if (typeof window.playChorus === "function") window.playChorus("siren");
+      }
+    }
+
+    window.recomputeEffectiveLicense = () => {
+      const user = window.appState.user, shopData = window.appState.shopData, base = window.appState.ownLicense || { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" };
+      const isJoined = Boolean(user && shopData && shopData.ownerUid && shopData.ownerUid !== user.uid);
+      if (isJoined && window.appState.ownerLicense && window.appState.ownerLicense.active) { window.appState.license = { ...window.appState.ownerLicense, source: "shop_owner" }; window.appState.isPro = true; return; }
+      window.appState.license = { ...base, source: "self" }; window.appState.isPro = Boolean(base.active);
+    };
+
+    window.fbSaveConfig = async patch => {
+      if (!db || !dbMod || !window.appState.isAdmin) return;
+      await dbMod.setDoc(dbMod.doc(db, "config", "app"), patch, { merge: true });
+    };
+
+    window.flushOfflineQueue = async (silent = false) => {
+      if (flushingQueue || !offlineQueue.length || !window.appState.user || !window.appState.shopId || !window.fbSaveDoc) return;
+      flushingQueue = true; const rest = [];
+      try {
+        for (const op of [...offlineQueue]) {
+          if (op.shopId && op.shopId !== window.appState.shopId) { rest.push(op); continue; }
+          try {
+            if (op.col === "stock_delta" && window.fbAdjustStock) await window.fbAdjustStock(op.id, op.delta);
+            else if (op.col === "sales" && window.fbCreateSaleTx) await window.fbCreateSaleTx(op.prodId, op.qty, op.payment, op.discount || 0, op.clientOpId);
+            else if (op.item) await window.fbSaveDoc(op.col, op.item);
+          } catch (e) { rest.push(op); recordDiagnostic("QUEUE_FLUSH", e); }
+        }
+        offlineQueue = rest; saveQueue(); renderSyncBar(); if (!silent) window.showToast(getI18n().annexe.synced);
+      } finally { flushingQueue = false; }
+    };
+    document.getElementById("flushQueueBtn").addEventListener("click", () => window.flushOfflineQueue && window.flushOfflineQueue(false));
+
+    async function ensureShopDoc(user, shopId) {
+      if (!db || !dbMod) return;
+      const ref = dbMod.doc(db, "shops", shopId), snap = await dbMod.getDoc(ref);
+      if (!snap.exists()) {
+        await dbMod.setDoc(ref, { name: "Ma Boutique", ownerUid: user.uid, inviteCode: shopId, members: [user.uid], memberMap: { [user.uid]: user.email || user.uid }, memberNames: { [user.uid]: "Patron" }, createdAt: Date.now() });
+      } else {
+        const d = snap.data() || {}, members = Array.isArray(d.members) ? d.members : [];
+        if (!members.includes(user.uid)) await dbMod.updateDoc(ref, { members: dbMod.arrayUnion(user.uid), [`memberMap.${user.uid}`]: user.email || user.uid });
+      }
+    }
+
+    async function resolveTargetShopId(user, ownShopId, userDocData) {
+      const localSaved = getSavedActiveShop(user.uid), remoteSaved = userDocData && typeof userDocData.activeShopId === "string" ? userDocData.activeShopId.trim() : "", candidate = localSaved || remoteSaved || ownShopId;
+      if (!candidate || candidate === ownShopId || !db || !dbMod) return ownShopId;
+      try {
+        const snap = await dbMod.getDoc(dbMod.doc(db, "shops", candidate));
+        if (snap.exists()) { const d = snap.data() || {}, members = Array.isArray(d.members) ? d.members : []; if (d.ownerUid === user.uid || members.includes(user.uid)) { setSavedActiveShop(user.uid, candidate); return candidate; } }
+      } catch (e) {}
+      setSavedActiveShop(user.uid, null); return ownShopId;
+    }
+
+    async function bindShop(user, shopId) {
+      if (boundShopId === shopId && unsubs.length) return;
+      boundShopId = shopId; initialEventsLoaded = false;
+      unsubs.forEach(fn => { try { fn && fn(); } catch (e) {} }); unsubs = [];
+      window.switchStoreShop(shopId); window.recomputeEffectiveLicense(); window.renderApp();
+      if (!db || !dbMod) return;
+      await ensureShopDoc(user, shopId).catch(e => recordDiagnostic("SHOP_INIT", e));
+
+      const shopRef = dbMod.doc(db, "shops", shopId);
+      window.fbSaveDoc = (col, item) => dbMod.setDoc(dbMod.doc(db, col, item.id), { ...item, shopId, userId: user.uid });
+      window.fbDeleteProd = id => dbMod.deleteDoc(dbMod.doc(db, "products", id));
+      window.fbAdjustStock = (id, delta) => dbMod.runTransaction(db, async tx => { const ref = dbMod.doc(db, "products", id); const s = await tx.get(ref); if (s.exists() && s.data().shopId === shopId) tx.update(ref, { stock: Math.max(0, Number(s.data().stock || 0) + delta) }); });
+      window.fbCreateSaleTx = (prodId, qty, payment, disc = 0, clientOpId = null) => dbMod.runTransaction(db, async tx => {
+        const pRef = dbMod.doc(db, "products", prodId), sRef = clientOpId ? dbMod.doc(db, "sales", clientOpId) : dbMod.doc(dbMod.collection(db, "sales"));
+        if ((await tx.get(sRef)).exists()) return;
+        const pSnap = await tx.get(pRef); if (!pSnap.exists()) throw new Error("Produit");
+        const p = pSnap.data(); if (p.shopId !== shopId) throw new Error("Boutique");
+        const sd = window.appState.shopData || {}, sellerName = (sd.memberNames && sd.memberNames[user.uid]) || (sd.ownerUid === user.uid ? "Patron" : (user.email ? user.email.split("@")[0] : user.uid));
+        const total = Math.max(0, Number(p.price || 0) * qty - Number(disc || 0));
+        const cost = Number(p.cost || 0);
+        tx.update(pRef, { stock: Math.max(0, Number(p.stock || 0) - qty) });
+        tx.set(sRef, { shopId, userId: user.uid, clientOpId: clientOpId || sRef.id, productId: prodId, productName: p.name, qty, payment, total, profit: total - cost * qty, soldByUid: user.uid, soldByEmail: user.email || "", soldByName: sellerName, source: "direct", createdAt: Date.now() });
+      });
+      window.fbCancelSale = (saleId, prodId, qty) => dbMod.runTransaction(db, async tx => {
+        const sRef = dbMod.doc(db, "sales", saleId), sSnap = await tx.get(sRef);
+        if (!sSnap.exists() || sSnap.data().shopId !== shopId) return;
+        tx.delete(sRef);
+        if (prodId) { const pRef = dbMod.doc(db, "products", prodId), pSnap = await tx.get(pRef); if (pSnap.exists() && pSnap.data().shopId === shopId) tx.update(pRef, { stock: Number(pSnap.data().stock || 0) + qty }); }
+      });
+
+      unsubs.push(dbMod.onSnapshot(shopRef, async d => {
+        const data = d.exists() ? d.data() : null; window.appState.shopData = data;
+        if (data && data.ownerUid && data.ownerUid !== user.uid) {
+          try { const ownerSnap = await dbMod.getDoc(dbMod.doc(db, "users", data.ownerUid)); window.appState.ownerLicense = ownerSnap.exists() ? window.evaluateLicense(ownerSnap.data(), false) : null; } catch (e) { window.appState.ownerLicense = null; }
+        } else window.appState.ownerLicense = null;
+        window.recomputeEffectiveLicense(); window.renderShopUI(); window.renderApp();
+      }));
+
+      ["products", "sales", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts"].forEach(col => {
+        unsubs.push(dbMod.onSnapshot(dbMod.query(dbMod.collection(db, col), dbMod.where("shopId", "==", shopId), dbMod.limit(300)), snap => {
+          window.appState[col] = snap.docs.map(d => ({ id: d.id, ...d.data() })); localStore[col] = window.appState[col]; saveLocal(); window.renderApp();
+          if (window.appState.isAdmin && cachedAdminUsers.length) syncAdminLicenseAlerts(cachedAdminUsers);
+        }));
+      });
+
+      unsubs.push(dbMod.onSnapshot(dbMod.query(dbMod.collection(db, "saleEvents"), dbMod.where("shopId", "==", shopId), dbMod.limit(300)), snap => {
+        const docs = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        window.appState.saleEvents = docs; localStore.saleEvents = docs; saveLocal();
+        if (initialEventsLoaded) {
+          snap.docChanges().forEach(chg => {
+            if (chg.type !== "added") return;
+            const ev = chg.doc.data() || {};
+            if (ev.id && window.appState.seenEventIds.has(ev.id)) return;
+            if (ev.id) window.appState.seenEventIds.add(ev.id);
+            if (ev.action === "cancel" && ev.actorUid !== user.uid) {
+              window.appState.unseenCancelCount = clampNum(window.appState.unseenCancelCount, 0, 0) + 1;
+              const who = `${ev.actorName || ev.actorEmail || "Employé"} (${ev.actorRole || "Employé"})`;
+              window.showToast(`🚨 ${who} a annulé ${ev.productName} ×${ev.qty} (${fmt(ev.total)})`);
+              if (typeof window.playChorus === "function") window.playChorus("siren");
+            }
+          });
+        } else {
+          docs.forEach(ev => { if (ev.id) window.appState.seenEventIds.add(ev.id); });
+          initialEventsLoaded = true;
+        }
+        window.renderApp();
+        if (window.appState.isAdmin && cachedAdminUsers.length) syncAdminLicenseAlerts(cachedAdminUsers);
+      }));
+
+      if (window.flushOfflineQueue) window.flushOfflineQueue(true);
+    }
+
+    window.saveEmployeeName = async uid => {
+      const sd = window.appState.shopData, u = auth && auth.currentUser;
+      if (!db || !dbMod || !u || !sd || sd.ownerUid !== u.uid) return window.showToast("Réservé au patron de la boutique");
+      const cleanName = String(document.getElementById("empName_" + uid)?.value || "").trim().slice(0, 40);
+      try { await dbMod.updateDoc(dbMod.doc(db, "shops", window.appState.shopId), { [`memberNames.${uid}`]: cleanName }); window.showToast(cleanName ? `Nom enregistré : ${cleanName}` : "Nom effacé"); } catch (e) { recordDiagnostic("EMP_NAME", e); }
+    };
+    document.getElementById("saveShopNameBtn").addEventListener("click", async () => {
+      const name = document.getElementById("shopNameInput").value.trim(); if (!name || !db || !dbMod || !window.appState.shopId) return;
+      try { await dbMod.updateDoc(dbMod.doc(db, "shops", window.appState.shopId), { name }); window.showToast("Nom enregistré"); } catch (e) { recordDiagnostic("SHOP_NAME", e); }
+    });
+    document.getElementById("rotateShopCodeBtn").addEventListener("click", async () => {
+      if (!db || !dbMod || !window.appState.shopId) return;
+      try { await dbMod.updateDoc(dbMod.doc(db, "shops", window.appState.shopId), { inviteCode: randomInvite() }); window.showToast("Nouveau code actif"); } catch (e) { recordDiagnostic("ROTATE_CODE", e); }
+    });
+    document.getElementById("joinShopBtn").addEventListener("click", async () => {
+      const code = document.getElementById("joinShopCodeInput").value.trim().toUpperCase(); if (!code || !db || !dbMod || !auth.currentUser) return;
+      try {
+        let targetId = code; const direct = await dbMod.getDoc(dbMod.doc(db, "shops", code));
+        if (!direct.exists()) { const qSnap = await dbMod.getDocs(dbMod.query(dbMod.collection(db, "shops"), dbMod.where("inviteCode", "==", code), dbMod.limit(1))); if (qSnap.empty) return window.showToast("Boutique introuvable"); targetId = qSnap.docs[0].id; }
+        await dbMod.updateDoc(dbMod.doc(db, "shops", targetId), { members: dbMod.arrayUnion(auth.currentUser.uid), [`memberMap.${auth.currentUser.uid}`]: auth.currentUser.email || auth.currentUser.uid });
+        setSavedActiveShop(auth.currentUser.uid, targetId); await dbMod.setDoc(dbMod.doc(db, "users", auth.currentUser.uid), { activeShopId: targetId }, { merge: true }).catch(() => {});
+        boundShopId = null; await bindShop(auth.currentUser, targetId); window.showToast("Boutique rejointe");
+      } catch (e) { recordDiagnostic("JOIN_SHOP", e); }
+    });
+    document.getElementById("backToMyShopBtn").addEventListener("click", async () => {
+      if (!auth.currentUser || !window.appState.ownShopId) return;
+      const prevShopId = window.appState.shopId;
+      if (prevShopId && prevShopId !== window.appState.ownShopId) await dbMod.updateDoc(dbMod.doc(db, "shops", prevShopId), { members: dbMod.arrayRemove(auth.currentUser.uid) }).catch(() => {});
+      setSavedActiveShop(auth.currentUser.uid, window.appState.ownShopId); await dbMod.setDoc(dbMod.doc(db, "users", auth.currentUser.uid), { activeShopId: window.appState.ownShopId }, { merge: true }).catch(() => {});
+      window.appState.shopData = null; window.appState.ownerLicense = null; boundShopId = null; await bindShop(auth.currentUser, window.appState.ownShopId); window.showToast("Boutique personnelle reprise");
+    });
+    window.removeShopMember = async uid => {
+      const sd = window.appState.shopData; if (!db || !dbMod || !window.appState.shopId || !uid || !sd || sd.ownerUid !== auth.currentUser?.uid) return;
+      const res = await askConfirm("Retirer le membre", "Retirer cet employé et supprimer son nom attribué ?");
+      if (!res.ok) return;
+      try { await dbMod.updateDoc(dbMod.doc(db, "shops", window.appState.shopId), { members: dbMod.arrayRemove(uid), [`memberNames.${uid}`]: dbMod.deleteField() }); window.showToast("Membre retiré"); } catch (e) { recordDiagnostic("REMOVE_MEMBER", e); }
+    };
+    document.getElementById("savePayConfigBtn").addEventListener("click", async () => {
+      const patch = { price1m: clampNum(document.getElementById("adminPrice1m").value, 0, 5000), price6m: clampNum(document.getElementById("adminPrice6m").value, 0, 25000), priceVie: clampNum(document.getElementById("adminPriceVie").value, 0, 50000), orangeNum: document.getElementById("adminOrangeNum").value.trim(), moovNum: document.getElementById("adminMoovNum").value.trim(), waveNum: document.getElementById("adminWaveNum").value.trim(), whatsapp: document.getElementById("adminWhatsapp").value.trim(), instructions: document.getElementById("adminPayText").value.trim() };
+      window.applyPaymentView(patch); try { await window.fbSaveConfig(patch); window.showToast("Config enregistrée"); } catch (e) { recordDiagnostic("SAVE_CFG", e); }
+    });
+    window.setUserLicense = async (uid, days) => {
+      if (!db || !dbMod || !window.appState.isAdmin || !uid) return;
+      let patch = days === 0 ? { isPro: false, proExpiresAt: null } : days < 0 ? { isPro: true, proExpiresAt: null } : { isPro: true, proExpiresAt: Math.max(Date.now(), clampNum(cachedAdminUsers.find(x => x.id === uid)?.u?.proExpiresAt, 0, 0)) + days * 86400000 };
+      try { await dbMod.setDoc(dbMod.doc(db, "users", uid), patch, { merge: true }); if (days !== 0) notifiedExpiredIds.delete(uid); window.showToast("Licence mise à jour"); } catch (e) { recordDiagnostic("SET_LIC", e); }
+    };
+
+    const searchEl = document.getElementById("adminUserSearch"), filterEl = document.getElementById("adminUserFilter"), adminListBox = document.getElementById("adminUsersList"), badgeEl = document.getElementById("adminUsersCountBadge");
+    function renderAdminUsers() {
+      if (!window.appState.isAdmin || !adminListBox) return;
+      const q = (searchEl?.value || "").trim().toLowerCase(), f = filterEl?.value || "all";
+      const rows = cachedAdminUsers.filter(({ id, u, ev }) => {
+        const email = String(u.email || id || "").toLowerCase();
+        if (q && !email.includes(q)) return false; if (f === "pro" && !ev.active) return false; if (f === "trial" && ev.active) return false; if (f === "expired" && ev.kind !== "expired") return false;
+        return true;
+      });
+      if (badgeEl) badgeEl.textContent = `${rows.length}/${cachedAdminUsers.length}`;
+      adminListBox.innerHTML = rows.map(({ id, u, ev }) => {
+        const isExpired = ev.kind === "expired", statusLabel = ev.active ? (ev.kind === "timed" ? `PRO (${ev.daysLeft}j)` : "PRO à vie") : (isExpired ? "⛔ Expirée" : "Essai");
+        return `<div class="admin-user-row ${isExpired ? "expired" : ""}"><div class="admin-user-meta"><div class="admin-user-email">${escapeHtml(u.email || id)}</div><div class="admin-user-status">${statusLabel}</div></div><div class="admin-user-actions"><button class="btn btn-sm btn-green" type="button" onclick="window.setUserLicense('${escapeHtml(id)}',30)">+30j</button><button class="btn btn-sm btn-amber" type="button" onclick="window.setUserLicense('${escapeHtml(id)}',180)">+180j</button><button class="btn btn-sm btn-primary" type="button" onclick="window.setUserLicense('${escapeHtml(id)}',-1)">À vie</button><button class="btn btn-sm btn-red" type="button" onclick="window.setUserLicense('${escapeHtml(id)}',0)">Off</button></div></div>`;
+      }).join("") || `<div style="color:#64748b;font-size:11.5px;padding:6px;">Aucun utilisateur.</div>`;
+    }
+    if (searchEl && !searchEl.dataset.bound) { searchEl.dataset.bound = "1"; searchEl.addEventListener("input", renderAdminUsers); }
+    if (filterEl && !filterEl.dataset.bound) { filterEl.dataset.bound = "1"; filterEl.addEventListener("change", renderAdminUsers); }
+
+    if (auth) {
+      const openGooglePicker = () => { provider.setCustomParameters({ prompt: "select_account" }); return authMod.signInWithPopup(auth, provider).catch(() => authMod.signInWithRedirect(auth, provider)); };
+      loginBtn.addEventListener("click", openGooglePicker); drawerConnectBtn.addEventListener("click", () => { closeDrawer(); openGooglePicker(); });
+      switchAccountBtn.addEventListener("click", () => { closeDrawer(); openGooglePicker(); });
+      logoutBtn.addEventListener("click", async () => { closeDrawer(); clearGoogleAccountCache(); await authMod.signOut(auth).catch(e => recordDiagnostic("LOGOUT", e)); });
+      dbMod.onSnapshot(dbMod.doc(db, "config", "app"), snap => { if (!snap.exists()) return; const d = snap.data() || {}; window.applyPaymentView(d); if (d.logoDataUrl) window.applyLogoView(d.logoDataUrl); }, () => {});
+
+      authMod.onAuthStateChanged(auth, async user => {
+        if (usersUnsub) { try { usersUnsub(); } catch (e) {} usersUnsub = null; }
+        cachedAdminUsers = [];
+        const adminSection = document.getElementById("adminUsersSection");
+        if (!user) {
+          window.appState.user = null; window.appState.isAdmin = false; boundShopId = null;
+          adminTabBtn.classList.add("hidden"); drawerAdminJumpBtn.classList.add("hidden"); mainTabs.classList.remove("has-admin");
+          adminSection?.classList.add("hidden"); if (adminListBox) adminListBox.innerHTML = "";
+          statusEl.textContent = getI18n().annexe.noUser; drawerAccountEmail.textContent = getI18n().annexe.noUser;
+          loginBtn.classList.remove("hidden"); drawerConnectBtn.classList.remove("hidden"); switchAccountBtn.classList.add("hidden"); logoutBtn.classList.add("hidden");
+          window.renderApp(); return;
+        }
+        saveGoogleAccountCache(user); window.appState.user = user; statusEl.textContent = user.email || user.uid; drawerAccountEmail.textContent = user.email || user.uid;
+        loginBtn.classList.add("hidden"); drawerConnectBtn.classList.add("hidden"); switchAccountBtn.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
+        const ownShopId = makeCode(user.uid); window.appState.ownShopId = ownShopId;
+        window.appState.isAdmin = user.email === "ousdic211@gmail.com";
+        adminTabBtn.classList.toggle("hidden", !window.appState.isAdmin); drawerAdminJumpBtn.classList.toggle("hidden", !window.appState.isAdmin); mainTabs.classList.toggle("has-admin", window.appState.isAdmin);
+
+        const userRef = dbMod.doc(db, "users", user.uid);
+        await dbMod.setDoc(userRef, { email: user.email || "", displayName: user.displayName || "", lastSeenAt: Date.now() }, { merge: true }).catch(() => {});
+        const uSnap = await dbMod.getDoc(userRef).catch(() => null), userDocData = uSnap && uSnap.exists() ? uSnap.data() : {};
+        const lic = window.evaluateLicense(userDocData, window.appState.isAdmin);
+        window.appState.ownLicense = lic; if (lic.active) saveCachedLicense(user.uid, ownShopId, lic);
+        window.recomputeEffectiveLicense();
+
+        if (window.appState.isAdmin) {
+          adminSection?.classList.remove("hidden");
+          usersUnsub = dbMod.onSnapshot(dbMod.query(dbMod.collection(db, "users"), dbMod.limit(200)), snap => {
+            cachedAdminUsers = snap.docs.map(docSnap => { const u = docSnap.data() || {}; return { id: docSnap.id, u, ev: window.evaluateLicense(u, false) }; });
+            renderAdminUsers(); syncAdminLicenseAlerts(cachedAdminUsers);
+          }, () => {});
+        } else { adminSection?.classList.add("hidden"); if (adminListBox) adminListBox.innerHTML = ""; }
+
+        const activeShopId = await resolveTargetShopId(user, ownShopId, userDocData);
+        await bindShop(user, activeShopId);
+      });
+    }
+  </script>
+
+  <script>
+    (function enableFullShopTranslation() {
+      const LANG_DICT = {
+        fr: {
+          "Non connecté": "Non connecté", "Alertes": "Alertes", "Menu & Paramètres": "Menu & Paramètres",
+          "Nouvelle vente & panier rapide": "Nouvelle vente & panier rapide", "Ajouter au panier": "Ajouter au panier",
+          "Vente directe": "Vente directe", "Encaisser le panier": "Encaisser le panier", "Calendrier des ventes": "Calendrier des ventes",
+          "Ajouter un produit / accessoire": "Ajouter un produit / accessoire", "Enregistrer le produit": "Enregistrer le produit",
+          "Carnet crédit client": "Carnet crédit client", "Dossiers réparation / SAV": "Dossiers réparation / SAV",
+          "Clients & fidélité": "Clients & fidélité", "Dépenses & charges boutique": "Dépenses & charges boutique",
+          "Bilan FCFA & clôture caisse": "Bilan FCFA & clôture caisse", "Boutique partagée & employés": "Boutique partagée & employés",
+          "Panneau Administrateur": "Panneau Administrateur", "🔍 Produit / employé...": "🔍 Produit / employé...",
+          "🔍 Rechercher nom, modèle ou SKU...": "🔍 Rechercher nom, modèle ou SKU...", "🔍 Rechercher email...": "🔍 Rechercher email..."
+        },
+        en: {
+          "Non connecté": "Signed out", "Alertes": "Alerts", "Menu & Paramètres": "Menu & Settings",
+          "Nouvelle vente & panier rapide": "New sale & quick cart", "Ajouter au panier": "Add to cart",
+          "Vente directe": "Direct sale", "Encaisser le panier": "Checkout cart", "Calendrier des ventes": "Sales calendar",
+          "Ajouter un produit / accessoire": "Add product / accessory", "Enregistrer le produit": "Save product",
+          "Carnet crédit client": "Customer credit ledger", "Dossiers réparation / SAV": "Repair / Service tickets",
+          "Clients & fidélité": "Clients & loyalty", "Dépenses & charges boutique": "Shop expenses",
+          "Bilan FCFA & clôture caisse": "FCFA report & shift close", "Boutique partagée & employés": "Shared shop & staff",
+          "Panneau Administrateur": "Admin Panel", "🔍 Produit / employé...": "🔍 Product / staff...",
+          "🔍 Rechercher nom, modèle ou SKU...": "🔍 Search name, model or SKU...", "🔍 Rechercher email...": "🔍 Search email..."
+        },
+        bm: {
+          "Non connecté": "Ma don", "Alertes": "Lasɔli", "Menu & Paramètres": "Wɛrɛw & Labɛnni",
+          "Nouvelle vente & panier rapide": "Feere kura ani sɔgɔ", "Ajouter au panier": "A don sɔgɔ la",
+          "Vente directe": "Feere sɛbɛn", "Encaisser le panier": "Sɔgɔ sara", "Calendrier des ventes": "Feerew ka tile",
+          "Ajouter un produit / accessoire": "Fɛɛrɛ fara a kan", "Enregistrer le produit": "Fɛɛrɛ mara",
+          "Carnet crédit client": "Sancɛw ka juru sɛbɛ", "Dossiers réparation / SAV": "Dilanni dosiyew",
+          "Clients & fidélité": "Sancɛw & jɛɲɔgɔnya", "Dépenses & charges boutique": "Butiki musakaw",
+          "Bilan FCFA & clôture caisse": "FCFA jate ani kɛsi datugu", "Boutique partagée & employés": "Butiki jɛlen ani baarakɛlaw",
+          "Panneau Administrateur": "Kuntigi yɔrɔ", "🔍 Produit / employé...": "🔍 Fɛɛrɛ / baarakɛla...",
+          "🔍 Rechercher nom, modèle ou SKU...": "🔍 Fɛɛrɛ tɔgɔ ɲini...", "🔍 Rechercher email...": "🔍 Imɛli ɲini..."
+        }
+      };
+      const reverseMap = new Map();
+      Object.values(LANG_DICT).forEach(dict => Object.entries(dict).forEach(([fr, val]) => { reverseMap.set(String(val).trim(), fr); reverseMap.set(String(fr).trim(), fr); }));
+      const origText = new WeakMap(), origAttr = new WeakMap();
+
+      function applyDict(lang) {
+        const dict = LANG_DICT[lang] || LANG_DICT.fr;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+          acceptNode(n) { const p = n.parentElement; return (!p || ["SCRIPT", "STYLE", "NOSCRIPT", "OPTION"].includes(p.tagName) || !n.nodeValue?.trim()) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT; }
+        });
+        let cur;
+        while ((cur = walker.nextNode())) {
+          if (!origText.has(cur)) origText.set(cur, cur.nodeValue);
+          const raw = origText.get(cur), tr = raw.trim(), key = reverseMap.get(tr) || tr;
+          if (dict[key]) cur.nodeValue = raw.replace(tr, dict[key]);
+        }
+        document.querySelectorAll("[placeholder],[title]").forEach(el => {
+          ["placeholder", "title"].forEach(attr => {
+            if (!el.hasAttribute(attr)) return;
+            const map = origAttr.get(el) || {};
+            if (!(attr in map)) { map[attr] = el.getAttribute(attr); origAttr.set(el, map); }
+            const raw = map[attr], tr = String(raw || "").trim(), key = reverseMap.get(tr) || tr;
+            if (dict[key]) el.setAttribute(attr, dict[key]);
+          });
+        });
+      }
+
+      const prevApplyLang = window.applyLang;
+      window.addEventListener("DOMContentLoaded", () => {
+        const lang = (window.appState && window.appState.lang) || localStorage.getItem("lafia_lang") || "fr";
+        applyDict(lang);
+        document.querySelectorAll(".lang-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            window.appState.lang = btn.dataset.lang || "fr";
+            localStorage.setItem("lafia_lang", window.appState.lang);
+            if (typeof prevApplyLang === "function") prevApplyLang();
+            applyLang();
+            applyDict(window.appState.lang);
+            window.renderApp();
+          });
+        });
+      });
+    })();
+  </script>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
+    }
+  </script>
+</body>
+</html>
