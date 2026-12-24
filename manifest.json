@@ -1,7 +1,7 @@
 {
   "name": "LAFIA BOUTIQUE",
   "short_name": "LAFIA",
-  "description": "Gestion de boutique, stock, ventes, crédits et SAV — hors ligne et temps réel.",
+  "description": "Caisse, stock, SAV, crédits et équipe multi-boutiques.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -21,6 +21,18 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Nouvelle vente",
+      "short_name": "Vente",
+      "url": "./index.html#vente"
+    },
+    {
+      "name": "Stock & SAV",
+      "short_name": "Stock",
+      "url": "./index.html#stock"
     }
   ]
 }
