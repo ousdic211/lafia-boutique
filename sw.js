@@ -39,13 +39,16 @@ self.addEventListener("fetch", event => {
     event.respondWith(
       fetch(req)
         .then(res => {
-          if (res && res.ok) {
+          if (res && res.ok && res.type === "basic") {
             const copy = res.clone();
             caches.open(CACHE_NAME).then(c => c.put("./index.html", copy)).catch(() => {});
           }
           return res;
         })
-        .catch(() => caches.match("./index.html"))
+        .catch(async () => {
+          const cachedIndex = await caches.match("./index.html");
+          return cachedIndex || caches.match("./");
+        })
     );
     return;
   }
@@ -54,7 +57,7 @@ self.addEventListener("fetch", event => {
     caches.match(req).then(cached => {
       if (cached) return cached;
       return fetch(req).then(res => {
-        if (res && res.ok) {
+        if (res && res.ok && res.type === "basic") {
           const copy = res.clone();
           caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
         }
