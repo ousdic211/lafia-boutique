@@ -1,13 +1,14 @@
 {
   "name": "LAFIA BOUTIQUE",
-  "short_name": "LafiaBoutique",
-  "description": "Ventes rapides, calendrier, stock, crédits clients, SAV et bilan FCFA.",
+  "short_name": "LAFIA",
+  "description": "Ventes rapides, stock, crédits clients, SAV et bilan en FCFA.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
   "background_color": "#0b3fd6",
   "theme_color": "#0b3fd6",
+  "lang": "fr",
   "icons": [
     {
       "src": "./IMG_7129.png",
