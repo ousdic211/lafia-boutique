@@ -2,7 +2,6 @@ const CACHE_NAME = "lafia-boutique-v11-23";
 const ASSETS = [
   "./",
   "./index.html",
-  "./app.html",
   "./manifest.json",
   "./IMG_7129.png",
   "./video_1.mov"
@@ -18,39 +17,55 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+      Promise.all(
+        keys
+          .filter((key) => key !== CACHE_NAME && key.startsWith("lafia-boutique-"))
+          .map((key) => caches.delete(key))
+      )
     )
   );
   self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  const url = new URL(event.request.url);
-  if (url.origin !== self.location.origin) return;
+  const req = event.request;
+  if (req.method !== "GET") return;
 
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      const networkFetch = fetch(event.request)
+  const url = new URL(req.url);
+  // Ne jamais mettre en cache les requêtes Firebase / Google Auth / API externes
+  if (
+    url.origin !== self.location.origin ||
+    url.hostname.includes("firestore.googleapis.com") ||
+    url.hostname.includes("googleapis.com")
+  ) {
+    return;
+  }
+
+  // Navigation HTML : réseau d'abord, repli sur index.html en cache
+  if (req.mode === "navigate") {
+    event.respondWith(
+      fetch(req)
         .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy)).catch(() => {});
-          }
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put("./index.html", copy)).catch(() => {});
           return res;
         })
-        .catch(() => cached);
-      return cached || networkFetch;
-    })
-  );
-});
+        .catch(() => caches.match("./index.html"))
+    );
+    return;
+  }
 
-self.addEventListener("notificationclick", (event) => {
-  event.notification.close();
-  event.waitUntil(
-    clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
-      if (list.length) return list[0].focus();
-      return clients.openWindow("./app.html");
+  // Assets locaux : cache d'abord, puis réseau
+  event.respondWith(
+    caches.match(req).then((cached) => {
+      if (cached) return cached;
+      return fetch(req).then((res) => {
+        if (res && res.status === 200) {
+          const copy = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      });
     })
   );
 });
