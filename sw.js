@@ -1,10 +1,5 @@
-const CACHE_NAME = "lafia-boutique-v11-22";
-const ASSETS = [
-  "./",
-  "./index.html",
-  "./manifest.json",
-  "./IMG_7129.png"
-];
+const CACHE_NAME = "lafia-boutique-v11-24";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./IMG_7129.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(
@@ -22,41 +17,47 @@ self.addEventListener("activate", event => {
   self.clients.claim();
 });
 
-self.addEventListener("message", event => {
-  if (event.data && event.data.type === "SKIP_WAITING") {
-    self.skipWaiting();
-  }
+self.addEventListener("fetch", event => {
+  if (event.request.method !== "GET") return;
+  const url = new URL(event.request.url);
+  if (url.origin !== self.location.origin) return;
+  event.respondWith(
+    caches.match(event.request).then(cached =>
+      cached || fetch(event.request).then(resp => {
+        const copy = resp.clone();
+        caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {});
+        return resp;
+      }).catch(() => cached)
+    )
+  );
 });
 
-self.addEventListener("fetch", event => {
-  const req = event.request;
-  if (req.method !== "GET") return;
-  const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
-
-  if (req.mode === "navigate") {
-    event.respondWith(
-      fetch(req)
-        .then(res => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-          return res;
-        })
-        .catch(() => caches.match("./index.html"))
-    );
-    return;
+self.addEventListener("push", event => {
+  let payload = { title: "LAFIA BOUTIQUE", body: "Nouvelle alerte", url: "./" };
+  try {
+    if (event.data) payload = { ...payload, ...event.data.json() };
+  } catch (_) {
+    if (event.data) payload.body = event.data.text();
   }
+  event.waitUntil(
+    self.registration.showNotification(payload.title, {
+      body: payload.body,
+      icon: "./IMG_7129.png",
+      badge: "./IMG_7129.png",
+      data: { url: payload.url || "./" }
+    })
+  );
+});
 
-  event.respondWith(
-    caches.match(req).then(cached => {
-      if (cached) return cached;
-      return fetch(req).then(res => {
-        if (res && res.ok) {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
+self.addEventListener("notificationclick", event => {
+  event.notification.close();
+  const targetUrl = (event.notification.data && event.notification.data.url) || "./";
+  event.waitUntil(
+    clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+      for (const c of list) {
+        if ("focus" in c) return c.focus();
+      }
+      if (clients.openWindow) return clients.openWindow(targetUrl);
     })
   );
 });
