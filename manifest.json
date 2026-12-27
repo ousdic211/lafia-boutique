@@ -1,5 +1,5 @@
 {
-  "id": "./index.html",
+  "id": "./",
   "name": "LAFIA BOUTIQUE",
   "short_name": "LAFIA",
   "description": "Ventes rapides, stock, crédits clients, SAV et bilan en FCFA.",
@@ -21,13 +21,7 @@
       "src": "./IMG_7129.png",
       "sizes": "512x512",
       "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "./IMG_7129.png",
-      "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "maskable"
+      "purpose": "any maskable"
     }
   ]
 }
