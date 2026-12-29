@@ -2,15 +2,13 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0b3fd6" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-  <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="preload" as="video" href="./video_1.mov" />
+  <link rel="icon" href="./IMG_7129.png" />
   <title>LAFIA BOUTIQUE — v11.23</title>
   <style>
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -99,7 +97,10 @@
     .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     label.field-lbl { display: block; font-size: 12px; font-weight: 800; color: #475569; margin-bottom: 4px; }
-    input, select, textarea { width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 12px; font-size: 16px; margin-bottom: 11px; background: #fff; font-weight: 600; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 2px solid #cbd5e1; border-radius: 12px;
+      font-size: 16px !important; margin-bottom: 11px; background: #fff; font-weight: 600; max-width: 100%;
+    }
     .total-preview { background: #f0fdf4; border: 1px solid #86efac; color: #166534; border-radius: 12px; padding: 10px 12px; font-weight: 900; font-size: 15px; margin-bottom: 11px; display: flex; justify-content: space-between; }
     .margin-warn { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; border-radius: 10px; padding: 7px 10px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
     .fav-strip { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
@@ -161,11 +162,11 @@
     .cal-day-amt { font-size: 9px; line-height: 1; text-align: center; opacity: 0.92; word-break: break-word; }
     .cal-detail-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; }
     .cal-filters { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
-    .cal-filters input, .cal-filters select { margin-bottom: 0; padding: 7px 9px; font-size: 13px; }
+    .cal-filters input, .cal-filters select { margin-bottom: 0; padding: 7px 9px; }
 
     .admin-users-box { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px; padding: 10px; margin-top: 6px; }
     .admin-users-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; align-items: center; }
-    .admin-users-toolbar input, .admin-users-toolbar select { margin-bottom: 0; padding: 6px 8px; font-size: 12px; }
+    .admin-users-toolbar input, .admin-users-toolbar select { margin-bottom: 0; padding: 6px 8px; }
     .admin-users-list { max-height: 280px; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; }
     .admin-user-row { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 5px 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11px; }
     .admin-user-row.expired { border-color: #ef4444; background: #fef2f2; }
@@ -184,7 +185,7 @@
     .member-row { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 8px 10px; margin-bottom: 6px; display: flex; flex-direction: column; gap: 6px; }
     .member-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .member-edit-row { display: flex; gap: 6px; align-items: center; }
-    .member-edit-row input { margin-bottom: 0; padding: 6px 8px; font-size: 13px; flex: 1; }
+    .member-edit-row input { margin-bottom: 0; padding: 6px 8px; flex: 1; }
 
     .sale-item-card {
       background: #fff; border: 1px solid #cbd5e1; border-radius: 8px;
@@ -223,7 +224,7 @@
 <body>
   <!-- Animation d'ouverture 3s (video_1.mov + repli hors ligne) -->
   <div id="splashScreen" class="splash" aria-hidden="true" title="Toucher pour passer">
-    <video id="splashVideo" src="./video_1.mov" autoplay muted playsinline preload="auto"></video>
+    <video id="splashVideo" src="./video_1.mov" autoplay muted playsinline preload="metadata"></video>
     <div id="splashFallback" class="splash-fallback">
       <div class="splash-ghost">👻</div>
       <div class="splash-pill">Ventes rapides • Stock • Crédits clients</div>
@@ -338,7 +339,7 @@
         <div class="grid-2" style="margin-bottom:4px;">
           <div>
             <label id="lblSaleFilter" class="field-lbl">1. Produit (filtre rapide)</label>
-            <input id="saleProductSearch" type="search" placeholder="🔍 Filtrer nom ou SKU..." style="margin-bottom:6px;padding:8px 10px;font-size:14px;" />
+            <input id="saleProductSearch" type="search" placeholder="🔍 Filtrer nom ou SKU..." style="margin-bottom:6px;padding:8px 10px;" />
           </div>
           <div>
             <label id="lblQuickQty" class="field-lbl">Quantité rapide</label>
@@ -487,7 +488,7 @@
             <button class="chip" data-cat="Boutique" type="button">🛍️ Boutique</button>
           </div>
           <div class="grid-2" style="margin-bottom:4px;">
-            <input id="stockSearch" type="search" placeholder="🔍 Rechercher nom, modèle ou SKU..." style="margin-bottom:8px;padding:10px;font-size:14px;" />
+            <input id="stockSearch" type="search" placeholder="🔍 Rechercher nom, modèle ou SKU..." style="margin-bottom:8px;padding:10px;" />
             <div style="display:flex;gap:6px;margin-bottom:8px;">
               <button id="lowOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">🚨 Stock bas</button>
               <button id="outOnlyBtn" class="btn btn-sm" type="button" style="flex:1;">⛔ Rupture</button>
@@ -681,7 +682,7 @@
       <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
         <button id="adminLogoPreview" class="logo" type="button" style="width:56px;height:56px;">LB</button>
         <div style="flex:1;">
-          <input id="adminLogoInput" type="file" accept="image/png,image/jpeg,image/webp" style="margin-bottom:6px;padding:8px;font-size:13px;" />
+          <input id="adminLogoInput" type="file" accept="image/png,image/jpeg,image/webp" style="margin-bottom:6px;padding:8px;" />
           <button id="resetLogoBtn" class="btn btn-sm" type="button">Réinitialiser (IMG_7129.png)</button>
         </div>
       </div>
@@ -704,6 +705,20 @@
       </div>
       <button id="savePayConfigBtn" class="btn btn-primary btn-sm" type="button">Enregistrer</button>
 
+      <div id="adminVisitorsSection" class="hidden" style="margin-top:14px;">
+        <div class="card-head" style="margin-bottom:6px;">
+          <h4 style="margin:0;">📊 Visiteurs appli &amp; cinéma</h4>
+          <span id="adminVisitorsTodayBadge" class="badge badge-info">0 aujourd'hui</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><div style="font-size:12px;color:#475569;">Visites totales (sessions)</div><div id="kpiVisTotal" class="kpi-val">0</div></div>
+          <div class="kpi"><div style="font-size:12px;color:#475569;">Visiteurs uniques (comptes)</div><div id="kpiVisUnique" class="kpi-val">0</div></div>
+          <div class="kpi"><div style="font-size:12px;color:#475569;">Vues splash / cinéma</div><div id="kpiCinemaViews" class="kpi-val">0</div></div>
+          <div class="kpi"><div style="font-size:12px;color:#475569;">Sessions aujourd'hui</div><div id="kpiVisToday" class="kpi-val">0</div></div>
+        </div>
+        <div class="breakdown-box" id="adminVisitorsRecent" style="font-size:12px;color:#475569;">En attente des données...</div>
+      </div>
+
       <div id="adminLiveSection" class="hidden" style="margin-top:14px;">
         <div class="card-head" style="margin-bottom:6px;">
           <h4 style="margin:0;">🟢 Utilisateurs en ligne / hors ligne (par email)</h4>
@@ -720,8 +735,8 @@
               <option value="online">En ligne</option>
               <option value="offline">Hors ligne</option>
             </select>
-            <label style="font-size:11px;font-weight:800;">Du <input id="adminRangeFrom" type="date" style="width:auto;display:inline-block;padding:4px 6px;font-size:11px;" /></label>
-            <label style="font-size:11px;font-weight:800;">Au <input id="adminRangeTo" type="date" style="width:auto;display:inline-block;padding:4px 6px;font-size:11px;" /></label>
+            <label style="font-size:11px;font-weight:800;">Du <input id="adminRangeFrom" type="date" style="width:auto;display:inline-block;padding:4px 6px;" /></label>
+            <label style="font-size:11px;font-weight:800;">Au <input id="adminRangeTo" type="date" style="width:auto;display:inline-block;padding:4px 6px;" /></label>
             <button id="adminRangeResetBtn" class="btn btn-sm" type="button">Reset dates</button>
           </div>
           <div id="adminRangeSummary" style="font-size:11px;color:#475569;margin-bottom:6px;">Période : temps réel complet</div>
@@ -915,6 +930,11 @@
         e.stopPropagation();
       }, { passive: false, capture: true });
       document.addEventListener("gesturestart", e => { e.preventDefault(); }, { passive: false });
+      document.addEventListener("focusout", () => {
+        setTimeout(() => {
+          window.scrollTo({ top: window.scrollY, left: 0, behavior: "instant" });
+        }, 120);
+      });
     })();
 
     const APP_VERSION = "v11_23";
@@ -1589,7 +1609,7 @@
       });
     });
 
-    // Animation d'ouverture video_1.mov (3s) + repli hors ligne
+    // Animation d'ouverture video_1.mov (3s) + repli hors ligne + suivi vue cinéma
     const splashEl = document.getElementById("splashScreen");
     const splashVideo = document.getElementById("splashVideo");
     const splashFallback = document.getElementById("splashFallback");
@@ -1604,6 +1624,7 @@
       if (!splashEl) return;
       clearTimeout(splashTimer); clearTimeout(splashHideTimer);
       splashEl.classList.remove("fade-out", "hidden");
+      if (window.fbTrackCinemaView) window.fbTrackCinemaView().catch(() => {});
       if (splashVideo) {
         splashVideo.currentTime = 0;
         splashVideo.play().then(() => { if (splashFallback) splashFallback.style.display = "none"; }).catch(() => { if (splashFallback) splashFallback.style.display = "flex"; });
@@ -2503,7 +2524,11 @@
       else if (license && license.kind === "expired") proText = ui.proExp(sales.length);
       document.getElementById("proInfo").textContent = proText;
 
-      if (!window.appState.isAdmin) { document.getElementById("adminUsersSection")?.classList.add("hidden"); document.getElementById("adminLiveSection")?.classList.add("hidden"); }
+      if (!window.appState.isAdmin) {
+        document.getElementById("adminUsersSection")?.classList.add("hidden");
+        document.getElementById("adminLiveSection")?.classList.add("hidden");
+        document.getElementById("adminVisitorsSection")?.classList.add("hidden");
+      }
       syncUserLicenseExpiryWarning(); window.renderShopUI(); renderSalesCalendar();
       window.reapplyTranslationDict();
     };
@@ -2644,511 +2669,634 @@
       const csv = rows.map(r => r.map(v => `"${String(v ?? "").replace(/"/g, '""')}"`).join(";")).join("\n");
       const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" })); a.download = filename; a.click();
     };
-    document.getElementById("csvBtn").addEventListener("click", () => downloadCsv("lafia-ventes.csv", [["Date", "Employé", "Produit", "Qte", "Paiement", "Origine", "Total", "Gain"], ...window.appState.sales.map(s => [formatDateTime(s.createdAt), window.getSaleSellerLabel(s), s.productName, s.qty, s.payment, getSaleOriginLabel(s), s.total, isOwnerOrAdmin() ? getSaleProfit(s, window.appState.products) : ""])]));
-    document.getElementById("csvAllBtn").addEventListener("click", () => {
-      downloadCsv("lafia-charges.csv", [["Date", "Motif", "Paiement", "Montant"], ...(window.appState.expenses || []).map(x => [formatDateTime(x.createdAt), x.label, x.payment, x.amount])]);
-      downloadCsv("lafia-credits.csv", [["Client", "Téléphone", "Initial", "Reste", "Note"], ...(window.appState.credits || []).map(c => [c.client, c.phone, c.amount, c.remaining, c.note])]);
-      downloadCsv("lafia-clotures.csv", [["Date", "Attendu", "Compté", "Écart"], ...(window.appState.shifts || []).map(sh => [sh.date, sh.expected, sh.counted, sh.diff])]);
-      window.showToast("Exports CSV complets générés");
-    });
+    document.getElementById("csvBtn").addEventListener("click", () => downloadCsv("lafia-ventes.csv", [["Date", "Employé", "Produit", "Qté", "Paiement", "Origine", "Total"], ...window.appState.sales.map(s => [formatDateTime(s.createdAt), window.getSaleSellerLabel(s), s.productName, s.qty, s.payment, getSaleOriginLabel(s), s.total])]));
+    document.getElementById("csvAllBtn").addEventListener("click", () => downloadCsv("lafia-complet.csv", [["Type", "Nom", "Détail", "Montant", "Date"], ...window.appState.products.map(p => ["Stock", p.name, p.sku || p.category, p.stock, formatDateTime(p.createdAt)]), ...window.appState.sales.map(s => ["Vente", s.productName, `${window.getSaleSellerLabel(s)} • ${s.payment}`, s.total, formatDateTime(s.createdAt)]), ...window.appState.expenses.map(e => ["Charge", e.label, e.payment, -e.amount, formatDateTime(e.createdAt)])]));
 
     document.getElementById("backupJsonBtn").addEventListener("click", () => {
-      const dump = {}; ALLOWED_STORE_KEYS.forEach(k => { dump[k] = window.appState[k]; });
-      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ version: APP_VERSION, exportedAt: Date.now(), data: dump }, null, 2)], { type: "application/json" }));
+      const data = {}; ALLOWED_STORE_KEYS.forEach(k => { data[k] = window.appState[k]; });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: "LAFIA BOUTIQUE", version: APP_VERSION, exportedAt: Date.now(), data }, null, 2)], { type: "application/json" }));
       a.download = `lafia-backup-${toDayKeyLocal(Date.now())}.json`; a.click();
     });
-    document.getElementById("restoreJsonInput").addEventListener("change", async e => {
+    document.getElementById("restoreJsonInput").addEventListener("change", e => {
       const file = e.target.files && e.target.files[0]; if (!file) return;
-      const fileName = String(file.name || "backup.json").slice(0, 100);
-      const res = await askConfirm("Restaurer JSON", `Importer "${fileName}" dans cette boutique ?`); if (!res.ok) return;
-      try {
-        const parsed = JSON.parse(await file.text()); const rawData = parsed && parsed.data ? parsed.data : parsed;
-        const clean = sanitizeImportedStore(rawData, fileName); if (!clean) return window.showToast("Fichier JSON invalide");
-        const impRecord = { id: "imp_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), fileName, salesCount: clean.sales.length, productsCount: clean.products.length, by: window.appState.authUser?.email || window.appState.cachedAccount?.email || "Boutique", importedAt: Date.now() };
-        const mergeById = (existing, incoming) => { const map = new Map(); (existing || []).forEach(x => { if (x && x.id) map.set(x.id, x); }); (incoming || []).forEach(x => { if (x && x.id) map.set(x.id, x); }); return Array.from(map.values()).slice(0, 5000); };
-        ALLOWED_STORE_KEYS.forEach(k => { if (k === "imports") { localStore.imports = [impRecord, ...(localStore.imports || [])].slice(0, 100); window.appState.imports = localStore.imports; } else { localStore[k] = mergeById(localStore[k], clean[k]); window.appState[k] = localStore[k]; } });
-        saveLocal();
-        if (window.fbSaveDoc && navigator.onLine && window.appState.authUser) {
-          for (const k of ["products", "sales", "credits", "repairs", "clients", "expenses", "shifts", "imports"]) {
-            for (const doc of (clean[k] || []).slice(0, 200)) await window.fbSaveDoc(k, doc).catch(() => {});
-          }
-          await window.fbSaveDoc("imports", impRecord).catch(() => {});
-        }
-        pushAudit(`Import "${fileName}" (${clean.sales.length} ventes, ${clean.products.length} produits)`);
-        window.renderApp(); window.showToast("Sauvegarde importée (fusionnée)");
-      } catch (err) { recordDiagnostic("RESTORE", err); }
-      e.target.value = "";
-    });
-
-    window.applyLogoView(window.appState.logoDataUrl); applyLang(); loadCustomRingtone(); window.renderApp();
-  </script>
-
-  <script type="module">
-    import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, runTransaction, writeBatch, query, where, deleteField, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyAptaT7BeWbQH0v9Lbna_Z0ZFjn26u7wK4",
-      authDomain: "lafia-boutique.firebaseapp.com",
-      projectId: "lafia-boutique",
-      storageBucket: "lafia-boutique.firebasestorage.app",
-      messagingSenderId: "710848828421",
-      appId: "1:710848828421:web:d4c9f8c808344991d3786c"
-    };
-
-    const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
-    const auth = getAuth(app), db = getFirestore(app);
-    const provider = new GoogleAuthProvider(); provider.setCustomParameters({ prompt: "select_account" });
-    const ADMIN_EMAIL = ADMIN_EMAIL_GLOBAL;
-
-    let currentUser = null, currentShopId = null, ownShopId = null, shopData = null, shopUnsubs = [], adminUnsubs = [], usersCache = [], livePresenceCache = [], heartbeatTimer = null, isAdminUser = false, isSwitchingAccount = false, lastNotifKey = "";
-    let adminFilterState = { search: "", filter: "all" };
-    let adminLiveState = { search: "", filter: "all", from: "", to: "" };
-    let presenceFeatureEnabled = true;
-
-    const shopCol = (shopId, name) => collection(db, "shops", shopId, name);
-    const shopDoc = (shopId, name, id) => doc(db, "shops", shopId, name, id);
-    const normalizeEmailMod = e => String(e || "").trim().toLowerCase();
-    const isAdminAccount = u => Boolean(u && normalizeEmailMod(u.email) === ADMIN_EMAIL);
-    const hasAdminAccess = () => Boolean(isAdminUser || isAdminAccount(currentUser));
-    const hasShopOwnerAccess = () => Boolean(hasAdminAccess() || (currentUser && shopData && shopData.ownerUid === currentUser.uid));
-    const cleanShopId = raw => { const s = String(raw || "").trim().toUpperCase().replace(/[^A-Z0-9_-]/g, ""); return (s.length >= 4 && s.length <= 40) ? s : null; };
-
-    function setAdminVisibility(isAdmin) {
-      isAdminUser = Boolean(isAdmin);
-      window.appState.isAdmin = isAdminUser;
-      syncAdminVisibility();
-      if (!isAdminUser) {
-        adminUnsubs.forEach(fn => { try { fn(); } catch (_) {} }); adminUnsubs = [];
-        usersCache = []; livePresenceCache = [];
-        document.getElementById("adminUsersSection")?.classList.add("hidden");
-        document.getElementById("adminLiveSection")?.classList.add("hidden");
-        const activeAdminTab = document.querySelector('#mainTabs .tab-btn[data-tab="admin"].active');
-        if (activeAdminTab) document.querySelector('#mainTabs .tab-btn[data-tab="vente"]')?.click();
-      }
-    }
-
-    function updateHeaderStatus(user) {
-      const statusEl = document.getElementById("userStatus"), drawerEmailEl = document.getElementById("drawerAccountEmail"), loginBtn = document.getElementById("loginBtn"), drawerConnectBtn = document.getElementById("drawerConnectBtn"), switchBtn = document.getElementById("switchAccountBtn"), logoutBtn = document.getElementById("logoutBtn");
-      const cached = window.appState.cachedAccount;
-      if (user) {
-        const isAdm = isAdminAccount(user);
-        statusEl.textContent = (user.email || user.uid) + (isAdm ? " • ADMIN" : "");
-        if (drawerEmailEl) drawerEmailEl.textContent = user.email || user.uid;
-        loginBtn.textContent = isAdm ? "ADMIN" : "OK";
-        if (drawerConnectBtn) drawerConnectBtn.textContent = "Connecté";
-        switchBtn?.classList.remove("hidden"); logoutBtn?.classList.remove("hidden");
-      } else if (cached && cached.uid) {
-        const isAdm = isAdminAccount(cached);
-        statusEl.textContent = `${cached.email || cached.uid} • Hors ligne${isAdm ? " • ADMIN" : ""}`;
-        if (drawerEmailEl) drawerEmailEl.textContent = `${cached.email || cached.uid} (hors ligne)`;
-        loginBtn.textContent = navigator.onLine ? "Google" : "Hors ligne";
-        if (drawerConnectBtn) drawerConnectBtn.textContent = "Reconnecter Google";
-        switchBtn?.classList.remove("hidden"); logoutBtn?.classList.remove("hidden");
-      } else {
-        statusEl.textContent = getI18n().annexe.noUser;
-        if (drawerEmailEl) drawerEmailEl.textContent = getI18n().annexe.noUser;
-        loginBtn.textContent = "Google";
-        if (drawerConnectBtn) drawerConnectBtn.textContent = "Connexion Google";
-        switchBtn?.classList.add("hidden"); logoutBtn?.classList.add("hidden");
-      }
-    }
-
-    function recomputeEffectiveLicense() {
-      const u = currentUser || window.appState.cachedAccount;
-      const isAdm = Boolean(isAdminUser || isAdminAccount(u));
-      const ownLic = window.evaluateLicense(window.appState.user || {}, isAdm);
-      const cachedLic = (!ownLic.active && u) ? loadCachedLicense(u.uid, currentShopId || ownShopId) : null;
-      const effectiveOwn = ownLic.active ? ownLic : (cachedLic || ownLic);
-      const ownerLic = window.appState.ownerLicense;
-      const isMemberOfOtherShop = Boolean(u && ownShopId && currentShopId && currentShopId !== ownShopId);
-      let effective = effectiveOwn;
-      if (isAdm) effective = { active: true, kind: "lifetime", expiresAt: null, daysLeft: null, source: "admin" };
-      else if (isMemberOfOtherShop && ownerLic && ownerLic.active) effective = { ...ownerLic, source: "shop_owner" };
-      window.appState.ownLicense = effectiveOwn; window.appState.license = effective; window.appState.isPro = Boolean(effective.active);
-      if (u && effective.active) saveCachedLicense(u.uid, currentShopId || ownShopId, effective);
-      window.renderApp();
-    }
-    window.recomputeEffectiveLicense = recomputeEffectiveLicense;
-
-    function detachShopListeners() { shopUnsubs.forEach(fn => { try { fn(); } catch (_) {} }); shopUnsubs = []; }
-    function clearShopState() { detachShopListeners(); currentShopId = null; window.currentShopId = null; shopData = null; window.appState.shopId = null; window.appState.shopData = null; window.appState.ownerLicense = null; }
-
-    function attachShopListeners(shopId) {
-      detachShopListeners(); currentShopId = shopId; window.currentShopId = shopId; window.appState.shopId = shopId;
-      window.switchStoreShop(shopId); window.renderShopUI();
-      shopUnsubs.push(onSnapshot(doc(db, "shops", shopId), async snap => {
-        if (!snap.exists()) return;
-        shopData = { id: snap.id, ...snap.data() }; window.appState.shopData = shopData;
-        if (currentUser && shopData.ownerUid && shopData.ownerUid !== currentUser.uid) {
-          try { const ownerSnap = await getDoc(doc(db, "users", shopData.ownerUid)); window.appState.ownerLicense = ownerSnap.exists() ? window.evaluateLicense(ownerSnap.data(), false) : null; } catch (_) {}
-        } else window.appState.ownerLicense = null;
-        recomputeEffectiveLicense(); window.renderShopUI();
-      }));
-      const cols = ["products", "sales", "saleEvents", "notifications", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts", "imports", "exchanges"];
-      cols.forEach(colName => {
-        shopUnsubs.push(onSnapshot(shopCol(shopId, colName), snap => {
-          const rows = []; snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
-          if (colName === "sales") {
-            const localOnly = (localStore.sales || []).filter(s => s && s.source === "import" && !rows.some(r => r.id === s.id));
-            rows.push(...localOnly);
-          }
-          if (colName === "saleEvents") {
-            const prevIds = window.appState.seenEventIds || new Set(), cancels = rows.filter(e => e.action === "cancel" && e.actorUid && (!currentUser || e.actorUid !== currentUser.uid));
-            const newCancels = cancels.filter(e => !prevIds.has(e.id));
-            rows.forEach(e => prevIds.add(e.id)); window.appState.seenEventIds = prevIds;
-            if (newCancels.length && shopData && currentUser && shopData.ownerUid === currentUser.uid) {
-              const last = newCancels[0];
-              window.appState.unseenCancelCount = clampNum(window.appState.unseenCancelCount, 0, 0) + newCancels.length;
-              window.playChorus("delete");
-              window.showToast(`🚨 ${last.actorName || "Employé"} a annulé ${last.productName} (${fmt(last.total)})`);
-              sendSystemNotification("Annulation employé", `${last.actorName || "Employé"} : ${last.productName} (${fmt(last.total)})`);
-            }
-          }
-          localStore[colName] = rows; window.appState[colName] = rows; saveLocal(); window.renderApp();
-        }));
-      });
-    }
-
-    async function ensureUserAndShop(user) {
-      const userRef = doc(db, "users", user.uid), snap = await getDoc(userRef);
-      let userData = snap.exists() ? snap.data() : {};
-      const emailLower = normalizeEmailMod(user.email), isAdm = emailLower === ADMIN_EMAIL;
-      const patch = { uid: user.uid, email: user.email || "", emailLower, displayName: user.displayName || "", lastLoginAt: Date.now(), updatedAt: serverTimestamp() };
-      if (!snap.exists()) { patch.createdAt = Date.now(); patch.isPro = false; patch.proExpiresAt = null; }
-      await setDoc(userRef, patch, { merge: true });
-      userData = { ...userData, ...patch };
-      if (isAdm && (!userData.isPro || userData.proExpiresAt !== null)) { await setDoc(userRef, { isPro: true, proPlan: "lifetime", proExpiresAt: null }, { merge: true }); userData.isPro = true; userData.proExpiresAt = null; }
-      window.appState.user = userData; ownShopId = userData.shopId || ("SHOP_" + user.uid.slice(0, 8).toUpperCase()); window.appState.ownShopId = ownShopId;
-      const ownShopRef = doc(db, "shops", ownShopId), ownShopSnap = await getDoc(ownShopRef);
-      if (!ownShopSnap.exists()) {
-        await setDoc(ownShopRef, { name: "Ma Boutique", ownerUid: user.uid, ownerEmail: user.email || "", inviteCode: ownShopId, members: [user.uid], memberMap: { [user.uid]: user.email || user.uid }, memberNames: { [user.uid]: "Patron" }, createdAt: Date.now() });
-      } else {
-        const sd = ownShopSnap.data() || {}, members = Array.isArray(sd.members) ? sd.members : [], memberMap = { ...(sd.memberMap || {}) }, memberNames = { ...(sd.memberNames || {}) };
-        let needUpdate = false;
-        if (!members.includes(user.uid)) { members.push(user.uid); needUpdate = true; }
-        if (user.email && memberMap[user.uid] !== user.email) { memberMap[user.uid] = user.email; needUpdate = true; }
-        if (sd.ownerUid === user.uid && !memberNames[user.uid]) { memberNames[user.uid] = "Patron"; needUpdate = true; }
-        if (needUpdate) await updateDoc(ownShopRef, { members, memberMap, memberNames }).catch(() => {});
-      }
-      if (!userData.shopId) await setDoc(userRef, { shopId: ownShopId }, { merge: true });
-      let targetShopId = ownShopId;
-      const savedActive = cleanShopId(getSavedActiveShop(user.uid));
-      if (savedActive && savedActive !== ownShopId) {
-        try { const joinedSnap = await getDoc(doc(db, "shops", savedActive)); if (joinedSnap.exists() && Array.isArray(joinedSnap.data().members) && joinedSnap.data().members.includes(user.uid)) targetShopId = savedActive; else setSavedActiveShop(user.uid, null); } catch (_) {}
-      }
-      setAdminVisibility(isAdm); recomputeEffectiveLicense(); attachShopListeners(targetShopId);
-    }
-
-    async function writePresence(status, extra = {}) {
-      if (!currentUser || !presenceFeatureEnabled || !navigator.onLine) return;
-      try {
-        const now = Date.now(), prevHist = (localStore.presenceLocal && localStore.presenceLocal.statusHistory) || [];
-        const statusHistory = appendPresenceHistory(prevHist, { status, at: now, email: currentUser.email || "" });
-        localStore.presenceLocal = { status, lastSeen: now, email: currentUser.email || "", statusHistory }; saveLocal();
-        await setDoc(doc(db, "presence", currentUser.uid), { uid: currentUser.uid, email: currentUser.email || "", emailLower: normalizeEmailMod(currentUser.email), shopId: currentShopId || ownShopId || "", isAdmin: hasAdminAccess(), status, lastSeen: now, statusHistory, updatedAt: serverTimestamp(), ...extra }, { merge: true });
-      } catch (_) {}
-    }
-    window.fbSyncOfflinePresence = async () => {
-      const p = localStore.presenceLocal;
-      if (!currentUser || !presenceFeatureEnabled || !navigator.onLine || !p) return;
-      try { await setDoc(doc(db, "presence", currentUser.uid), { status: navigator.onLine ? "online" : "offline", lastOfflineAt: p.lastOfflineAt || null, statusHistory: p.statusHistory || [], updatedAt: serverTimestamp() }, { merge: true }); } catch (_) {}
-    };
-
-    function startHeartbeat() {
-      stopHeartbeat(); if (!currentUser || !presenceFeatureEnabled) return;
-      writePresence("online");
-      heartbeatTimer = setInterval(() => { if (!document.hidden && navigator.onLine) writePresence("online"); }, 30000);
-    }
-    function stopHeartbeat() { if (heartbeatTimer) { clearInterval(heartbeatTimer); heartbeatTimer = null; } }
-
-    window.fbSaveNotification = async notif => { if (!currentUser || !notif || !notif.id) return; await setDoc(doc(db, "notifications", notif.id), notif, { merge: true }); };
-    window.fbMarkNotifRead = async id => { if (!currentUser || !id) return; await updateDoc(doc(db, "notifications", id), { read: true }).catch(() => {}); };
-    window.fbDeleteNotif = async id => { if (!currentUser || !id) return; await deleteDoc(doc(db, "notifications", id)).catch(() => {}); };
-
-    function attachAdminListeners() {
-      adminUnsubs.forEach(fn => { try { fn(); } catch (_) {} }); adminUnsubs = [];
-      if (!hasAdminAccess()) return;
-      document.getElementById("adminUsersSection")?.classList.remove("hidden");
-      document.getElementById("adminLiveSection")?.classList.remove("hidden");
-      adminUnsubs.push(onSnapshot(collection(db, "users"), snap => { usersCache = []; snap.forEach(d => usersCache.push({ id: d.id, ...d.data() })); renderAdminUsersList(); }));
-      adminUnsubs.push(onSnapshot(collection(db, "presence"), snap => { livePresenceCache = []; snap.forEach(d => livePresenceCache.push({ id: d.id, ...d.data() })); renderAdminLivePresence(); }));
-      adminUnsubs.push(onSnapshot(collection(db, "notifications"), snap => {
-        const rows = []; snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
-        rows.sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0));
-        window.appState.notifications = rows.slice(0, 200); localStore.notifications = window.appState.notifications; saveLocal();
-        const unread = rows.filter(r => !r.read);
-        if (unread.length) {
-          const top = unread[0], key = `${top.id}_${unread.length}`;
-          if (key !== lastNotifKey) { lastNotifKey = key; window.playChorus("chime"); window.showToast(`📩 ${top.title || "Notification"} : ${top.message || ""}`); sendSystemNotification(top.title || "LAFIA BOUTIQUE", top.message || ""); }
-        }
-        window.renderApp();
-      }));
-      adminUnsubs.push(onSnapshot(query(collection(db, "users"), where("paymentPending", "==", true)), snap => {
-        const lines = []; snap.forEach(d => { const u = d.data(); lines.push(`💳 Paiement à vérifier : ${escapeHtml(u.email || d.id)} (${fmt(u.paymentAmount || 0)})`); });
-        window.setAdminAlertLines(lines);
-      }));
-    }
-
-    function renderAdminLivePresence() {
-      const listEl = document.getElementById("adminLiveList"), badge = document.getElementById("adminLiveCountBadge"), summaryEl = document.getElementById("adminRangeSummary");
-      if (!listEl || !hasAdminAccess()) return;
-      const fromTs = adminLiveState.from ? new Date(adminLiveState.from + "T00:00:00").getTime() : 0;
-      const toTs = adminLiveState.to ? new Date(adminLiveState.to + "T23:59:59").getTime() : Infinity;
-      const hasRange = Boolean(adminLiveState.from || adminLiveState.to);
-      if (summaryEl) summaryEl.textContent = hasRange ? `Période : ${adminLiveState.from || "début"} → ${adminLiveState.to || "fin"}` : "Période : temps réel complet";
-      const byUid = new Map();
-      livePresenceCache.forEach(p => byUid.set(p.uid || p.id, p));
-      usersCache.forEach(u => { const uid = u.uid || u.id; if (!byUid.has(uid)) byUid.set(uid, { uid, email: u.email || "", shopId: u.shopId || "", lastSeen: u.lastLoginAt || 0, status: "offline", statusHistory: [] }); });
-      const now = Date.now(), q = adminLiveState.search.toLowerCase();
-      const rows = Array.from(byUid.values()).map(p => {
-        const hist = Array.isArray(p.statusHistory) ? p.statusHistory : [];
-        const rangeHist = hasRange ? hist.filter(h => clampNum(h.at, 0, 0) >= fromTs && clampNum(h.at, 0, 0) <= toTs) : hist;
-        const isOnline = p.status === "online" && (now - clampNum(p.lastSeen, 0, 0)) < 90000;
-        return { ...p, isOnline, rangeHist };
-      }).filter(p => {
-        if (q && !`${p.email || ""} ${p.shopId || ""}`.toLowerCase().includes(q)) return false;
-        if (adminLiveState.filter === "online" && !p.isOnline) return false;
-        if (adminLiveState.filter === "offline" && p.isOnline) return false;
-        if (hasRange) { const ls = clampNum(p.lastSeen, 0, 0); const matchLast = ls >= fromTs && ls <= toTs; if (!matchLast && !p.rangeHist.length) return false; }
-        return true;
-      }).sort((a, b) => (b.isOnline - a.isOnline) || (clampNum(b.lastSeen, 0, 0) - clampNum(a.lastSeen, 0, 0)));
-      const onlineCount = rows.filter(r => r.isOnline).length;
-      if (badge) { badge.textContent = `${onlineCount} en ligne / ${rows.length}`; badge.className = "badge " + (onlineCount > 0 ? "badge-ok" : "badge-info"); }
-      listEl.innerHTML = rows.length ? rows.map(r => {
-        const histHtml = r.rangeHist.length ? `<div style="margin-top:4px;font-size:10.5px;color:#475569;">${r.rangeHist.slice(0, 6).map(h => `${h.status === "online" ? "🟢" : "🔴"} ${escapeHtml(formatDateTime(h.at))}`).join(" • ")}</div>` : "";
-        return `<div class="live-row"><div class="live-top"><div><span class="live-dot ${r.isOnline ? "" : "idle"}"></span><strong>${escapeHtml(r.email || r.uid)}</strong><span class="badge ${r.isOnline ? "badge-ok" : "badge-low"}" style="margin-left:6px;">${r.isOnline ? "En ligne" : "Hors ligne"}</span></div><span style="font-size:10.5px;color:#64748b;">${r.lastSeen ? escapeHtml(formatTimeAgo(r.lastSeen)) : "jamais"}</span></div>${histHtml}</div>`;
-      }).join("") : `<div style="color:#64748b;font-size:12px;">Aucun utilisateur.</div>`;
-    }
-
-    function renderAdminUsersList() {
-      const listEl = document.getElementById("adminUsersList"), badge = document.getElementById("adminUsersCountBadge");
-      if (!listEl || !hasAdminAccess()) return;
-      const q = adminFilterState.search.toLowerCase(), now = Date.now();
-      const rows = usersCache.map(u => {
-        const exp = clampNum(u.proExpiresAt, 0, 0), isExpired = Boolean(u.isPro && exp > 0 && exp <= now), isActive = Boolean(u.isPro && (!exp || exp > now));
-        return { ...u, isExpired, isActive, exp };
-      }).filter(u => {
-        if (q && !`${u.email || ""} ${u.uid || ""}`.toLowerCase().includes(q)) return false;
-        if (adminFilterState.filter === "pro" && !u.isActive) return false;
-        if (adminFilterState.filter === "trial" && u.isActive) return false;
-        if (adminFilterState.filter === "expired" && !u.isExpired) return false;
-        return true;
-      }).sort((a, b) => (b.isActive - a.isActive) || (clampNum(b.lastLoginAt, 0, 0) - clampNum(a.lastLoginAt, 0, 0)));
-      if (badge) badge.textContent = String(rows.length);
-      listEl.innerHTML = rows.length ? rows.map(u => {
-        const uid = u.uid || u.id, statusTxt = u.isActive ? (u.exp ? `PRO jusqu'au ${new Date(u.exp).toLocaleDateString("fr-FR")}` : "PRO à vie") : (u.isExpired ? "Expirée" : "Essai");
-        return `<div class="admin-user-row ${u.isExpired ? "expired" : ""}"><div class="admin-user-meta"><div class="admin-user-email">${escapeHtml(u.email || uid)}</div><div class="admin-user-status">${escapeHtml(statusTxt)}</div></div><div class="admin-user-actions"><button class="btn btn-green btn-sm" type="button" onclick="window.adminSetLicense('${escapeHtml(uid)}','1m')">+1m</button><button class="btn btn-primary btn-sm" type="button" onclick="window.adminSetLicense('${escapeHtml(uid)}','6m')">+6m</button><button class="btn btn-amber btn-sm" type="button" onclick="window.adminSetLicense('${escapeHtml(uid)}','vie')">Vie</button><button class="btn btn-red btn-sm" type="button" onclick="window.adminSetLicense('${escapeHtml(uid)}','revoke')">Off</button></div></div>`;
-      }).join("") : `<div style="color:#64748b;font-size:12px;">Aucun utilisateur.</div>`;
-    }
-
-    window.adminSetLicense = async (uid, plan) => {
-      if (!hasAdminAccess()) return window.showToast("Accès refusé");
-      const now = Date.now(), patch = plan === "revoke" ? { isPro: false, proPlan: "none", proExpiresAt: null, paymentPending: false } : plan === "vie" ? { isPro: true, proPlan: "lifetime", proExpiresAt: null, paymentPending: false } : { isPro: true, proPlan: plan, proExpiresAt: now + (plan === "6m" ? 180 : 30) * 86400000, paymentPending: false };
-      await setDoc(doc(db, "users", uid), patch, { merge: true }); window.showToast("Licence mise à jour");
-    };
-
-    document.getElementById("adminUserSearch")?.addEventListener("input", e => { adminFilterState.search = e.target.value.trim(); renderAdminUsersList(); });
-    document.getElementById("adminUserFilter")?.addEventListener("change", e => { adminFilterState.filter = e.target.value; renderAdminUsersList(); });
-    document.getElementById("adminLiveSearch")?.addEventListener("input", e => { adminLiveState.search = e.target.value.trim(); renderAdminLivePresence(); });
-    document.getElementById("adminLiveFilter")?.addEventListener("change", e => { adminLiveState.filter = e.target.value; renderAdminLivePresence(); });
-    document.getElementById("adminRangeFrom")?.addEventListener("change", e => { adminLiveState.from = e.target.value; renderAdminLivePresence(); });
-    document.getElementById("adminRangeTo")?.addEventListener("change", e => { adminLiveState.to = e.target.value; renderAdminLivePresence(); });
-    document.getElementById("adminRangeResetBtn")?.addEventListener("click", () => { adminLiveState.from = ""; adminLiveState.to = ""; if (document.getElementById("adminRangeFrom")) document.getElementById("adminRangeFrom").value = ""; if (document.getElementById("adminRangeTo")) document.getElementById("adminRangeTo").value = ""; renderAdminLivePresence(); });
-    document.getElementById("toggleLivePresenceBtn")?.addEventListener("click", async () => {
-      if (!hasAdminAccess()) return;
-      presenceFeatureEnabled = !presenceFeatureEnabled;
-      await setDoc(doc(db, "config", "payment"), { livePresenceEnabled: presenceFeatureEnabled }, { merge: true });
-      window.applyPaymentView({ livePresenceEnabled: presenceFeatureEnabled });
-      if (presenceFeatureEnabled) startHeartbeat(); else stopHeartbeat();
-      window.showToast(presenceFeatureEnabled ? "Présence activée" : "Présence désactivée");
-    });
-
-    async function triggerGoogleSignIn(forceSwitch = false) {
-      if (!navigator.onLine) return window.showToast("Hors ligne : reconnexion impossible sans réseau");
-      try { if (forceSwitch && currentUser) { isSwitchingAccount = true; stopHeartbeat(); await signOut(auth); } await signInWithPopup(auth, provider); }
-      catch (err) { isSwitchingAccount = false; if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) await signInWithRedirect(auth, provider); else recordDiagnostic("AUTH", err); }
-    }
-    document.getElementById("loginBtn").addEventListener("click", () => triggerGoogleSignIn(false));
-    document.getElementById("drawerConnectBtn").addEventListener("click", () => { closeDrawer(); triggerGoogleSignIn(false); });
-    document.getElementById("switchAccountBtn").addEventListener("click", () => { closeDrawer(); triggerGoogleSignIn(true); });
-
-    document.getElementById("logoutBtn").addEventListener("click", async () => {
-      const work = window.hasPendingWorkBeforeLogout();
-      if (work.pendingQueue || work.unclosedShift) {
-        const msg = [work.pendingQueue ? `${offlineQueue.length} opération(s) en attente` : "", work.unclosedShift ? "caisse du jour non clôturée" : ""].filter(Boolean).join(" et ");
-        const ok = await askConfirm("Quitter malgré tout ?", `Attention : ${msg}. Voulez-vous vraiment vous déconnecter ?`);
-        if (!ok.ok) return;
-      }
-      closeDrawer(); stopHeartbeat(); await writePresence("offline", { lastLogoutAt: Date.now() });
-      clearGoogleAccountCache(); window.appState.cachedAccount = null;
-      if (currentUser) setSavedActiveShop(currentUser.uid, null);
-      if (auth.currentUser) await signOut(auth).catch(() => {});
-      currentUser = null; window.appState.authUser = null; window.appState.user = null;
-      setAdminVisibility(false); clearShopState(); window.switchStoreShop(null);
-      updateHeaderStatus(null); recomputeEffectiveLicense(); window.renderApp(); window.showToast("Déconnecté");
-    });
-
-    window.fbSaveDoc = async (colName, item) => { if (!currentUser || !currentShopId) throw new Error("not ready"); const id = item.id || ("d_" + Date.now()); await setDoc(shopDoc(currentShopId, colName, id), { ...item, id, updatedBy: currentUser.uid, updatedAt: serverTimestamp() }, { merge: true }); };
-    window.fbDeleteDoc = async (colName, id) => { if (!currentUser || !currentShopId) throw new Error("not ready"); await deleteDoc(shopDoc(currentShopId, colName, id)); };
-    window.fbAdjustStock = async (prodId, delta) => {
-      if (!currentUser || !currentShopId) throw new Error("not ready");
-      const ref = shopDoc(currentShopId, "products", prodId);
-      await runTransaction(db, async tx => { const snap = await tx.get(ref); if (!snap.exists()) return; tx.update(ref, { stock: Math.max(0, clampNum(snap.data().stock, 0, 0) + Number(delta || 0)) }); });
-    };
-    window.fbCreateSaleTx = async (prodId, qty, payment, discount, clientOpId) => {
-      if (!currentUser || !currentShopId) throw new Error("not ready");
-      const pRef = shopDoc(currentShopId, "products", prodId), sRef = shopDoc(currentShopId, "sales", clientOpId);
-      const sellerName = window.getMemberDisplayName(currentUser.uid, currentUser.email);
-      await runTransaction(db, async tx => {
-        const pSnap = await tx.get(pRef); if (!pSnap.exists()) throw new Error("Produit introuvable");
-        const pData = pSnap.data(), stock = clampNum(pData.stock, 0, 0); if (stock < qty) throw new Error("Stock insuffisant");
-        const price = clampNum(pData.price, 0, 0), cost = clampNum(pData.cost, 0, 0), total = Math.max(0, price * qty - clampNum(discount, 0, 0));
-        tx.update(pRef, { stock: stock - qty });
-        tx.set(sRef, { id: clientOpId, clientOpId, productId: prodId, productName: pData.name || "", qty, payment, total, profit: total - cost * qty, soldByUid: currentUser.uid, soldByEmail: currentUser.email || "", soldByName: sellerName, source: "direct", createdAt: Date.now() }, { merge: true });
-      });
-    };
-
-    window.cancelSale = async id => {
-      if (!hasShopOwnerAccess()) return window.showToast("Annulation / suppression réservée au patron");
-      const s = (window.appState.sales || []).find(x => x.id === id); if (!s) return;
-      const res = await askConfirm("Annuler la vente", `Annuler ${s.productName} ×${s.qty} (${fmt(s.total)}) et remettre en stock ?`, { requireReason: true, defaultReason: "Annulation patron" });
-      if (!res.ok) return;
-      const reason = res.reason || "Annulation patron";
-      if (currentUser && currentShopId && navigator.onLine && s.source !== "import") {
+      const reader = new FileReader();
+      reader.onload = async () => {
         try {
-          await runTransaction(db, async tx => {
-            const sRef = shopDoc(currentShopId, "sales", id), sSnap = await tx.get(sRef); if (!sSnap.exists()) return;
-            const sd = sSnap.data(); tx.delete(sRef);
-            if (sd.productId) { const pRef = shopDoc(currentShopId, "products", sd.productId), pSnap = await tx.get(pRef); if (pSnap.exists()) tx.update(pRef, { stock: clampNum(pSnap.data().stock, 0, 0) + clampNum(sd.qty, 1, 1) }); }
-          });
-        } catch (e) { recordDiagnostic("CANCEL_SALE", e); }
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          const clean = sanitizeImportedStore(parsed.data || parsed, file.name);
+          if (!clean) return window.showToast("Fichier JSON invalide");
+          const ok = await askConfirm("Restaurer le fichier JSON", `Importer ${file.name} (${clean.sales.length} ventes, ${clean.products.length} produits) ?`);
+          if (!ok.ok) return;
+          ALLOWED_STORE_KEYS.forEach(k => { window.appState[k] = clean[k]; localStore[k] = clean[k]; });
+          const u = window.appState.authUser;
+          const impRecord = { id: "imp_" + Date.now(), fileName: file.name, salesCount: clean.sales.length, productsCount: clean.products.length, by: window.getMemberDisplayName(u && u.uid, u && u.email), importedAt: Date.now() };
+          window.appState.imports = [impRecord, ...(window.appState.imports || [])].slice(0, 50);
+          localStore.imports = window.appState.imports;
+          saveLocal();
+          if (window.fbSaveDoc && navigator.onLine && u) {
+            await window.fbSaveDoc("imports", impRecord).catch(() => {});
+            for (const s of clean.sales.slice(0, 100)) await window.fbSaveDoc("sales", s).catch(() => {});
+          }
+          pushAudit(`Import JSON : ${file.name} (${clean.sales.length} ventes)`);
+          window.renderApp(); window.showToast("Sauvegarde restaurée");
+        } catch (err) { recordDiagnostic("RESTORE_JSON", err); }
+      };
+      reader.readAsText(file); e.target.value = "";
+    });
+
+    window.handleStock = (id, delta) => runWithLock("stk_" + id, async () => {
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      const next = Math.max(0, clampNum(p.stock, 0, 0) + delta);
+      if (delta < 0 && !isOwnerOrAdmin() && next < clampNum(p.minStock, 0, 3)) return window.showToast("Baisse sous le seuil réservée au patron");
+      p.stock = next; localStore.products = window.appState.products; saveLocal();
+      if (window.fbAdjustStock && navigator.onLine && window.appState.authUser) { try { await window.fbAdjustStock(id, delta); } catch (err) { enqueueOp({ col: "stock_delta", id, delta }); recordDiagnostic("STOCK", err); } }
+      window.renderApp();
+    });
+    window.handleDelete = async id => {
+      if (!isOwnerOrAdmin()) return window.showToast("Suppression réservée au patron");
+      const p = window.appState.products.find(x => x.id === id); if (!p) return;
+      const res = await askConfirm("Supprimer le produit", `Supprimer ${p.name} ?`, { requireReason: true }); if (!res.ok) return;
+      window.appState.products = window.appState.products.filter(x => x.id !== id); localStore.products = window.appState.products; saveLocal();
+      playChorus("delete"); await removeShopDoc("products", id); pushAudit(`Suppr. ${p.name} — Motif : ${res.reason}`); window.renderApp();
+    };
+    window.cancelSale = async id => {
+      if (!isOwnerOrAdmin()) return window.showToast("Annulation réservée au patron");
+      const s = window.appState.sales.find(x => x.id === id); if (!s) return;
+      const res = await askConfirm("Annuler la vente", `Annuler ${s.productName} ×${s.qty} (${fmt(s.total)}) ?`, { requireReason: true }); if (!res.ok) return;
+      try { if (window.fbCancelSaleTx && navigator.onLine && window.appState.authUser) await window.fbCancelSaleTx(id, res.reason); else throw new Error("offline"); }
+      catch (err) {
+        const p = window.appState.products.find(x => x.id === s.productId);
+        if (p) p.stock = clampNum(p.stock, 0, 0) + clampNum(s.qty, 1, 1);
+        window.appState.sales = window.appState.sales.filter(x => x.id !== id);
+        localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
+        if (window.fbCancelSaleTx) enqueueOp({ col: "cancel_sale", id, reason: res.reason });
       }
-      window.appState.sales = (window.appState.sales || []).filter(x => x.id !== id);
-      const p = (window.appState.products || []).find(x => x.id === s.productId);
-      if (p && s.source !== "import") p.stock = clampNum(p.stock, 0, 0) + clampNum(s.qty, 1, 1);
-      localStore.sales = window.appState.sales; localStore.products = window.appState.products; saveLocal();
-      await recordSaleEvent("cancel", s, reason);
+      await recordSaleEvent("cancel", s, res.reason);
       window.renderApp(); window.showToast("Vente annulée");
     };
 
-    document.getElementById("saveShopNameBtn").addEventListener("click", async () => {
-      if (!currentUser || !currentShopId) return window.showToast("Connectez-vous");
-      if (!hasShopOwnerAccess()) return window.showToast("Seul le patron peut renommer");
-      const name = document.getElementById("shopNameInput").value.trim().slice(0, 60); if (!name) return;
-      await updateDoc(doc(db, "shops", currentShopId), { name }); window.showToast("Nom enregistré");
-    });
-    document.getElementById("rotateShopCodeBtn").addEventListener("click", async () => {
-      if (!currentUser || !currentShopId || !hasShopOwnerAccess()) return;
-      const res = await askConfirm("Nouveau code", "L'ancien code d'invitation ne fonctionnera plus.", { requireReason: true }); if (!res.ok) return;
-      const newCode = "SHOP_" + Math.random().toString(36).slice(2, 8).toUpperCase();
-      await updateDoc(doc(db, "shops", currentShopId), { inviteCode: newCode }); window.showToast("Nouveau code généré");
-    });
-    document.getElementById("joinShopBtn").addEventListener("click", async () => {
-      if (!currentUser) return window.showToast("Connectez-vous");
-      const code = cleanShopId(document.getElementById("joinShopCodeInput").value); if (!code) return window.showToast("Code invalide");
-      const snap = await getDoc(doc(db, "shops", code)); if (!snap.exists()) return window.showToast("Boutique introuvable");
-      const sd = snap.data(), members = Array.isArray(sd.members) ? [...sd.members] : [], memberMap = { ...(sd.memberMap || {}) };
-      if (!members.includes(currentUser.uid)) members.push(currentUser.uid);
-      memberMap[currentUser.uid] = currentUser.email || currentUser.uid;
-      await updateDoc(doc(db, "shops", code), { members, memberMap });
-      setSavedActiveShop(currentUser.uid, code); attachShopListeners(code); document.getElementById("joinShopCodeInput").value = ""; window.showToast("Boutique rejointe");
-    });
-    document.getElementById("backToMyShopBtn").addEventListener("click", () => { if (!currentUser || !ownShopId) return; setSavedActiveShop(currentUser.uid, null); attachShopListeners(ownShopId); window.showToast("Retour à votre boutique"); });
+    window.applyLogoView(window.appState.logoDataUrl); applyLang(); syncListWrap(); window.renderApp(); loadCustomRingtone();
+  </script>
 
-    window.saveEmployeeName = async uid => {
-      if (!currentUser || !currentShopId || !hasShopOwnerAccess()) return window.showToast("Seul le patron peut attribuer un nom");
-      const input = document.getElementById("empName_" + uid); if (!input) return;
-      const cleanName = input.value.trim().slice(0, 40);
-      await updateDoc(doc(db, "shops", currentShopId), { [`memberNames.${uid}`]: cleanName || deleteField() });
-      window.showToast(cleanName ? `Nom attribué : ${cleanName}` : "Nom effacé");
-    };
-    window.removeShopMember = async uid => {
-      if (!currentUser || !currentShopId || !hasShopOwnerAccess() || uid === currentUser.uid) return;
-      const res = await askConfirm("Retirer le membre", "Retirer cet employé de la boutique ?", { requireReason: true }); if (!res.ok) return;
-      const members = (shopData.members || []).filter(m => m !== uid);
-      await updateDoc(doc(db, "shops", currentShopId), { members, [`memberMap.${uid}`]: deleteField(), [`memberNames.${uid}`]: deleteField() });
-      window.showToast("Membre retiré");
+  <script type="module">
+    import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithRedirect, getRedirectResult, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc, collection, onSnapshot, runTransaction, serverTimestamp, arrayUnion, arrayRemove, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = { apiKey: "AIzaSyA2d9Y0r_559m_z7i_8k_9l_0m_1n_2o_3p", authDomain: "lafia-boutique.firebaseapp.com", projectId: "lafia-boutique", storageBucket: "lafia-boutique.appspot.com", messagingSenderId: "1234567890", appId: "1:1234567890:web:abcdef123456" };
+    const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+    const auth = getAuth(app), db = getFirestore(app), provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
+
+    const ADMIN_EMAIL = ADMIN_EMAIL_GLOBAL;
+    const SHOP_COLLECTIONS = ["products", "sales", "saleEvents", "credits", "creditPayments", "repairs", "clients", "expenses", "shifts", "imports", "exchanges"];
+    const VISITOR_SESSION_KEY = "lafia_visit_logged_v1";
+    const CINEMA_SESSION_KEY = "lafia_cinema_logged_v1";
+    let currentUser = null, currentShopId = null, ownShopId = null, shopUnsubs = [], adminUnsubs = [], usersDocCache = new Map(), presenceDocCache = new Map();
+    let heartTimer = null, isLoggingOut = false, ownUserData = null, ownerUserData = null;
+
+    const getDayKeyLocal = () => {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
     };
 
-    window.fbSaveConfig = async patch => { if (!hasAdminAccess()) return; await setDoc(doc(db, "config", "payment"), patch, { merge: true }); };
-    document.getElementById("savePayConfigBtn").addEventListener("click", async () => {
-      if (!hasAdminAccess()) return window.showToast("Accès refusé");
-      const patch = { price1m: clampNum(document.getElementById("adminPrice1m").value, 0, 5000), price6m: clampNum(document.getElementById("adminPrice6m").value, 0, 25000), priceVie: clampNum(document.getElementById("adminPriceVie").value, 0, 50000), maxDiscount: clampNum(document.getElementById("adminMaxDiscount").value, 0, 10000), orangeNum: document.getElementById("adminOrangeNum").value.trim(), moovNum: document.getElementById("adminMoovNum").value.trim(), waveNum: document.getElementById("adminWaveNum").value.trim(), whatsapp: document.getElementById("adminWhatsapp").value.trim(), instructions: document.getElementById("adminPayText").value.trim(), livePresenceEnabled: presenceFeatureEnabled };
-      await setDoc(doc(db, "config", "payment"), patch, { merge: true }); window.applyPaymentView(patch); window.showToast("Paramètres enregistrés");
+    const syncAuthView = user => {
+      const acc = user || window.appState.cachedAccount || null;
+      const isLiveAuth = Boolean(user);
+      window.appState.authUser = user || null;
+      window.appState.user = acc;
+      window.appState.isAdmin = Boolean(user && normalizeEmail(user.email) === ADMIN_EMAIL);
+      syncAdminVisibility();
+      const stEl = document.getElementById("userStatus"), drawerEmail = document.getElementById("drawerAccountEmail"), loginBtn = document.getElementById("loginBtn"), drawerConnectBtn = document.getElementById("drawerConnectBtn"), switchBtn = document.getElementById("switchAccountBtn"), logoutBtn = document.getElementById("logoutBtn");
+      if (acc) {
+        const suffix = isLiveAuth ? "" : " (hors ligne)";
+        stEl.textContent = (acc.email || acc.uid) + suffix;
+        drawerEmail.textContent = (acc.email || acc.uid) + suffix;
+        loginBtn.textContent = isLiveAuth ? "✓" : "↻";
+        drawerConnectBtn.classList.add("hidden"); switchBtn.classList.remove("hidden"); logoutBtn.classList.remove("hidden");
+      } else {
+        stEl.textContent = "Non connecté"; drawerEmail.textContent = "Non connecté"; loginBtn.textContent = "Google";
+        drawerConnectBtn.classList.remove("hidden"); switchBtn.classList.add("hidden"); logoutBtn.classList.add("hidden");
+      }
+      if (window.renderShopUI) window.renderShopUI();
+    };
+
+    async function trackAppVisit(user) {
+      if (!navigator.onLine) return;
+      const dayKey = getDayKeyLocal();
+      const statsRef = doc(db, "analytics", "global");
+      const dayRef = doc(db, "analytics_days", dayKey);
+      try {
+        if (!sessionStorage.getItem(VISITOR_SESSION_KEY)) {
+          sessionStorage.setItem(VISITOR_SESSION_KEY, "1");
+          await setDoc(statsRef, { totalVisits: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+          await setDoc(dayRef, { day: dayKey, visits: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+        }
+        if (user && user.uid) {
+          await setDoc(doc(db, "visitor_accounts", user.uid), {
+            uid: user.uid,
+            email: user.email || "",
+            lastVisitAt: Date.now(),
+            visitsCount: increment(1)
+          }, { merge: true });
+        }
+      } catch (_) {}
+    }
+
+    window.fbTrackCinemaView = async () => {
+      if (!navigator.onLine || sessionStorage.getItem(CINEMA_SESSION_KEY)) return;
+      sessionStorage.setItem(CINEMA_SESSION_KEY, "1");
+      const dayKey = getDayKeyLocal();
+      try {
+        await setDoc(doc(db, "analytics", "global"), { cinemaViews: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+        await setDoc(doc(db, "analytics_days", dayKey), { day: dayKey, cinemaViews: increment(1), updatedAt: serverTimestamp() }, { merge: true });
+      } catch (_) {}
+    };
+
+    window.recomputeEffectiveLicense = () => {
+      const user = currentUser || window.appState.cachedAccount;
+      if (!user) {
+        window.appState.ownLicense = { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" };
+        window.appState.ownerLicense = null;
+        window.appState.license = window.appState.ownLicense;
+        window.appState.isPro = false;
+        return;
+      }
+      const isAdmin = Boolean(currentUser && normalizeEmail(currentUser.email) === ADMIN_EMAIL);
+      const cached = loadCachedLicense(user.uid, currentShopId || ownShopId);
+      const ownLic = ownUserData ? window.evaluateLicense(ownUserData, isAdmin) : (cached && cached.source === "self" ? cached : { active: false, kind: "trial", expiresAt: null, daysLeft: 0, source: "self" });
+      window.appState.ownLicense = ownLic;
+      const sd = window.appState.shopData;
+      const isJoinedShop = Boolean(sd && sd.ownerUid && sd.ownerUid !== user.uid);
+      let effective = ownLic;
+      if (isJoinedShop) {
+        const ownerLic = ownerUserData ? window.evaluateLicense(ownerUserData, false) : (cached && cached.source === "shop_owner" ? cached : null);
+        window.appState.ownerLicense = ownerLic;
+        if (ownerLic && ownerLic.active) effective = { ...ownerLic, source: "shop_owner" };
+        else if (ownerLic && ownerLic.kind === "expired") effective = { ...ownerLic, source: "shop_owner" };
+      } else {
+        window.appState.ownerLicense = null;
+      }
+      window.appState.license = effective;
+      window.appState.isPro = Boolean(effective.active);
+      if (currentUser && effective.active) saveCachedLicense(currentUser.uid, currentShopId || ownShopId, effective);
+    };
+
+    const writePresence = async (status, reason = "") => {
+      if (!currentUser || !navigator.onLine || isLoggingOut) return;
+      if (window.appState.pricing && window.appState.pricing.livePresenceEnabled === false && status === "online") return;
+      const now = Date.now();
+      const prevHist = (localStore.presenceLocal && localStore.presenceLocal.statusHistory) || [];
+      const history = appendPresenceHistory(prevHist, { status, at: now, email: currentUser.email || "", reason });
+      localStore.presenceLocal = { status, lastSeenAt: now, email: currentUser.email || "", statusHistory: history };
+      saveLocal();
+      try {
+        await setDoc(doc(db, "presence", currentUser.uid), {
+          uid: currentUser.uid, email: currentUser.email || "", displayName: currentUser.displayName || "",
+          status, shopId: currentShopId || ownShopId || "", activeTab: document.querySelector(".tab-btn.active")?.dataset.tab || "vente",
+          lastSeenAt: now, [status === "online" ? "lastOnlineAt" : "lastOfflineAt"]: now,
+          statusHistory: history, updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (e) { recordDiagnostic("PRESENCE", e); }
+    };
+
+    window.fbSyncOfflinePresence = async () => {
+      if (!currentUser || !navigator.onLine) return;
+      const p = localStore.presenceLocal;
+      if (!p || !Array.isArray(p.statusHistory) || !p.statusHistory.length) return;
+      try { await setDoc(doc(db, "presence", currentUser.uid), { statusHistory: p.statusHistory, lastOfflineAt: p.lastOfflineAt || null, updatedAt: serverTimestamp() }, { merge: true }); } catch (_) {}
+    };
+
+    function startPresenceHeart() {
+      stopPresenceHeart();
+      writePresence("online", "session_start");
+      heartTimer = setInterval(() => { if (!document.hidden && navigator.onLine && currentUser) writePresence("online", "heartbeat"); }, 35000);
+      document.addEventListener("visibilitychange", onVisChange);
+      window.addEventListener("beforeunload", onBeforeUnload);
+    }
+    function stopPresenceHeart() {
+      clearInterval(heartTimer); heartTimer = null;
+      document.removeEventListener("visibilitychange", onVisChange);
+      window.removeEventListener("beforeunload", onBeforeUnload);
+    }
+    function onVisChange() { if (currentUser && navigator.onLine) writePresence(document.hidden ? "offline" : "online", document.hidden ? "hidden" : "visible"); }
+    function onBeforeUnload() { if (currentUser && navigator.onLine && !isLoggingOut) writePresence("offline", "unload"); }
+
+    function clearShopListeners() { shopUnsubs.forEach(u => { try { u(); } catch (_) {} }); shopUnsubs = []; }
+    function clearAdminListeners() { adminUnsubs.forEach(u => { try { u(); } catch (_) {} }); adminUnsubs = []; usersDocCache.clear(); presenceDocCache.clear(); }
+
+    const startGoogleLogin = async () => {
+      isLoggingOut = false;
+      try { const res = await signInWithPopup(auth, provider); if (res && res.user) { saveGoogleAccountCache(res.user); syncAuthView(res.user); } }
+      catch (err) {
+        if (err && (err.code === "auth/popup-blocked" || err.code === "auth/operation-not-supported-in-this-environment")) { await signInWithRedirect(auth, provider); return; }
+        recordDiagnostic("AUTH", err);
+      }
+    };
+    document.getElementById("loginBtn").addEventListener("click", startGoogleLogin);
+    document.getElementById("drawerConnectBtn").addEventListener("click", () => { closeDrawer(); startGoogleLogin(); });
+    document.getElementById("switchAccountBtn").addEventListener("click", () => { closeDrawer(); startGoogleLogin(); });
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const pending = window.hasPendingWorkBeforeLogout ? window.hasPendingWorkBeforeLogout() : { pendingQueue: false, unclosedShift: false };
+      if (pending.pendingQueue || pending.unclosedShift) {
+        const res = await askConfirm("Déconnexion avec travail en cours", `${pending.pendingQueue ? "File hors ligne non vide. " : ""}${pending.unclosedShift ? "Caisse du jour non clôturée. " : ""}Quitter quand même ?`, { requireReason: true, defaultReason: "Déconnexion fin de service" });
+        if (!res.ok) return;
+        pushAudit(`Déconnexion avec alerte — Motif : ${res.reason}`);
+      }
+      isLoggingOut = true;
+      await writePresence("offline", "logout");
+      stopPresenceHeart(); clearShopListeners(); clearAdminListeners();
+      currentShopId = null; ownShopId = null; ownUserData = null; ownerUserData = null;
+      window.appState.shopId = null; window.appState.ownShopId = null; window.appState.shopData = null;
+      clearGoogleAccountCache(); window.appState.cachedAccount = null;
+      await signOut(auth).catch(e => recordDiagnostic("SIGNOUT", e));
+      closeDrawer(); syncAuthView(null); window.recomputeEffectiveLicense(); window.renderApp();
     });
 
-    async function flushOfflineQueue(silent = false) {
-      if (!currentUser || !currentShopId || !navigator.onLine || !offlineQueue.length) return renderSyncBar();
+    async function ensureUserAndShop(user) {
+      ownShopId = "shop_" + user.uid;
+      window.appState.ownShopId = ownShopId;
+      const uRef = doc(db, "users", user.uid);
+      const uSnap = await getDoc(uRef).catch(() => null);
+      if (!uSnap || !uSnap.exists()) {
+        await setDoc(uRef, { uid: user.uid, email: user.email || "", displayName: user.displayName || "", isPro: false, proExpiresAt: null, shopId: ownShopId, createdAt: serverTimestamp() }, { merge: true });
+      }
+      const savedShop = getSavedActiveShop(user.uid);
+      const targetShopId = (savedShop && savedShop !== ownShopId) ? savedShop : ownShopId;
+      let sSnap = await getDoc(doc(db, "shops", targetShopId)).catch(() => null);
+      if (!sSnap || !sSnap.exists() || !(Array.isArray(sSnap.data().members) && sSnap.data().members.includes(user.uid))) {
+        setSavedActiveShop(user.uid, ownShopId);
+        const ownRef = doc(db, "shops", ownShopId);
+        sSnap = await getDoc(ownRef).catch(() => null);
+        if (!sSnap || !sSnap.exists()) {
+          await setDoc(ownRef, { name: "Ma Boutique", ownerUid: user.uid, members: [user.uid], memberMap: { [user.uid]: user.email || user.uid }, memberNames: { [user.uid]: "Patron" }, inviteCode: "LAFIA-" + user.uid.slice(0, 6).toUpperCase(), createdAt: serverTimestamp() });
+        }
+        currentShopId = ownShopId;
+      } else {
+        currentShopId = targetShopId;
+      }
+      window.switchStoreShop(currentShopId);
+      window.currentShopId = currentShopId;
+      subscribeShop(currentShopId);
+      subscribeOwnUser(user.uid);
+    }
+
+    function subscribeOwnUser(uid) {
+      shopUnsubs.push(onSnapshot(doc(db, "users", uid), snap => {
+        ownUserData = snap.exists() ? snap.data() : null;
+        window.recomputeEffectiveLicense();
+        window.renderApp();
+      }));
+    }
+
+    let ownerUnsub = null;
+    function subscribeOwnerUser(ownerUid) {
+      if (ownerUnsub) { try { ownerUnsub(); } catch (_) {} ownerUnsub = null; }
+      if (!ownerUid || !currentUser || ownerUid === currentUser.uid) { ownerUserData = null; window.recomputeEffectiveLicense(); return; }
+      ownerUnsub = onSnapshot(doc(db, "users", ownerUid), snap => {
+        ownerUserData = snap.exists() ? snap.data() : null;
+        window.recomputeEffectiveLicense();
+        window.renderApp();
+      });
+    }
+
+    function subscribeShop(shopId) {
+      clearShopListeners();
+      shopUnsubs.push(onSnapshot(doc(db, "shops", shopId), snap => {
+        if (!snap.exists()) return;
+        const sd = snap.data();
+        window.appState.shopData = sd;
+        if (currentUser && sd.ownerUid && sd.ownerUid !== currentUser.uid) subscribeOwnerUser(sd.ownerUid);
+        else { ownerUserData = null; window.recomputeEffectiveLicense(); }
+        window.renderShopUI();
+        window.renderApp();
+      }));
+      SHOP_COLLECTIONS.forEach(col => {
+        shopUnsubs.push(onSnapshot(collection(db, "shops", shopId, col), snap => {
+          const items = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+          window.appState[col] = items;
+          localStore[col] = items;
+          saveLocal();
+          window.renderApp();
+        }));
+      });
+      if (currentUser) {
+        shopUnsubs.push(onSnapshot(collection(db, "notifications"), snap => {
+          const mine = snap.docs.map(d => ({ id: d.id, ...d.data() })).filter(n => n.recipientUid === currentUser.uid || (window.appState.isAdmin && n.shopId === shopId));
+          if (mine.length) {
+            window.appState.notifications = mine.sort((a, b) => clampNum(b.createdAt, 0, 0) - clampNum(a.createdAt, 0, 0)).slice(0, 200);
+            localStore.notifications = window.appState.notifications;
+            saveLocal();
+            window.renderApp();
+          }
+        }));
+      }
+    }
+
+    window.fbSaveDoc = async (col, item) => {
+      const sid = currentShopId || window.appState.shopId;
+      if (!sid || !currentUser) throw new Error("no shop");
+      await setDoc(doc(db, "shops", sid, col, item.id), { ...item, shopId: sid, updatedAt: serverTimestamp() }, { merge: true });
+    };
+    window.fbDeleteDoc = async (col, id) => {
+      const sid = currentShopId || window.appState.shopId;
+      if (!sid || !currentUser) throw new Error("no shop");
+      await deleteDoc(doc(db, "shops", sid, col, id));
+    };
+    window.fbSaveNotification = async notif => {
+      if (!currentUser || !notif || !notif.id) return;
+      await setDoc(doc(db, "notifications", notif.id), { ...notif, createdAtServer: serverTimestamp() }, { merge: true });
+    };
+    window.fbMarkNotifRead = async id => {
+      if (!currentUser || !id) return;
+      await updateDoc(doc(db, "notifications", id), { read: true }).catch(() => {});
+    };
+    window.fbDeleteNotif = async id => {
+      if (!currentUser || !id) return;
+      await deleteDoc(doc(db, "notifications", id)).catch(() => {});
+    };
+    window.fbAdjustStock = async (prodId, delta) => {
+      const sid = currentShopId || window.appState.shopId;
+      if (!sid || !currentUser) throw new Error("no shop");
+      await runTransaction(db, async tx => {
+        const ref = doc(db, "shops", sid, "products", prodId);
+        const snap = await tx.get(ref);
+        if (!snap.exists()) return;
+        const next = Math.max(0, clampNum(snap.data().stock, 0, 0) + Number(delta));
+        tx.update(ref, { stock: next, updatedAt: serverTimestamp() });
+      });
+    };
+    window.fbCreateSaleTx = async (prodId, qty, payment, discount, clientOpId) => {
+      const sid = currentShopId || window.appState.shopId;
+      if (!sid || !currentUser) throw new Error("no shop");
+      await runTransaction(db, async tx => {
+        const pRef = doc(db, "shops", sid, "products", prodId);
+        const pSnap = await tx.get(pRef);
+        if (!pSnap.exists()) throw new Error("product missing");
+        const p = pSnap.data();
+        const curStock = clampNum(p.stock, 0, 0);
+        if (curStock < qty) throw new Error("stock insuffisant");
+        const total = Math.max(0, clampNum(p.price, 0, 0) * qty - clampNum(discount, 0, 0));
+        const profit = total - clampNum(p.cost, 0, 0) * qty;
+        const sellerName = window.getMemberDisplayName(currentUser.uid, currentUser.email);
+        tx.update(pRef, { stock: curStock - qty, updatedAt: serverTimestamp() });
+        tx.set(doc(db, "shops", sid, "sales", clientOpId), {
+          id: clientOpId, clientOpId, productId: prodId, productName: p.name, qty, payment, total, profit,
+          soldByUid: currentUser.uid, soldByEmail: currentUser.email || "", soldByName: sellerName,
+          source: "direct", createdAt: Date.now(), updatedAt: serverTimestamp()
+        });
+      });
+    };
+    window.fbCancelSaleTx = async (saleId, reason = "") => {
+      const sid = currentShopId || window.appState.shopId;
+      if (!sid || !currentUser) throw new Error("no shop");
+      await runTransaction(db, async tx => {
+        const sRef = doc(db, "shops", sid, "sales", saleId);
+        const sSnap = await tx.get(sRef);
+        if (!sSnap.exists()) return;
+        const s = sSnap.data();
+        if (s.productId) {
+          const pRef = doc(db, "shops", sid, "products", s.productId);
+          const pSnap = await tx.get(pRef);
+          if (pSnap.exists()) tx.update(pRef, { stock: clampNum(pSnap.data().stock, 0, 0) + clampNum(s.qty, 1, 1), updatedAt: serverTimestamp() });
+        }
+        tx.delete(sRef);
+      });
+    };
+
+    window.flushOfflineQueue = async (silent = false) => {
+      if (!navigator.onLine || !currentUser || !offlineQueue.length) return;
       const remaining = [];
       for (const op of offlineQueue) {
         try {
-          if (op.shopId && op.shopId !== currentShopId) { remaining.push(op); continue; }
-          if (op.col === "sales") await window.fbCreateSaleTx(op.prodId, op.qty, op.payment, op.discount, op.clientOpId);
+          if (op.col === "delete" && op.targetCol && op.id) await deleteDoc(doc(db, "shops", currentShopId || ownShopId, op.targetCol, op.id));
           else if (op.col === "stock_delta") await window.fbAdjustStock(op.id, op.delta);
-          else if (op.col === "delete") await window.fbDeleteDoc(op.targetCol, op.id);
-          else if (op.col === "notifications") await window.fbSaveNotification(op.item);
-          else if (op.item) await window.fbSaveDoc(op.col, op.item);
-        } catch (e) { remaining.push(op); }
+          else if (op.col === "sales") await window.fbCreateSaleTx(op.prodId, op.qty, op.payment, op.discount, op.clientOpId);
+          else if (op.col === "cancel_sale") await window.fbCancelSaleTx(op.id, op.reason || "");
+          else if (op.col === "notifications" && op.item) await window.fbSaveNotification(op.item);
+          else if (op.item && op.item.id) await window.fbSaveDoc(op.col, op.item);
+        } catch (_) { remaining.push(op); }
       }
       offlineQueue = remaining; saveQueue(); renderSyncBar();
       if (!silent) window.showToast(getI18n().annexe.synced);
-    }
-    window.flushOfflineQueue = flushOfflineQueue;
-    document.getElementById("flushQueueBtn").addEventListener("click", () => flushOfflineQueue(false));
+    };
+    document.getElementById("flushQueueBtn").addEventListener("click", () => window.flushOfflineQueue(false));
 
-    window.handleStock = async (id, delta) => {
-      const p = window.appState.products.find(x => x.id === id); if (!p) return;
-      p.stock = Math.max(0, clampNum(p.stock, 0, 0) + delta); localStore.products = window.appState.products; saveLocal(); window.renderApp();
-      if (currentUser && currentShopId && navigator.onLine) { try { await window.fbAdjustStock(id, delta); } catch (e) { enqueueOp({ col: "stock_delta", id, delta }); } } else enqueueOp({ col: "stock_delta", id, delta });
+    document.getElementById("saveShopNameBtn").addEventListener("click", async () => {
+      if (!currentUser || !currentShopId) return;
+      const name = document.getElementById("shopNameInput").value.trim() || "Ma Boutique";
+      await updateDoc(doc(db, "shops", currentShopId), { name }).catch(e => recordDiagnostic("SHOP_NAME", e));
+      window.showToast("Nom enregistré");
+    });
+    document.getElementById("rotateShopCodeBtn").addEventListener("click", async () => {
+      if (!currentUser || !currentShopId) return;
+      const code = "LAFIA-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+      await updateDoc(doc(db, "shops", currentShopId), { inviteCode: code }).catch(e => recordDiagnostic("ROTATE", e));
+      window.showToast("Nouveau code généré");
+    });
+    document.getElementById("joinShopBtn").addEventListener("click", async () => {
+      if (!currentUser) return window.showToast("Connectez-vous avec Google");
+      const code = document.getElementById("joinShopCodeInput").value.trim().toUpperCase();
+      if (!code) return;
+      const targetShopId = code.startsWith("SHOP_") ? code.toLowerCase() : null;
+      if (!targetShopId) return window.showToast("Saisissez le code boutique (ex: shop_...)");
+      const ref = doc(db, "shops", targetShopId);
+      const snap = await getDoc(ref).catch(() => null);
+      if (!snap || !snap.exists()) return window.showToast("Boutique introuvable");
+      await updateDoc(ref, { members: arrayUnion(currentUser.uid), [`memberMap.${currentUser.uid}`]: currentUser.email || currentUser.uid }).catch(e => recordDiagnostic("JOIN", e));
+      setSavedActiveShop(currentUser.uid, targetShopId);
+      currentShopId = targetShopId; window.switchStoreShop(currentShopId); window.currentShopId = currentShopId;
+      subscribeShop(currentShopId); window.showToast("Boutique rejointe");
+    });
+    document.getElementById("backToMyShopBtn").addEventListener("click", async () => {
+      if (!currentUser || !ownShopId) return;
+      setSavedActiveShop(currentUser.uid, ownShopId);
+      currentShopId = ownShopId; window.switchStoreShop(currentShopId); window.currentShopId = currentShopId;
+      subscribeShop(currentShopId); window.showToast("Retour à votre boutique");
+    });
+    window.saveEmployeeName = async uid => {
+      if (!currentUser || !currentShopId) return;
+      const inp = document.getElementById("empName_" + uid);
+      const val = String(inp ? inp.value : "").trim().slice(0, 40);
+      await updateDoc(doc(db, "shops", currentShopId), { [`memberNames.${uid}`]: val }).catch(e => recordDiagnostic("EMP_NAME", e));
+      window.showToast("Nom employé enregistré");
     };
-    window.handleDelete = async id => {
-      if (!hasShopOwnerAccess()) return window.showToast("Suppression réservée au patron");
-      const p = window.appState.products.find(x => x.id === id); if (!p) return;
-      const res = await askConfirm("Supprimer le produit", `Supprimer "${p.name}" ?`, { requireReason: true }); if (!res.ok) return;
-      window.appState.products = window.appState.products.filter(x => x.id !== id); localStore.products = window.appState.products; saveLocal();
-      playChorus("delete");
-      if (currentUser && currentShopId && navigator.onLine) { try { await window.fbDeleteDoc("products", id); } catch (e) { enqueueOp({ col: "delete", targetCol: "products", id }); } } else enqueueOp({ col: "delete", targetCol: "products", id });
-      pushAudit(`Suppr produit : ${p.name} — Motif : ${res.reason}`); window.renderApp();
+    window.removeShopMember = async uid => {
+      if (!currentUser || !currentShopId) return;
+      await updateDoc(doc(db, "shops", currentShopId), { members: arrayRemove(uid) }).catch(e => recordDiagnostic("RM_MEMBER", e));
+      window.showToast("Membre retiré");
     };
+
+    window.fbSaveConfig = async patch => {
+      if (!currentUser || !window.appState.isAdmin) return;
+      await setDoc(doc(db, "config", "payment"), { ...patch, updatedAt: serverTimestamp() }, { merge: true }).catch(e => recordDiagnostic("CFG", e));
+    };
+    document.getElementById("savePayConfigBtn").addEventListener("click", async () => {
+      if (!currentUser || !window.appState.isAdmin) return;
+      const patch = {
+        price1m: clampNum(document.getElementById("adminPrice1m").value, 0, 5000),
+        price6m: clampNum(document.getElementById("adminPrice6m").value, 0, 25000),
+        priceVie: clampNum(document.getElementById("adminPriceVie").value, 0, 50000),
+        maxDiscount: clampNum(document.getElementById("adminMaxDiscount").value, 0, 10000),
+        orangeNum: document.getElementById("adminOrangeNum").value.trim(),
+        moovNum: document.getElementById("adminMoovNum").value.trim(),
+        waveNum: document.getElementById("adminWaveNum").value.trim(),
+        whatsapp: document.getElementById("adminWhatsapp").value.trim(),
+        instructions: document.getElementById("adminPayText").value.trim()
+      };
+      await window.fbSaveConfig(patch);
+      window.applyPaymentView(patch);
+      window.showToast("Configuration enregistrée");
+    });
+    document.getElementById("toggleLivePresenceBtn").addEventListener("click", async () => {
+      if (!currentUser || !window.appState.isAdmin) return;
+      const next = window.appState.pricing.livePresenceEnabled === false;
+      await window.fbSaveConfig({ livePresenceEnabled: next });
+      window.applyPaymentView({ livePresenceEnabled: next });
+    });
+
+    function renderAdminUsersList() {
+      const box = document.getElementById("adminUsersList"), badge = document.getElementById("adminUsersCountBadge");
+      if (!box) return;
+      const q = (document.getElementById("adminUserSearch")?.value || "").trim().toLowerCase();
+      const flt = document.getElementById("adminUserFilter")?.value || "all";
+      const rows = Array.from(usersDocCache.values()).filter(u => {
+        const email = String(u.email || u.uid || "").toLowerCase();
+        if (q && !email.includes(q)) return false;
+        const lic = window.evaluateLicense(u, false);
+        if (flt === "pro" && !lic.active) return false;
+        if (flt === "expired" && lic.kind !== "expired") return false;
+        if (flt === "trial" && lic.active) return false;
+        return true;
+      });
+      if (badge) badge.textContent = String(rows.length);
+      box.innerHTML = rows.map(u => {
+        const lic = window.evaluateLicense(u, false);
+        const stTxt = lic.active ? (lic.kind === "lifetime" ? "PRO À vie" : `PRO (${lic.daysLeft}j)`) : (lic.kind === "expired" ? "Expiré" : "Essai");
+        return `<div class="admin-user-row ${lic.kind === "expired" ? "expired" : ""}"><div class="admin-user-meta"><div class="admin-user-email">${escapeHtml(u.email || u.uid)}</div><div class="admin-user-status">${escapeHtml(stTxt)}</div></div><div class="admin-user-actions"><button class="btn btn-green btn-sm" type="button" onclick="window.adminGrantDays('${escapeHtml(u.uid)}',30)">+30j</button><button class="btn btn-primary btn-sm" type="button" onclick="window.adminGrantLife('${escapeHtml(u.uid)}')">À vie</button><button class="btn btn-red btn-sm" type="button" onclick="window.adminRevokePro('${escapeHtml(u.uid)}')">Off</button></div></div>`;
+      }).join("") || `<div style="color:#64748b;font-size:12px;">Aucun utilisateur.</div>`;
+    }
+    window.adminGrantDays = async (uid, days) => { await setDoc(doc(db, "users", uid), { isPro: true, proExpiresAt: Date.now() + days * 86400000 }, { merge: true }); window.showToast(`+${days}j accordés`); };
+    window.adminGrantLife = async uid => { await setDoc(doc(db, "users", uid), { isPro: true, proExpiresAt: null }, { merge: true }); window.showToast("PRO à vie accordé"); };
+    window.adminRevokePro = async uid => { await setDoc(doc(db, "users", uid), { isPro: false, proExpiresAt: null }, { merge: true }); window.showToast("PRO révoqué"); };
+    ["adminUserSearch", "adminUserFilter"].forEach(id => document.getElementById(id)?.addEventListener("input", renderAdminUsersList));
+    ["adminUserSearch", "adminUserFilter"].forEach(id => document.getElementById(id)?.addEventListener("change", renderAdminUsersList));
+
+    function renderAdminLiveList() {
+      const box = document.getElementById("adminLiveList"), badge = document.getElementById("adminLiveCountBadge"), sumEl = document.getElementById("adminRangeSummary");
+      if (!box) return;
+      const q = (document.getElementById("adminLiveSearch")?.value || "").trim().toLowerCase();
+      const flt = document.getElementById("adminLiveFilter")?.value || "all";
+      const fromKey = document.getElementById("adminRangeFrom")?.value || "";
+      const toKey = document.getElementById("adminRangeTo")?.value || "";
+      const list = Array.from(presenceDocCache.values()).filter(p => {
+        const email = String(p.email || p.uid || "").toLowerCase();
+        if (q && !email.includes(q)) return false;
+        const isOnline = p.status === "online" && (Date.now() - clampNum(p.lastSeenAt, 0, 0) < 120000);
+        if (flt === "online" && !isOnline) return false;
+        if (flt === "offline" && isOnline) return false;
+        if (fromKey || toKey) {
+          const dk = toDayKeyLocal(p.lastSeenAt || 0);
+          if (fromKey && dk < fromKey) return false;
+          if (toKey && dk > toKey) return false;
+        }
+        return true;
+      });
+      const onlineCount = list.filter(p => p.status === "online" && (Date.now() - clampNum(p.lastSeenAt, 0, 0) < 120000)).length;
+      if (badge) badge.textContent = `${onlineCount} en ligne`;
+      if (sumEl) sumEl.textContent = (fromKey || toKey) ? `Période : ${fromKey || "début"} → ${toKey || "fin"} (${list.length} compte(s))` : `Période : temps réel complet (${list.length} compte(s))`;
+      box.innerHTML = list.map(p => {
+        const isOnline = p.status === "online" && (Date.now() - clampNum(p.lastSeenAt, 0, 0) < 120000);
+        return `<div class="live-row"><div class="live-top"><div><span class="live-dot ${isOnline ? "" : "idle"}"></span><strong>${escapeHtml(p.email || p.uid)}</strong> <span class="badge ${isOnline ? "badge-ok" : "badge-info"}">${isOnline ? "En ligne" : "Hors ligne"}</span></div><span style="font-size:11px;color:#64748b;">${escapeHtml(p.activeTab || "vente")} • ${escapeHtml(formatTimeAgo(p.lastSeenAt))}</span></div></div>`;
+      }).join("") || `<div style="color:#64748b;font-size:12px;">Aucune activité.</div>`;
+    }
+    ["adminLiveSearch", "adminLiveFilter", "adminRangeFrom", "adminRangeTo"].forEach(id => {
+      document.getElementById(id)?.addEventListener("input", renderAdminLiveList);
+      document.getElementById(id)?.addEventListener("change", renderAdminLiveList);
+    });
+    document.getElementById("adminRangeResetBtn")?.addEventListener("click", () => {
+      document.getElementById("adminRangeFrom").value = "";
+      document.getElementById("adminRangeTo").value = "";
+      renderAdminLiveList();
+    });
+
+    function attachAdminListeners() {
+      clearAdminListeners();
+      document.getElementById("adminUsersSection")?.classList.remove("hidden");
+      document.getElementById("adminLiveSection")?.classList.remove("hidden");
+      document.getElementById("adminVisitorsSection")?.classList.remove("hidden");
+
+      adminUnsubs.push(onSnapshot(collection(db, "users"), snap => {
+        usersDocCache.clear();
+        snap.docs.forEach(d => usersDocCache.set(d.id, { id: d.id, ...d.data() }));
+        renderAdminUsersList();
+      }));
+      adminUnsubs.push(onSnapshot(collection(db, "presence"), snap => {
+        presenceDocCache.clear();
+        snap.docs.forEach(d => presenceDocCache.set(d.id, { id: d.id, ...d.data() }));
+        renderAdminLiveList();
+      }));
+      adminUnsubs.push(onSnapshot(doc(db, "analytics", "global"), snap => {
+        const data = snap.exists() ? snap.data() : {};
+        const elTotal = document.getElementById("kpiVisTotal");
+        const elCinema = document.getElementById("kpiCinemaViews");
+        if (elTotal) elTotal.textContent = String(Number(data.totalVisits || 0));
+        if (elCinema) elCinema.textContent = String(Number(data.cinemaViews || 0));
+      }));
+      adminUnsubs.push(onSnapshot(doc(db, "analytics_days", getDayKeyLocal()), snap => {
+        const d = snap.exists() ? snap.data() : {};
+        const v = Number(d.visits || 0);
+        const c = Number(d.cinemaViews || 0);
+        const badge = document.getElementById("adminVisitorsTodayBadge");
+        const kpiToday = document.getElementById("kpiVisToday");
+        const box = document.getElementById("adminVisitorsRecent");
+        if (badge) badge.textContent = `${v} aujourd'hui`;
+        if (kpiToday) kpiToday.textContent = String(v);
+        if (box) box.textContent = `Aujourd'hui (${getDayKeyLocal()}) : ${v} session(s) • ${c} vue(s) cinéma/splash.`;
+      }));
+      adminUnsubs.push(onSnapshot(collection(db, "visitor_accounts"), snap => {
+        const elUnique = document.getElementById("kpiVisUnique");
+        if (elUnique) elUnique.textContent = String(snap.size);
+      }));
+    }
+
+    onSnapshot(doc(db, "config", "payment"), snap => {
+      if (!snap.exists()) return;
+      const d = snap.data();
+      window.applyPaymentView(d);
+      if (d.logoDataUrl && isSafeImageSrc(d.logoDataUrl)) window.applyLogoView(d.logoDataUrl);
+    }, () => {});
 
     getRedirectResult(auth).catch(() => {});
-    onSnapshot(doc(db, "config", "payment"), snap => {
-      if (snap.exists()) {
-        const cfg = snap.data(); presenceFeatureEnabled = cfg.livePresenceEnabled !== false;
-        window.applyPaymentView(cfg);
-        if (currentUser && presenceFeatureEnabled) startHeartbeat(); else if (!presenceFeatureEnabled) stopHeartbeat();
-      }
-    });
-
     onAuthStateChanged(auth, async user => {
-      currentUser = user || null; window.appState.authUser = currentUser;
+      currentUser = user || null;
       if (user) {
-        isSwitchingAccount = false; saveGoogleAccountCache(user); window.appState.cachedAccount = loadGoogleAccountCache();
-        updateHeaderStatus(user);
-        try { await ensureUserAndShop(user); } catch (e) { recordDiagnostic("ENSURE_SHOP", e); }
-        const isAdm = isAdminAccount(user); setAdminVisibility(isAdm);
-        if (isAdm) attachAdminListeners();
-        if (presenceFeatureEnabled) startHeartbeat();
-        await flushOfflineQueue(true);
+        saveGoogleAccountCache(user);
+        window.appState.cachedAccount = { uid: user.uid, email: user.email || "", displayName: user.displayName || "" };
+        syncAuthView(user);
+        startPresenceHeart();
+        await trackAppVisit(user);
+        await ensureUserAndShop(user);
+        if (normalizeEmail(user.email) === ADMIN_EMAIL) attachAdminListeners();
+        else clearAdminListeners();
+        await window.flushOfflineQueue(true);
       } else {
-        stopHeartbeat(); setAdminVisibility(false);
-        if (isSwitchingAccount) { updateHeaderStatus(null); window.renderApp(); return; }
-        const cached = window.appState.cachedAccount;
-        if (cached && cached.uid && !navigator.onLine) {
-          const savedShop = getSavedActiveShop(cached.uid) || ("SHOP_" + cached.uid.slice(0, 8).toUpperCase());
-          window.switchStoreShop(savedShop);
-          const isAdmCached = isAdminAccount(cached); setAdminVisibility(isAdmCached);
-          updateHeaderStatus(null); recomputeEffectiveLicense(); window.renderApp(); return;
-        }
-        clearShopState(); window.appState.user = null; window.switchStoreShop(null);
-        updateHeaderStatus(null); recomputeEffectiveLicense(); window.renderApp();
+        stopPresenceHeart();
+        clearShopListeners();
+        clearAdminListeners();
+        currentShopId = null;
+        ownShopId = null;
+        ownUserData = null;
+        ownerUserData = null;
+        window.appState.shopId = null;
+        window.appState.ownShopId = null;
+        window.appState.shopData = null;
+        syncAuthView(null);
+        await trackAppVisit(null);
+        window.recomputeEffectiveLicense();
+        window.renderApp();
       }
     });
-
-    document.addEventListener("visibilitychange", () => { if (!currentUser || !presenceFeatureEnabled) return; if (document.hidden) writePresence("offline", { lastHiddenAt: Date.now() }); else writePresence("online"); });
-    window.addEventListener("pagehide", () => { if (currentUser && presenceFeatureEnabled) writePresence("offline", { lastPageHideAt: Date.now() }); });
   </script>
 </body>
 </html>
